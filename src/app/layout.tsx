@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         default: 'PsyDoctor | Psicólogos y psiquiatras online en Chile',
         template: '%s | PsyDoctor',
     },
-    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
     keywords: [
         // Búsquedas principales
         'psicólogo Chile',
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://psydoctor.cl'),
     openGraph: {
         title: 'PsyDoctor | Psicólogos y psiquiatras online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
         url: 'https://psydoctor.cl',
         siteName: 'PsyDoctor',
         locale: 'es_CL',
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'PsyDoctor | Psicólogo online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
         images: ['/images/og-homepage.png'],
         site: '@psydoctor_cl',
         creator: '@psydoctor_cl',

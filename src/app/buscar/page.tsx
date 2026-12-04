@@ -7,8 +7,7 @@ import Link from "next/link";
 import { getRegionNombre } from "../../constants/chile-data";
 import { Header, Footer } from "../../components/layout";
 import { PageContainer, CardGrid } from "../../components/layout/shell";
-import { PatientWaitlistForm } from "../../components/waitlist/PatientWaitlistForm";
-import { MapPin, Sparkles, UserPlus } from "lucide-react";
+import { MapPin, Search, Sparkles, UserPlus } from "lucide-react";
 import { formatCLP } from '@/lib/format'
 import { ReputationBadge } from '@/components/reputation/ReputationBadge'
 
@@ -109,23 +108,29 @@ function SearchContent() {
 
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
                   {modalidad === "online"
-                    ? "Pronto tendremos profesionales disponibles online"
-                    : "Pronto tendremos profesionales en tu zona"}
+                    ? "No encontramos profesionales online con estos filtros"
+                    : "No encontramos profesionales en tu zona"}
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#374151] mb-8 leading-relaxed max-w-lg mx-auto">
                   {modalidad === "online"
-                    ? "Estamos incorporando profesionales verificados en el Registro de la Superintendencia de Salud. Déjanos tus datos y te avisamos en cuanto haya disponibilidad para atención online."
-                    : "Estamos incorporando profesionales verificados en el Registro de la Superintendencia de Salud. Déjanos tus datos y te avisamos en cuanto haya disponibilidad en tu comuna."}
+                    ? "Prueba quitando filtros para ver a todos los profesionales inscritos en el Registro de la Superintendencia de Salud."
+                    : "La atención online está disponible en todo Chile con profesionales inscritos en el Registro de la Superintendencia de Salud."}
                 </p>
 
-                {/* Formulario de Lista de Espera destacado */}
-                <div className="mb-10">
-                <PatientWaitlistForm
-                    compact
-                    title="Únete a la lista de espera"
-                    subtitle="Te avisamos cuando haya profesionales disponibles en tu comuna."
-                />
+                {/* Alternativas de búsqueda */}
+                <div className="mb-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  {modalidad !== "online" && (
+                    <Link href="/buscar?modalidad=online" className="btn-primary inline-flex min-h-[44px] items-center gap-2">
+                      <Search className="h-4 w-4" aria-hidden="true" />
+                      <span>Ver profesionales online</span>
+                    </Link>
+                  )}
+                  {(region || comuna || modalidad) && (
+                    <Link href="/buscar" className="btn-secondary inline-flex min-h-[44px] items-center gap-2">
+                      <span>Quitar filtros</span>
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-10 pt-8 border-t border-teal-100 flex flex-col sm:flex-row items-center justify-center gap-4">
