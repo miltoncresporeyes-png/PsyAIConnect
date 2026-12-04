@@ -61,13 +61,13 @@ export default async function FAQPage() {
                 />
 
                 {/* Unified FAQ with tabs */}
-                <div className="page-panel px-5 py-6 md:px-8 md:py-8">
+                <div className="page-panel px-6 py-6 md:px-8 md:py-8">
                     <UnifiedFAQSection />
                 </div>
 
                 {/* Contact Section */}
                 <div className="max-w-3xl mx-auto mt-10">
-                    <div className="bg-primary-900 rounded-[28px] p-7 md:p-8 text-center text-white shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
+                    <div className="bg-primary-900 rounded-[28px] p-8 md:p-8 text-center text-white shadow-[0_24px_70px_rgba(15,23,42,0.18)]">
                         <h2 className="text-2xl font-heading font-bold mb-4">
                             ¿Tienes más preguntas?
                         </h2>

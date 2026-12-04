@@ -51,7 +51,7 @@ function VerifyEmailContent() {
                 <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Loader2 className="w-8 h-8 text-primary-600 animate-spin" />
                 </div>
-                <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                <h1 className="page-title mb-2">
                     Verificando tu email...
                 </h1>
                 <p className="text-gray-600">
@@ -67,7 +67,7 @@ function VerifyEmailContent() {
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                <h1 className="page-title mb-2">
                     ¡Email verificado!
                 </h1>
                 <p className="text-gray-600 mb-6">
@@ -85,7 +85,7 @@ function VerifyEmailContent() {
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <XCircle className="w-8 h-8 text-red-600" />
             </div>
-            <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+            <h1 className="page-title mb-2">
                 Error de verificación
             </h1>
             <p className="text-gray-600 mb-6">
@@ -112,7 +112,7 @@ function VerifyEmailFallback() {
             <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Loader2 className="w-8 h-8 text-primary-600 animate-spin" />
             </div>
-            <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+            <h1 className="page-title mb-2">
                 Cargando...
             </h1>
         </div>

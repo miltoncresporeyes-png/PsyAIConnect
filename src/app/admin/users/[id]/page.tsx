@@ -100,7 +100,7 @@ export default function AdminUserDetailPage() {
 
             <header className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">{data.name || 'Sin nombre'}</h1>
+                    <h1 className="page-title">{data.name || 'Sin nombre'}</h1>
                     <p className="text-sm text-slate-500">{data.email}{data.phone ? ` · ${data.phone}` : ''}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                         <Pill tone={data.role === 'ADMIN' ? 'info' : 'neutral'}>{ROLE_LABELS[data.role] ?? data.role}</Pill>
@@ -140,7 +140,7 @@ export default function AdminUserDetailPage() {
                                     ].map(([label, value]) => (
                                         <div key={label as string}>
                                             <p className="text-lg font-semibold text-slate-900 tabular-nums">{formatNumber(value as number)}</p>
-                                            <p className="text-[11px] text-slate-500">{label}</p>
+                                            <p className="text-xs text-slate-500">{label}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -186,7 +186,7 @@ export default function AdminUserDetailPage() {
                             type="button"
                             disabled={busy || notes === null}
                             onClick={() => act({ action: 'updateNotes', adminNotes: notesValue })}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 sm:py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+                            className="mt-2 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-3 sm:py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                         >
                             <Save className="h-3.5 w-3.5" aria-hidden /> Guardar notas
                         </button>
@@ -220,7 +220,7 @@ export default function AdminUserDetailPage() {
                                 value={newRole}
                                 onChange={(e) => setNewRole(e.target.value)}
                                 aria-label="Nuevo rol"
-                                className="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2.5 sm:py-1.5 text-sm"
+                                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-3 sm:py-2 text-sm"
                             >
                                 <option value="">Rol actual: {ROLE_LABELS[data.role] ?? data.role}</option>
                                 {(['PATIENT', 'PROFESSIONAL', 'ADMIN'] as const).filter((r) => r !== data.role).map((r) => (
@@ -231,7 +231,7 @@ export default function AdminUserDetailPage() {
                                 type="button"
                                 disabled={busy || !newRole}
                                 onClick={() => act({ action: 'setRole', role: newRole }, `¿Cambiar el rol a ${ROLE_LABELS[newRole]}? ${newRole === 'ADMIN' ? 'Tendrá acceso total al panel de administración.' : ''}`)}
-                                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 sm:py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+                                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-3 sm:py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                             >
                                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Aplicar
                             </button>

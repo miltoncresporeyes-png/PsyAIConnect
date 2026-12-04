@@ -406,7 +406,7 @@ export default function ClinicalNoteEditor({
                         <button
                             onClick={() => setShowTemplateMenu(!showTemplateMenu)}
                             disabled={loadingTemplates}
-                            className="flex items-center gap-1 px-2 py-1.5 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded transition-colors disabled:opacity-50"
+                            className="flex items-center gap-1 px-2 py-2 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded transition-colors disabled:opacity-50"
                         >
                             <FileText className="w-3 h-3" />
                             {loadingTemplates ? 'Cargando...' : currentTemplate ? currentTemplate.name : 'Cargar Plantilla'}
@@ -496,14 +496,14 @@ export default function ClinicalNoteEditor({
                     <button
                         onClick={handleManualSave}
                         disabled={!isDirty || status === 'saving'}
-                        className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-md disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                         Guardar
                     </button>
                     <button
                         onClick={handleFinalize}
                         disabled={status === 'saving'}
-                        className="px-3 py-1.5 text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-md disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
+                        className="px-3 py-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
                     >
                         <Check className="w-4 h-4" />
                         Finalizar y Firmar
@@ -528,7 +528,7 @@ export default function ClinicalNoteEditor({
 
             {showReplaceModal && selectedTemplateForInsert && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                    <div className="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-xl">
+                    <div className="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-lg">
                         <h3 className="text-lg font-semibold mb-2">¿Cómo deseas insertar la plantilla?</h3>
                         <p className="text-gray-600 text-sm mb-4">
                             Ya tienes contenido en el editor. ¿Deseas reemplazar todo o agregar la plantilla al final?
@@ -562,7 +562,7 @@ export default function ClinicalNoteEditor({
 
             {showNewTemplateModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                    <div className="bg-white rounded-xl p-6 max-w-lg w-full mx-4 shadow-xl">
+                    <div className="bg-white rounded-xl p-6 max-w-lg w-full mx-4 shadow-lg">
                         <div className="flex items-center justify-between mb-4">
                             <h3 className="text-lg font-semibold">Nueva Plantilla Personalizada</h3>
                             <button
@@ -619,7 +619,7 @@ export default function ClinicalNoteEditor({
             
             {showSessionCompleteModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                    <div className="bg-white rounded-xl p-6 max-w-lg w-full mx-4 shadow-xl max-h-[90vh] overflow-y-auto">
+                    <div className="bg-white rounded-xl p-6 max-w-lg w-full mx-4 shadow-lg max-h-[90vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-4">
                             <h3 className="text-lg font-semibold flex items-center gap-2">
                                 <Sparkles className="w-5 h-5 text-emerald-600" />

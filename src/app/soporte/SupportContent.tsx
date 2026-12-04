@@ -55,7 +55,7 @@ export default function SupportContent() {
 
     return (
         <div className="space-y-8">
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-6">
                 <h2 className="text-lg font-semibold text-slate-900">Escríbenos</h2>
                 <p className="mb-4 mt-1 text-sm text-slate-500">
                     Cuéntanos un problema, una idea o una duda. Leemos todos los mensajes.
@@ -83,7 +83,7 @@ export default function SupportContent() {
                                         </span>
                                         <span className="text-xs text-slate-500">{TICKET_TYPE_LABELS[t.type]} · {fmt(t.createdAt)}</span>
                                     </div>
-                                    <p className="mt-1.5 text-sm font-medium text-slate-900">{t.subject}</p>
+                                    <p className="mt-2 text-sm font-medium text-slate-900">{t.subject}</p>
                                     <p className="mt-1 line-clamp-3 whitespace-pre-line text-sm text-slate-600">{t.message}</p>
                                     {t.adminResponse && (
                                         <div className="mt-3 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2">

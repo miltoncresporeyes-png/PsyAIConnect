@@ -28,7 +28,7 @@ const TYPE_LABELS: Record<string, string> = {
     OTHER: 'Otro',
 }
 
-const ACTION_BTN = 'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium text-white disabled:opacity-50 sm:min-h-0 sm:py-1.5'
+const ACTION_BTN = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-white disabled:opacity-50 sm:min-h-0 sm:py-2'
 
 function LicenseLink({ p }: { p: Professional }) {
     if (p.licensePdfUrl) {
@@ -105,7 +105,7 @@ export default function ValidacionMedicosPage() {
         <div className="space-y-4">
             <header className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Validación de profesionales</h1>
+                    <h1 className="page-title">Validación de profesionales</h1>
                     <p className="text-sm text-slate-500">Revisa el título y el registro antes de aprobar.</p>
                 </div>
                 {list.length > 0 && <Pill tone="warn">{list.length} pendiente{list.length !== 1 ? 's' : ''}</Pill>}
@@ -175,7 +175,7 @@ export default function ValidacionMedicosPage() {
 
             {rejecting && (
                 <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && setRejecting(null)}>
-                    <div role="dialog" aria-modal="true" aria-labelledby="reject-title" className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
+                    <div role="dialog" aria-modal="true" aria-labelledby="reject-title" className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-6 shadow-lg sm:rounded-2xl">
                         <div className="mb-3 flex items-center justify-between">
                             <h2 id="reject-title" className="text-lg font-semibold text-slate-900">Rechazar profesional</h2>
                             <button type="button" aria-label="Cerrar" onClick={() => setRejecting(null)} className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-slate-100">

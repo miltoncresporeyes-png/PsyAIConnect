@@ -50,7 +50,7 @@ function FAQItemComponent({ item, isOpen, onToggle, id }: FAQItemProps) {
                         onToggle()
                     }
                 }}
-                className="w-full flex items-center justify-between py-5 px-1 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg transition-colors"
+                className="w-full flex items-center justify-between py-6 px-1 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg transition-colors"
             >
                 <span className="text-base md:text-lg font-medium text-gray-900 pr-4 group-hover:text-primary-700 transition-colors">
                     {item.question}
@@ -69,7 +69,7 @@ function FAQItemComponent({ item, isOpen, onToggle, id }: FAQItemProps) {
                 id={answerId}
                 role="region"
                 aria-labelledby={questionId}
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[500px] opacity-100 pb-5' : 'max-h-0 opacity-0'
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[500px] opacity-100 pb-6' : 'max-h-0 opacity-0'
                     }`}
             >
                 <p className="text-gray-600 leading-relaxed text-justify pl-1 pr-1">
@@ -135,7 +135,7 @@ export function FAQSection() {
                     </div>
 
                     {/* Accordion */}
-                    <div className="bg-white rounded-3xl border border-slate-100 p-6 md:p-8 shadow-sm">
+                    <div className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm">
                         <FAQAccordion items={professionalFAQData} />
                     </div>
 
@@ -233,7 +233,7 @@ export function UnifiedFAQSection() {
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className="px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 bg-[#e0f7f7] text-[#008080] hover:bg-[#b2ebeb] border-none cursor-pointer"
+                            className="px-6 py-3 rounded-full text-sm font-bold transition-all duration-200 bg-[#e0f7f7] text-[#008080] hover:bg-[#b2ebeb] border-none cursor-pointer"
                             aria-selected={activeTab === tab.id}
                             role="tab"
                         >

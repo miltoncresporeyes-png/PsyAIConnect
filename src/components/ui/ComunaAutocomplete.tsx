@@ -165,7 +165,7 @@ export function ComunaAutocomplete({
                             key={`${comuna.nombre}-${comuna.region}`}
                             type="button"
                             onClick={() => handleSelectComuna(comuna)}
-                            className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 transition-colors
+                            className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition-colors
                                 ${index === highlightedIndex ? 'bg-primary-50' : 'hover:bg-gray-50'}
                                 ${inputValue === comuna.nombre ? 'text-primary-700 font-medium' : 'text-gray-700'}
                             `}

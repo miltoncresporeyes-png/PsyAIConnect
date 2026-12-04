@@ -109,7 +109,7 @@ export default function EmitirBoletaForm() {
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-lg">
       {/* Banner de Estado: En etapa de implementación */}
-      <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 text-amber-950">
+      <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-6 text-amber-950">
         <div className="flex items-start gap-3">
           <span className="text-xl">⚠️</span>
           <div>
@@ -117,7 +117,7 @@ export default function EmitirBoletaForm() {
               <h2 className="text-sm sm:text-base font-bold text-amber-900">
                 Módulo en etapa de implementación (Próximamente)
               </h2>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900">
                 Pronto a liberar
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function EmitirBoletaForm() {
                 type="text"
                 required
                 placeholder="11111111-1"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.paciente.rut}
                 onChange={(e) => handlePacienteChange('rut', e.target.value)}
               />
@@ -162,7 +162,7 @@ export default function EmitirBoletaForm() {
                 type="text"
                 required
                 placeholder="Juan Pérez González"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.paciente.nombre}
                 onChange={(e) => handlePacienteChange('nombre', e.target.value)}
               />
@@ -175,7 +175,7 @@ export default function EmitirBoletaForm() {
               <input
                 type="email"
                 placeholder="juan@email.com"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.paciente.email}
                 onChange={(e) => handlePacienteChange('email', e.target.value)}
               />
@@ -188,7 +188,7 @@ export default function EmitirBoletaForm() {
               <input
                 type="tel"
                 placeholder="+56912345678"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.paciente.telefono}
                 onChange={(e) => handlePacienteChange('telefono', e.target.value)}
               />
@@ -211,7 +211,7 @@ export default function EmitirBoletaForm() {
                 required
                 rows={3}
                 placeholder="Sesión de psicoterapia individual de 50 minutos"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.servicio.descripcion}
                 onChange={(e) => handleServicioChange('descripcion', e.target.value)}
               />
@@ -225,7 +225,7 @@ export default function EmitirBoletaForm() {
                 <input
                   type="date"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={formData.servicio.fecha_servicio}
                   onChange={(e) => handleServicioChange('fecha_servicio', e.target.value)}
                 />
@@ -240,7 +240,7 @@ export default function EmitirBoletaForm() {
                   required
                   min="0"
                   placeholder="35000"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={formData.servicio.precio_unitario || ''}
                   onChange={(e) => handleServicioChange('precio_unitario', e.target.value)}
                 />
@@ -254,7 +254,7 @@ export default function EmitirBoletaForm() {
                   type="number"
                   min="0"
                   placeholder="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={formData.servicio.descuento || ''}
                   onChange={(e) => handleServicioChange('descuento', e.target.value)}
                 />
@@ -271,7 +271,7 @@ export default function EmitirBoletaForm() {
           <textarea
             rows={2}
             placeholder="Información adicional para la boleta..."
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={formData.notas_adicionales}
             onChange={(e) => setFormData(prev => ({ ...prev, notas_adicionales: e.target.value }))}
           />

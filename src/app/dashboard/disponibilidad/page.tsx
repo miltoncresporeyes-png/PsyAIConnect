@@ -151,7 +151,7 @@ export default function DisponibilidadPage() {
                         {/* Header */}
                         <div className="flex items-center justify-between mb-8">
                             <div>
-                                <h1 className="text-2xl font-heading font-bold text-gray-900">
+                                <h1 className="page-title">
                                     Mi disponibilidad
                                 </h1>
                                 <p className="text-gray-600">
@@ -254,24 +254,24 @@ export default function DisponibilidadPage() {
                         </div>
 
                         {/* Política de Cancelación Configurable */}
-                        <div className="mt-8 p-5 bg-white border border-slate-200 rounded-2xl shadow-xs">
+                        <div className="mt-8 p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
                             <h3 className="text-sm font-bold text-slate-900 mb-2">
                                 Política de cancelación visible para tus pacientes
                             </h3>
                             <p className="text-xs text-slate-600 leading-relaxed mb-3">
                                 Los pacientes pueden cancelar o reprogramar sin costo hasta <strong>24 horas antes</strong> de la sesión, y deben reconfirmar su asistencia en ese plazo. Si cancelan con menos anticipación o no se conectan, <strong>tú decides si cobras la sesión</strong>, según la política que informes a tu paciente. PsyDoctor registra la inasistencia, pero no cobra ni retiene el dinero.
                             </p>
-                            <span className="text-[11px] text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200 font-medium inline-block">
+                            <span className="text-xs text-teal-800 bg-teal-50 px-3 py-1 rounded-lg border border-teal-200 font-medium inline-block">
                                 Política activa: sin costo hasta 24 h antes · después, cobro a criterio del profesional
                             </span>
                         </div>
 
                         {/* Sincronización con Google Calendar (Próximamente) */}
-                        <div className="mt-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between gap-4">
+                        <div className="mt-4 p-6 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between gap-4">
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
                                     <h4 className="text-xs font-bold text-slate-800">Sincronización con Google Calendar</h4>
-                                    <span className="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">
+                                    <span className="text-xs bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">
                                         Próximamente
                                     </span>
                                 </div>
@@ -281,7 +281,7 @@ export default function DisponibilidadPage() {
                             </div>
                             <button
                                 disabled
-                                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 text-slate-400 cursor-not-allowed shrink-0"
+                                className="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 text-slate-400 cursor-not-allowed shrink-0"
                             >
                                 Conectar
                             </button>

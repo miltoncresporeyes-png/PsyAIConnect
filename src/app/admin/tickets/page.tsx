@@ -67,7 +67,7 @@ function TicketsInner() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Tickets de soporte</h1>
+                <h1 className="page-title">Tickets de soporte</h1>
                 <p className="text-sm text-slate-500">
                     Problemas, sugerencias y consultas que envían los usuarios desde «Enviar feedback» y la página de soporte.
                 </p>
@@ -124,11 +124,11 @@ function TicketsInner() {
                                         </Td>
                                         <Td>
                                             {TICKET_TYPE_LABELS[t.type]}
-                                            {t.priority === 'HIGH' && <span className="ml-1.5"><Pill tone={PRIORITY_TONE[t.priority]}>{TICKET_PRIORITY_LABELS[t.priority]}</Pill></span>}
+                                            {t.priority === 'HIGH' && <span className="ml-2"><Pill tone={PRIORITY_TONE[t.priority]}>{TICKET_PRIORITY_LABELS[t.priority]}</Pill></span>}
                                         </Td>
                                         <Td>
                                             <Pill tone={STATUS_TONE[t.status]}>{TICKET_STATUS_LABELS[t.status]}</Pill>
-                                            {t.respondedAt && <p className="mt-1 text-[11px] text-slate-500">Respondido</p>}
+                                            {t.respondedAt && <p className="mt-1 text-xs text-slate-500">Respondido</p>}
                                         </Td>
                                         <Td className="whitespace-nowrap text-xs text-slate-500" >
                                             <span title={formatDateTime(t.createdAt)}>{timeAgo(t.createdAt)}</span>
@@ -151,7 +151,7 @@ function TicketsInner() {
                                     </div>
                                     <p className="mt-1 font-medium text-slate-900">{t.subject}</p>
                                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{t.message}</p>
-                                    <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                                    <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                                         <span>{t.contactName || t.contactEmail || 'Anónimo'} · {t.userRole ? ROLE_TEXT[t.userRole] ?? t.userRole : 'Visitante'}</span>
                                         <span>· {timeAgo(t.createdAt)}</span>
                                         {t.priority === 'HIGH' && <Pill tone={PRIORITY_TONE[t.priority]}>{TICKET_PRIORITY_LABELS[t.priority]}</Pill>}

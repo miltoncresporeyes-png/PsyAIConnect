@@ -117,7 +117,7 @@ export function ProfilePhotoUpload({ value, onChange, error }: ProfilePhotoUploa
                     <p className="text-xs text-red-500 mt-1">{error}</p>
                 )}
                 {!error && !value && (
-                    <p className="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">
+                    <p className="text-xs text-gray-400 mt-1 uppercase tracking-wider">
                         Recomendado: 400x400px (JPG, PNG)
                     </p>
                 )}

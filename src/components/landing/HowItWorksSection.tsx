@@ -22,7 +22,7 @@ export async function HowItWorksSection() {
         >
             <div className="container-wide">
                 <header className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-                    <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
+                    <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
                         {t('sectionLabel')}
                     </span>
                     <h2 id="how-it-works-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -33,14 +33,14 @@ export async function HowItWorksSection() {
                     </p>
                 </header>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {steps.map((step, index) => {
                         const Icon = iconList[index]
                         const s = stepStyles[index]
                         return (
                             <article 
                                 key={index}
-                                className={`relative flex flex-col ${s.cardBg} p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg ${s.accentBorder} hover:-translate-y-0.5 transition-all duration-300`}
+                                className={`relative flex flex-col ${s.cardBg} p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg ${s.accentBorder} hover:-translate-y-0.5 transition-all duration-300`}
                             >
                                 <div 
                                     className="absolute -top-3 -left-3 w-10 h-10 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg"

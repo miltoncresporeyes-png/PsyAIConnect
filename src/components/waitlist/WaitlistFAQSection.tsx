@@ -51,7 +51,7 @@ export function WaitlistFAQSection() {
                     </p>
                 </div>
 
-                <div className="space-y-3.5">
+                <div className="space-y-4">
                     {FAQS.map((faq, index) => {
                         const isOpen = openIndex === index
                         return (
@@ -64,7 +64,7 @@ export function WaitlistFAQSection() {
                                     onClick={() => toggle(index)}
                                     aria-expanded={isOpen}
                                     aria-controls={`faq-answer-${index}`}
-                                    className="flex w-full items-center justify-between p-5 text-left text-sm sm:text-base font-semibold text-tinta focus:outline-none focus-visible:ring-2 focus-visible:ring-pino focus-visible:ring-inset"
+                                    className="flex w-full items-center justify-between p-6 text-left text-sm sm:text-base font-semibold text-tinta focus:outline-none focus-visible:ring-2 focus-visible:ring-pino focus-visible:ring-inset"
                                 >
                                     <span className="pr-4">{faq.question}</span>
                                     <ChevronDown
@@ -77,7 +77,7 @@ export function WaitlistFAQSection() {
                                 {isOpen && (
                                     <div
                                         id={`faq-answer-${index}`}
-                                        className="px-5 pb-5 pt-3 text-sm text-tinta/75 leading-relaxed border-t border-bruma/30"
+                                        className="px-6 pb-6 pt-3 text-sm text-tinta/75 leading-relaxed border-t border-bruma/30"
                                     >
                                         {faq.answer}
                                     </div>

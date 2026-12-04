@@ -32,7 +32,7 @@ interface Response {
 
 const STATUS_LABEL: Record<ReviewRow['status'], string> = { PUBLISHED: 'Publicada', PENDING_REVIEW: 'Por revisar', REMOVED: 'Retirada' }
 const STATUS_TONE: Record<ReviewRow['status'], PillTone> = { PUBLISHED: 'ok', PENDING_REVIEW: 'warn', REMOVED: 'bad' }
-const BTN = 'inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-sm font-medium sm:min-h-0 sm:py-1.5'
+const BTN = 'inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 text-sm font-medium sm:min-h-0 sm:py-2'
 
 function Stars({ n }: { n: number }) {
     return (
@@ -77,7 +77,7 @@ export default function OpinionesAdminPage() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Opiniones</h1>
+                <h1 className="page-title">Opiniones</h1>
                 <p className="text-sm text-slate-500">
                     Solo se retiran las que rompen las reglas (datos personales, insultos, contenido clínico, spam). Las negativas no se ocultan.
                 </p>
@@ -192,12 +192,12 @@ export default function OpinionesAdminPage() {
 
             {removing && data && (
                 <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && setRemoving(null)}>
-                    <div role="dialog" aria-modal="true" aria-labelledby="remove-title" className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
+                    <div role="dialog" aria-modal="true" aria-labelledby="remove-title" className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-6 shadow-lg sm:rounded-2xl">
                         <h2 id="remove-title" className="text-lg font-semibold text-slate-900">Retirar opinión</h2>
                         <p className="mt-1 text-sm text-slate-500">Se registra el motivo en la auditoría. Elige uno o escribe el tuyo.</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                             {data.removeReasons.map((m) => (
-                                <button key={m} type="button" onClick={() => setReason(m)} className={`rounded-full border px-3 py-1.5 text-xs ${reason === m ? 'border-red-500 bg-red-50 text-red-700' : 'border-slate-200 text-slate-600'}`}>
+                                <button key={m} type="button" onClick={() => setReason(m)} className={`rounded-full border px-3 py-2 text-xs ${reason === m ? 'border-red-500 bg-red-50 text-red-700' : 'border-slate-200 text-slate-600'}`}>
                                     {m}
                                 </button>
                             ))}

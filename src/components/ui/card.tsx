@@ -1,8 +1,5 @@
 import * as React from "react"
-
-function cn(...classes: (string | undefined)[]): string {
-    return classes.filter(Boolean).join(' ')
-}
+import { cn } from "@/lib/utils"
 
 const Card = React.forwardRef<
     HTMLDivElement,
@@ -11,7 +8,7 @@ const Card = React.forwardRef<
     <div
         ref={ref}
         className={cn(
-            "rounded-xl border border-gray-200 bg-white text-gray-900 shadow-sm",
+            "rounded-xl border border-slate-200 bg-white text-slate-900 shadow-sm",
             className
         )}
         {...props}
@@ -25,7 +22,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <div
         ref={ref}
-        className={cn("flex flex-col space-y-1.5 p-6", className)}
+        className={cn("flex flex-col space-y-2 p-6", className)}
         {...props}
     />
 ))
@@ -52,7 +49,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <p
         ref={ref}
-        className={cn("text-sm text-gray-600", className)}
+        className={cn("text-sm text-slate-600", className)}
         {...props}
     />
 ))

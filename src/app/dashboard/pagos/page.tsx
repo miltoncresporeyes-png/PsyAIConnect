@@ -94,7 +94,7 @@ export default function PagosYBoletasPage() {
         </div>
 
         {payments.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-xs">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-sm">
             <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-3">
               <DollarSign className="w-6 h-6" />
             </div>
@@ -106,7 +106,7 @@ export default function PagosYBoletasPage() {
             </p>
             <Link
               href="/buscar"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
             >
               Encontrar apoyo
             </Link>
@@ -123,7 +123,7 @@ export default function PagosYBoletasPage() {
               return (
                 <div
                   key={p.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -131,7 +131,7 @@ export default function PagosYBoletasPage() {
                         Sesión con {p.appointment?.professional?.user?.name || 'Profesional'}
                       </span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                        className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
                           p.status === 'COMPLETED'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -150,7 +150,7 @@ export default function PagosYBoletasPage() {
                     {p.appointment?.invoice ? (
                       <Link
                         href={`/dashboard/reembolsos/${p.appointment.invoice.id}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition"
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Boleta {p.appointment.invoice.invoiceNumber}</span>

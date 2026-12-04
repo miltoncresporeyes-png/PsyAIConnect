@@ -236,7 +236,7 @@ export default function MensajesPage() {
         </div>
 
         {items.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-xs">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-sm">
             <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-3">
               <MessageSquare className="w-6 h-6" />
             </div>
@@ -249,7 +249,7 @@ export default function MensajesPage() {
             {isPatient && (
               <Link
                 href="/buscar"
-                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white transition"
+                className="inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white transition"
               >
                 Encontrar apoyo
               </Link>
@@ -270,7 +270,7 @@ export default function MensajesPage() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-semibold text-slate-900 truncate">{item.name}</span>
                         {item.unread > 0 && (
-                          <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-bold text-white">{item.unread}</span>
+                          <span className="rounded-full bg-teal-700 px-2 py-0.5 text-xs font-bold text-white">{item.unread}</span>
                         )}
                       </div>
                       <p className="text-xs text-slate-500 truncate mt-0.5">
@@ -297,14 +297,14 @@ export default function MensajesPage() {
                         setActive(null)
                         setActiveId(null)
                       }}
-                      className="md:hidden rounded-lg p-1.5 text-slate-600 hover:bg-slate-100"
+                      className="md:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100"
                       aria-label="Volver a la lista"
                     >
                       <ArrowLeft className="h-4 w-4" />
                     </button>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 truncate">{active.name}</p>
-                      <p className="text-[11px] text-slate-500 flex items-center gap-1">
+                      <p className="text-xs text-slate-500 flex items-center gap-1">
                         <ShieldCheck className="h-3 w-3 text-teal-600" /> Mensajes cifrados · no compartas correos, teléfonos ni enlaces
                       </p>
                     </div>
@@ -331,9 +331,9 @@ export default function MensajesPage() {
                     )}
                     {messages.map((m) => (
                       <div key={m.id} className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
-                        <div className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm ${m.mine ? 'bg-teal-800 text-white' : 'bg-slate-100 text-slate-900'}`}>
+                        <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${m.mine ? 'bg-teal-800 text-white' : 'bg-slate-100 text-slate-900'}`}>
                           <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                          <div className={`mt-1 flex items-center gap-2 text-[10px] ${m.mine ? 'text-teal-100' : 'text-slate-400'}`}>
+                          <div className={`mt-1 flex items-center gap-2 text-xs ${m.mine ? 'text-teal-100' : 'text-slate-400'}`}>
                             <span>{fmtTime(m.createdAt)}</span>
                             {m.mine && m.readAt && <span>· leído</span>}
                             {!m.mine && !m.reported && (

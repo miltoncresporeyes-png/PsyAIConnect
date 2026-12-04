@@ -49,7 +49,7 @@ export function VerificationSection() {
     >
       <div className="container-wide">
         <header className="max-w-2xl mx-auto text-center mb-10">
-          <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
+          <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
             Confianza y transparencia
           </span>
           <h2 id="verification-heading" className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
@@ -67,7 +67,7 @@ export function VerificationSection() {
             return (
               <div
                 key={check.title}
-                className={`flex flex-col gap-3 rounded-2xl border ${check.border} ${check.bg} p-5`}
+                className={`flex flex-col gap-3 rounded-2xl border ${check.border} ${check.bg} p-6`}
               >
                 <div className={`w-10 h-10 rounded-lg ${check.bg} flex items-center justify-center`}>
                   <Icon className={`w-5 h-5 ${check.color}`} aria-hidden="true" />

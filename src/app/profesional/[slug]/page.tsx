@@ -251,10 +251,10 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
                 <div className="grid lg:grid-cols-3 gap-6">
                     {/* Main Content */}
-                    <div className="lg:col-span-2 space-y-5 min-w-0">
+                    <div className="lg:col-span-2 space-y-6 min-w-0">
                         {/* Profile Header */}
-                        <div className="dashboard-panel p-6 md:p-7">
-                            <div className="flex items-start gap-5">
+                        <div className="dashboard-panel p-6 md:p-8">
+                            <div className="flex items-start gap-6">
                                 {/* Avatar */}
                                 <div className="w-24 h-24 rounded-2xl bg-primary-100 flex items-center justify-center flex-shrink-0 overflow-hidden relative">
                                     {professional.profileImageUrl ? (
@@ -283,11 +283,11 @@ export default async function ProfessionalProfilePage({ params }: Props) {
                                 {/* Info */}
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 mb-2 flex-wrap">
-                                        <h1 className="text-2xl font-heading font-bold text-gray-900 truncate">
+                                        <h1 className="page-title truncate">
                                             {professional.user.name}
                                         </h1>
                                         {professional.verificationStatus === 'VERIFIED' && (
-                                            <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 px-2 py-1 rounded-md flex-shrink-0">
+                                            <div className="flex items-center gap-2 text-xs text-green-700 bg-green-50 px-2 py-1 rounded-lg flex-shrink-0">
                                                 <Shield className="w-3.5 h-3.5" />
                                                 <span>Inscrito en el Registro</span>
                                             </div>
@@ -297,7 +297,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
                                     <p className="text-lg text-primary-600 font-medium">
                                         {professionalTypeLabels[professional.professionalType]}
                                     </p>
-                                    <div className="mt-1.5">
+                                    <div className="mt-2">
                                         <ReputationBadge score={professional.ratingScore} count={professional.ratingCount} tier={professional.reputationTier} isFounder={professional.isFounder} />
                                     </div>
                                     {professional.yearsExperience && (
@@ -337,7 +337,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
                         {/* Para quién es útil - Human-centered UX */}
                         {professional.targetAudience && (
-                            <div className="dashboard-panel p-6 md:p-7">
+                            <div className="dashboard-panel p-6 md:p-8">
                                 <h2 className="text-xl font-heading font-semibold text-gray-900 mb-4">
                                     Para quién suele ser útil
                                 </h2>
@@ -349,7 +349,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
                         {/* Cómo acompaña - Human-centered UX */}
                         {professional.approachDescription && (
-                            <div className="dashboard-panel p-6 md:p-7">
+                            <div className="dashboard-panel p-6 md:p-8">
                                 <h2 className="text-xl font-heading font-semibold text-gray-900 mb-4">
                                     Cómo acompaña
                                 </h2>
@@ -360,7 +360,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
                         )}
 
                         {/* Bio */}
-                        <div className="dashboard-panel p-6 md:p-7">
+                        <div className="dashboard-panel p-6 md:p-8">
                             <h2 className="text-xl font-heading font-semibold text-gray-900 mb-4">
                                 Acerca de mí
                             </h2>
@@ -374,7 +374,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
                         {/* Formas de pago */}
                         {paymentLabels.length > 0 && (
-                            <div className="dashboard-panel p-6 md:p-7">
+                            <div className="dashboard-panel p-6 md:p-8">
                                 <h2 className="text-xl font-heading font-semibold text-gray-900 mb-4">
                                     Formas de pago
                                 </h2>
@@ -400,7 +400,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
                         )}
 
                         {/* Specialties */}
-                        <div className="dashboard-panel p-6 md:p-7">
+                        <div className="dashboard-panel p-6 md:p-8">
                             <h2 className="text-xl font-heading font-semibold text-gray-900 mb-4">
                                 Áreas de trabajo
                             </h2>
@@ -419,8 +419,8 @@ export default async function ProfessionalProfilePage({ params }: Props) {
 
                     {/* Sidebar - Book Appointment */}
                     <div className="lg:col-span-1">
-                        <div className="dashboard-panel p-5 md:p-6 sticky top-24">
-                            <div className="text-center mb-5">
+                        <div className="dashboard-panel p-6 md:p-6 sticky top-24">
+                            <div className="text-center mb-6">
                                 <p className="text-sm text-gray-500 mb-1">Valor por sesión</p>
                                 <p className="text-3xl font-bold text-gray-900">
                                     {formatPrice(professional.sessionPrice)}
@@ -450,7 +450,7 @@ export default async function ProfessionalProfilePage({ params }: Props) {
                             </p>
 
                             {/* Trust badges */}
-                            <div className="mt-5 pt-5 border-t border-gray-100 space-y-3">
+                            <div className="mt-6 pt-6 border-t border-gray-100 space-y-3">
                                 <div className="flex items-center gap-3 text-sm text-gray-600">
                                     <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
                                         <Shield className="w-4 h-4 text-green-600" />

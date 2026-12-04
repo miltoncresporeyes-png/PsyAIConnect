@@ -217,20 +217,20 @@ export function FloatingWhatsAppButton() {
     >
       {/* Ventana de Asistente Conversacional */}
       {isOpen && (
-        <div className="mb-3 w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5.5rem)] rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="mb-3 w-[360px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5.5rem)] rounded-2xl bg-white shadow-lg border border-slate-200 overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header Superior del Chat */}
-          <div className="bg-gradient-to-r from-teal-900 to-slate-900 p-3.5 sm:p-4 text-white flex-shrink-0">
+          <div className="bg-gradient-to-r from-teal-900 to-slate-900 p-4 sm:p-4 text-white flex-shrink-0">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs">
+                  <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
                     <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 fill-current" />
                   </div>
                   <span className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-slate-900 ${isWithinHours ? 'bg-emerald-400' : 'bg-amber-400'}`} />
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-sm font-semibold text-white leading-tight">Asistente WhatsApp · PsyDoctor</h3>
-                  <p className="text-[10px] sm:text-[11px] text-teal-200 flex items-center gap-1 mt-0.5">
+                  <p className="text-xs sm:text-xs text-teal-200 flex items-center gap-1 mt-0.5">
                     <Clock className="w-3 h-3 inline-block" />
                     {isWithinHours ? 'Conectado ahora · Respuestas en minutos' : 'Fuera de horario · Atención 09:00 - 19:00'}
                   </p>
@@ -246,16 +246,16 @@ export function FloatingWhatsAppButton() {
             </div>
 
             {/* Aviso de atención humana / disponibilidad */}
-            <div className="mt-2.5 rounded-xl bg-white/10 px-2.5 py-1.5 text-[10px] sm:text-[11px] text-teal-100 flex items-start gap-1.5">
+            <div className="mt-3 rounded-xl bg-white/10 px-3 py-2 text-xs sm:text-xs text-teal-100 flex items-start gap-2">
               <span className="font-medium text-white shrink-0">🕒 Horario:</span>
               <span>Lunes a Viernes de 09:00 a 19:00 hrs. {isWithinHours ? 'Equipo activo.' : 'Deja tu consulta y la responderemos prioritariamente.'}</span>
             </div>
           </div>
 
           {/* Cuerpo del Asistente */}
-          <div className="p-3.5 sm:p-4 bg-slate-50/70 flex-1 overflow-y-auto overscroll-contain flex flex-col gap-2.5 text-xs sm:text-sm">
+          <div className="p-4 sm:p-4 bg-slate-50/70 flex-1 overflow-y-auto overscroll-contain flex flex-col gap-3 text-xs sm:text-sm">
             {/* Mensaje de bienvenida inicial */}
-            <div className="rounded-2xl rounded-tl-none bg-white p-3.5 shadow-xs border border-slate-100 text-slate-800 leading-relaxed">
+            <div className="rounded-2xl rounded-tl-none bg-white p-4 shadow-sm border border-slate-100 text-slate-800 leading-relaxed">
               <p className="font-semibold text-slate-900 mb-1">¡Hola! Qué gusto saludarte 👋</p>
               <p className="text-slate-600">
                 Para derivarte con la persona adecuada y darte una respuesta certera sin demoras, cuéntanos:
@@ -265,7 +265,7 @@ export function FloatingWhatsAppButton() {
             {/* PASO 1: Selección de Perfil */}
             {step === 'select_profile' && (
               <div className="flex flex-col gap-2 mt-1">
-                <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider px-1">
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider px-1">
                   ¿Cómo te gustaría identificarte?
                 </p>
                 <button
@@ -278,7 +278,7 @@ export function FloatingWhatsAppButton() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-slate-900 group-hover:text-teal-900">Soy Paciente</p>
-                    <p className="text-[11px] text-slate-500 truncate">Busco atención psicológica o psiquiátrica</p>
+                    <p className="text-xs text-slate-500 truncate">Busco atención psicológica o psiquiátrica</p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-teal-700 transition" />
                 </button>
@@ -293,7 +293,7 @@ export function FloatingWhatsAppButton() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-slate-900 group-hover:text-teal-900">Soy Profesional de la Salud</p>
-                    <p className="text-[11px] text-slate-500 truncate">Inscrito en la Superintendencia de Salud</p>
+                    <p className="text-xs text-slate-500 truncate">Inscrito en la Superintendencia de Salud</p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-teal-700 transition" />
                 </button>
@@ -304,25 +304,25 @@ export function FloatingWhatsAppButton() {
             {step === 'filter_question' && (
               <div className="flex flex-col gap-2 mt-1">
                 <div className="flex items-center justify-between px-1">
-                  <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {profile === 'patient' ? 'Selecciona tu motivo principal' : 'Asunto para profesionales'}
                   </p>
                   <button
                     type="button"
                     onClick={resetFlow}
-                    className="text-[11px] text-teal-700 hover:underline"
+                    className="text-xs text-teal-700 hover:underline"
                   >
                     Cambiar
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   {(profile === 'patient' ? patientIntents : professionalIntents).map((intent) => (
                     <button
                       key={intent.id}
                       type="button"
                       onClick={() => handleSelectIntent(intent.label, intent.text)}
-                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 text-left text-xs transition hover:border-teal-700 hover:bg-teal-50/40 group"
+                      className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left text-xs transition hover:border-teal-700 hover:bg-teal-50/40 group"
                     >
                       <div className="mt-0.5 shrink-0">{intent.icon}</div>
                       <span className="font-medium text-slate-800 group-hover:text-teal-900 flex-1 leading-snug">
@@ -337,8 +337,8 @@ export function FloatingWhatsAppButton() {
 
             {/* PASO 3: Captura inteligente FUERA DE HORARIO para no perder Leads */}
             {step === 'out_of_hours_capture' && !isSent && (
-              <form onSubmit={handleLeadSubmit} className="flex flex-col gap-3 mt-1 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-                <div className="rounded-xl bg-amber-50 p-2.5 text-[11px] text-amber-900 leading-normal border border-amber-200/60">
+              <form onSubmit={handleLeadSubmit} className="flex flex-col gap-3 mt-1 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 leading-normal border border-amber-200/60">
                   <p className="font-semibold mb-0.5">Estamos fuera del horario de atención activa ({currentTimeStr}).</p>
                   <p className="text-amber-800">
                     No te preocupes: deja tu teléfono o correo y el detalle de tu consulta. Tu mensaje quedará agendado con máxima prioridad para atenderte apenas comience la jornada (09:00 hrs).
@@ -346,7 +346,7 @@ export function FloatingWhatsAppButton() {
                 </div>
 
                 <div>
-                  <label htmlFor="lead-contact" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label htmlFor="lead-contact" className="block text-xs font-semibold text-slate-700 mb-1">
                     Tu WhatsApp o Correo electrónico <span className="text-teal-700">*</span>
                   </label>
                   <input
@@ -361,7 +361,7 @@ export function FloatingWhatsAppButton() {
                 </div>
 
                 <div>
-                  <label htmlFor="lead-detail" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label htmlFor="lead-detail" className="block text-xs font-semibold text-slate-700 mb-1">
                     ¿Algo en específico que debamos saber con anticipación? (opcional)
                   </label>
                   <textarea
@@ -385,7 +385,7 @@ export function FloatingWhatsAppButton() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#20bd5a] transition disabled:opacity-60"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#20bd5a] transition disabled:opacity-60"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {isSubmitting ? 'Guardando consulta...' : 'Enviar y abrir WhatsApp'}
@@ -399,7 +399,7 @@ export function FloatingWhatsAppButton() {
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center text-emerald-900 animate-in fade-in">
                 <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto mb-2" />
                 <p className="font-semibold text-xs sm:text-sm">¡Consulta registrada con prioridad!</p>
-                <p className="text-[11px] text-emerald-800 mt-1">
+                <p className="text-xs text-emerald-800 mt-1">
                   Tu mensaje ya está en cola prioritaria. También hemos abierto tu chat de WhatsApp para que tengas el respaldo en tu teléfono. Te responderemos a primera hora desde las 09:00 hrs.
                 </p>
                 <button
@@ -414,7 +414,7 @@ export function FloatingWhatsAppButton() {
           </div>
 
           {/* Footer de la ventanita con aviso de urgencias obligatorio */}
-          <div className="border-t border-slate-100 bg-white px-3.5 py-2.5 text-center text-[10px] text-slate-500">
+          <div className="border-t border-slate-100 bg-white px-4 py-3 text-center text-xs text-slate-500">
             ¿Emergencia de salud mental? Llama gratis al <strong className="text-slate-800">*4141</strong> o acude a urgencias.
           </div>
         </div>
@@ -424,7 +424,7 @@ export function FloatingWhatsAppButton() {
       <button
         onClick={isOpen ? handleClose : handleOpen}
         aria-label="Abrir asistente de WhatsApp"
-        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-600 motion-reduce:transform-none relative"
+        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-600 motion-reduce:transform-none relative"
       >
         <span className="sr-only">Contactar por WhatsApp</span>
         {isOpen ? (

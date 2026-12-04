@@ -153,7 +153,7 @@ export default function OpinarPage() {
                             ? 'La revisaremos antes de publicarla para cuidar la privacidad de todas las personas.'
                             : 'Ya está publicada como "Paciente verificado". Tu nombre no se muestra.'}
                     </p>
-                    <Link href="/dashboard/citas" className="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-teal-700 px-5 text-sm font-medium text-white hover:bg-teal-800">
+                    <Link href="/dashboard/citas" className="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-teal-700 px-6 text-sm font-medium text-white hover:bg-teal-800">
                         Volver a mis citas
                     </Link>
                 </div>
@@ -166,7 +166,7 @@ export default function OpinarPage() {
                     <Link href="/dashboard/citas" className="mt-4 inline-block text-sm font-medium text-teal-700 hover:underline">Volver a mis citas</Link>
                 </div>
             ) : data ? (
-                <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-6">
                     <header>
                         <h1 className="text-xl font-semibold text-slate-900">{editing ? 'Tu opinión' : '¿Cómo fue tu sesión?'}</h1>
                         <p className="mt-1 text-sm text-slate-600">
@@ -187,7 +187,7 @@ export default function OpinarPage() {
                         <legend className="text-sm font-medium text-slate-800">¿Lo recomendarías?</legend>
                         <div className="mt-1 flex gap-2">
                             {[{ v: true, l: 'Sí' }, { v: false, l: 'No' }].map((o) => (
-                                <button key={o.l} type="button" aria-pressed={recommends === o.v} onClick={() => setRecommends(recommends === o.v ? null : o.v)} className={`min-h-[44px] rounded-lg border px-5 text-sm font-medium ${recommends === o.v ? 'border-teal-600 bg-teal-50 text-teal-800' : 'border-slate-200 text-slate-700'}`}>
+                                <button key={o.l} type="button" aria-pressed={recommends === o.v} onClick={() => setRecommends(recommends === o.v ? null : o.v)} className={`min-h-[44px] rounded-lg border px-6 text-sm font-medium ${recommends === o.v ? 'border-teal-600 bg-teal-50 text-teal-800' : 'border-slate-200 text-slate-700'}`}>
                                     {o.l}
                                 </button>
                             ))}
@@ -206,12 +206,12 @@ export default function OpinarPage() {
 
                     <div className="flex flex-wrap gap-3">
                         {(!editing || canEdit) && (
-                            <button type="button" onClick={submit} disabled={saving || rating < 1} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50">
+                            <button type="button" onClick={submit} disabled={saving || rating < 1} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-teal-700 px-6 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50">
                                 {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {editing ? 'Guardar cambios' : 'Publicar opinión'}
                             </button>
                         )}
                         {editing && (
-                            <button type="button" onClick={remove} className="min-h-[44px] rounded-lg border border-red-200 px-5 text-sm font-medium text-red-600 hover:bg-red-50">
+                            <button type="button" onClick={remove} className="min-h-[44px] rounded-lg border border-red-200 px-6 text-sm font-medium text-red-600 hover:bg-red-50">
                                 Eliminar
                             </button>
                         )}

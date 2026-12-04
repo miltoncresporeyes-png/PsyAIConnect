@@ -15,7 +15,7 @@ export function Card({ title, subtitle, action, children, className = '' }: {
     className?: string
 }) {
     return (
-        <section className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+        <section className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 ${className}`}>
             {(title || action) && (
                 <header className="mb-4 flex items-start justify-between gap-3">
                     <div>
@@ -59,7 +59,7 @@ export function KpiCard({ label, value, hint, delta, href }: {
     const body = (
         <div className="h-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-slate-300">
             <p className="text-xs font-medium text-slate-500">{label}</p>
-            <p className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">{value}</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">{value}</p>
             <div className="mt-1 flex items-center gap-2 text-xs">
                 {delta != null && (
                     <span className={`inline-flex items-center gap-0.5 font-medium ${delta >= 0 ? 'text-emerald-700' : 'text-red-700'}`}>
@@ -120,9 +120,9 @@ export function AlertList({ alerts }: { alerts: AlertItem[] }) {
         <ul className="space-y-2">
             {alerts.map((a) => {
                 const row = (
-                    <div className={`rounded-xl border px-3 py-2.5 ${tone[a.severity]}`}>
+                    <div className={`rounded-xl border px-3 py-3 ${tone[a.severity]}`}>
                         <p className="text-sm font-medium text-slate-900">
-                            <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-slate-600">{label[a.severity]}</span>
+                            <span className="mr-2 text-xs font-bold uppercase tracking-wide text-slate-600">{label[a.severity]}</span>
                             {a.title}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-600">{a.detail}</p>
@@ -188,7 +188,7 @@ export function LineChart({ series, height = 200, ariaLabel }: { series: ChartSe
             {series.length >= 2 && (
                 <ul className="mb-2 flex flex-wrap gap-4 text-xs text-slate-600">
                     {series.map((s, idx) => (
-                        <li key={s.name} className="flex items-center gap-1.5">
+                        <li key={s.name} className="flex items-center gap-2">
                             <span aria-hidden className="inline-block h-0.5 w-4 rounded" style={{ background: s.color }} />
                             {s.name} <span className="font-medium text-slate-900 tabular-nums">({formatNumber(total[idx])})</span>
                         </li>
@@ -232,12 +232,12 @@ export function LineChart({ series, height = 200, ariaLabel }: { series: ChartSe
                 </svg>
                 {hover != null && (
                     <div
-                        className="pointer-events-none absolute top-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-md"
+                        className="pointer-events-none absolute top-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-md"
                         style={{ left: `${(x(hover) / W) * 100}%`, transform: hover > n / 2 ? 'translateX(calc(-100% - 10px))' : 'translateX(10px)' }}
                     >
                         <p className="font-medium text-slate-900">{shortDay(series[0].points[hover].date)}</p>
                         {series.map((s) => (
-                            <p key={s.name} className="flex items-center gap-1.5 text-slate-600">
+                            <p key={s.name} className="flex items-center gap-2 text-slate-600">
                                 <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />
                                 {s.name}: <span className="font-medium text-slate-900 tabular-nums">{formatNumber(s.points[hover].value)}</span>
                             </p>
@@ -288,7 +288,7 @@ export function BarList({ rows, base, color = CHART_COLORS.s1, showPercent = tru
                             <span className="text-slate-700">{r.label}{r.hint && <span className="ml-1 text-slate-400">{r.hint}</span>}</span>
                             <span className="font-medium text-slate-900 tabular-nums">
                                 {formatNumber(r.value)}
-                                {showPercent && top > 0 && <span className="ml-1.5 font-normal text-slate-500">{Math.round((r.value / top) * 100)} %</span>}
+                                {showPercent && top > 0 && <span className="ml-2 font-normal text-slate-500">{Math.round((r.value / top) * 100)} %</span>}
                             </span>
                         </div>
                         <div className="h-2.5 overflow-hidden rounded-r-md rounded-l-sm bg-slate-100">
@@ -312,7 +312,7 @@ export function Pagination({ page, totalPages, total, onPage }: { page: number; 
                     type="button"
                     onClick={() => onPage(page - 1)}
                     disabled={page <= 1}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2.5 sm:px-2.5 sm:py-1.5 font-medium hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-3 sm:px-3 sm:py-2 font-medium hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     <ChevronLeft className="h-3.5 w-3.5" aria-hidden /> Anterior
                 </button>
@@ -321,7 +321,7 @@ export function Pagination({ page, totalPages, total, onPage }: { page: number; 
                     type="button"
                     onClick={() => onPage(page + 1)}
                     disabled={page >= totalPages}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2.5 sm:px-2.5 sm:py-1.5 font-medium hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-3 sm:px-3 sm:py-2 font-medium hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Siguiente <ChevronRight className="h-3.5 w-3.5" aria-hidden />
                 </button>
@@ -342,7 +342,7 @@ export function SelectFilter({ label, value, onChange, options }: {
             <select
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900 focus:border-slate-400 focus:outline-none"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-3 sm:py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none"
             >
                 {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
@@ -359,7 +359,7 @@ export function SearchInput({ value, onChange, placeholder }: { value: string; o
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 sm:py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-3 sm:py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
             />
         </label>
     )
@@ -370,7 +370,7 @@ export function Th({ children, className = '' }: { children?: ReactNode; classNa
 }
 
 export function Td({ children, className = '' }: { children?: ReactNode; className?: string }) {
-    return <td className={`px-3 py-2.5 text-sm text-slate-800 ${className}`}>{children}</td>
+    return <td className={`px-3 py-3 text-sm text-slate-800 ${className}`}>{children}</td>
 }
 
 /** Debounce simple para campos de busqueda. */

@@ -262,7 +262,7 @@ function VideoSessionContent({ id }: { id: string }) {
             </div>
             <button
               onClick={() => setShowFinishModal(true)}
-              className="flex items-center gap-2 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium text-sm transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium text-sm transition-colors"
             >
               <PhoneOff className="w-4 h-4" />
               Finalizar Sesión
@@ -341,7 +341,7 @@ function VideoSessionContent({ id }: { id: string }) {
             <button
               onClick={handleStartSession}
               disabled={isStartingSession}
-              className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-3 text-lg disabled:opacity-50"
+              className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-3 text-lg disabled:opacity-50"
             >
               {isStartingSession ? (
                 <>

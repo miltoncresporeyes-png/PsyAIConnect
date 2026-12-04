@@ -11,7 +11,7 @@ interface BackButtonProps {
     children?: React.ReactNode
 }
 
-const defaultStyles = "inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium"
+const defaultStyles = "inline-flex min-h-11 items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium"
 
 export function BackButton({ 
     href = '/', 

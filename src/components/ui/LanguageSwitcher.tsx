@@ -167,7 +167,7 @@ setOpen(false)
             }}
             aria-current={currentLocale === lang.code ? 'true' : undefined}
             disabled={isPending}
-            className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors disabled:cursor-wait disabled:opacity-70 ${
+            className={`rounded-full px-3 py-1 text-xs font-bold tracking-wide transition-colors disabled:cursor-wait disabled:opacity-70 ${
               currentLocale === lang.code
                 ? 'bg-teal-600 text-white'
                 : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
@@ -188,7 +188,7 @@ setOpen(false)
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
+        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
           isDark
             ? 'text-teal-100/80 hover:bg-white/10'
             : 'border border-slate-200 text-slate-600 hover:bg-slate-100'
@@ -206,7 +206,7 @@ setOpen(false)
         <div
           role="listbox"
           aria-label="Seleccionar idioma"
-          className="absolute right-0 top-full z-[200] mt-2 w-36 overflow-hidden rounded-xl border border-slate-100 bg-white py-1.5 shadow-xl shadow-slate-900/10"
+          className="absolute right-0 top-full z-[200] mt-2 w-36 overflow-hidden rounded-xl border border-slate-100 bg-white py-2 shadow-lg shadow-slate-900/10"
         >
           {langs.map((lang) => (
             <button
@@ -221,7 +221,7 @@ setOpen(false)
                 }
               }}
               disabled={isPending}
-              className={`flex w-full items-center justify-between px-4 py-2.5 text-sm transition-colors disabled:cursor-wait disabled:opacity-70 ${
+              className={`flex w-full items-center justify-between px-4 py-3 text-sm transition-colors disabled:cursor-wait disabled:opacity-70 ${
                 currentLocale === lang.code
                   ? 'bg-teal-50 font-semibold text-teal-700'
                   : 'text-slate-700 hover:bg-slate-50'

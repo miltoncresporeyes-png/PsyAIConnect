@@ -26,11 +26,11 @@ export function WaitlistHowItWorksSection() {
 
                     <div className="space-y-10 sm:space-y-12">
                         {/* Paso 1 */}
-                        <div className="relative flex items-start gap-5 sm:gap-6 group">
-                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-xs transition-colors duration-200">
+                        <div className="relative flex items-start gap-6 sm:gap-6 group">
+                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-sm transition-colors duration-200">
                                 1
                             </div>
-                            <div className="pt-1.5 flex-1">
+                            <div className="pt-2 flex-1">
                                 <Heading level={3} className="text-lg sm:text-xl font-semibold mb-2">
                                     Encuentra a tu profesional
                                 </Heading>
@@ -41,11 +41,11 @@ export function WaitlistHowItWorksSection() {
                         </div>
 
                         {/* Paso 2 */}
-                        <div className="relative flex items-start gap-5 sm:gap-6 group">
-                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-xs transition-colors duration-200">
+                        <div className="relative flex items-start gap-6 sm:gap-6 group">
+                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-sm transition-colors duration-200">
                                 2
                             </div>
-                            <div className="pt-1.5 flex-1">
+                            <div className="pt-2 flex-1">
                                 <Heading level={3} className="text-lg sm:text-xl font-semibold mb-2">
                                     Agenda y atiende online
                                 </Heading>
@@ -56,11 +56,11 @@ export function WaitlistHowItWorksSection() {
                         </div>
 
                         {/* Paso 3 */}
-                        <div className="relative flex items-start gap-5 sm:gap-6 group">
-                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-xs transition-colors duration-200">
+                        <div className="relative flex items-start gap-6 sm:gap-6 group">
+                            <div className="relative z-10 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white border-2 border-pino text-pino font-serif-warm font-bold text-sm sm:text-base shadow-sm transition-colors duration-200">
                                 3
                             </div>
-                            <div className="pt-1.5 flex-1">
+                            <div className="pt-2 flex-1">
                                 <Heading level={3} className="text-lg sm:text-xl font-semibold mb-2">
                                     Reembolsa con tu boleta
                                 </Heading>

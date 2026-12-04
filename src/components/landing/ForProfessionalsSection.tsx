@@ -45,7 +45,7 @@ export function ForProfessionalsSection() {
         >
             <div className="container-wide">
                 <header className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-                    <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
+                    <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
                         {t('sectionLabel')}
                     </span>
                     <h2 id="professionals-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -56,14 +56,14 @@ export function ForProfessionalsSection() {
                     </p>
                 </header>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
                     {benefits.map((benefit, index) => {
                         const Icon = benefitIcons[index]
                         const s = benefitStyles[index]
                         return (
                             <article 
                                 key={index}
-                                className="relative flex flex-col bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-teal-200/80 hover:-translate-y-0.5 transition-all duration-300"
+                                className="relative flex flex-col bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-teal-200/80 hover:-translate-y-0.5 transition-all duration-300"
                                 role="listitem"
                             >
                                 <div 
@@ -90,7 +90,7 @@ export function ForProfessionalsSection() {
                 </div>
 
                 <div className="max-w-3xl mx-auto mb-10">
-                    <div className="bg-slate-50/60 rounded-3xl border border-slate-100 p-6 md:p-8 shadow-sm hover:shadow-lg hover:border-teal-200/80 hover:-translate-y-0.5 transition-all duration-300">
+                    <div className="bg-slate-50/60 rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm hover:shadow-lg hover:border-teal-200/80 hover:-translate-y-0.5 transition-all duration-300">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white shadow-md" aria-hidden="true">
                                 <UsersIcon className="w-5 h-5" />

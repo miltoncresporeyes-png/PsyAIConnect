@@ -18,7 +18,7 @@ export default function CitaExitoPage({ params }: Props) {
                         <Check className="w-10 h-10 text-green-600" />
                     </div>
 
-                    <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                    <h1 className="page-title mb-2">
                         ¡Cita confirmada!
                     </h1>
                     <p className="text-gray-600 mb-8">

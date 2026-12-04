@@ -43,7 +43,7 @@ export default function AdminSuscripcionesPage() {
     return (
         <div className="space-y-6">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Suscripciones</h1>
+                <h1 className="page-title">Suscripciones</h1>
                 <p className="text-sm text-slate-500">
                     El ingreso de PsyDoctor es la suscripción de los profesionales: no hay comisión por sesión ni cobro al paciente.
                 </p>
@@ -70,7 +70,7 @@ export default function AdminSuscripcionesPage() {
                                     <Td className="whitespace-nowrap">{formatDate(p.endsAt)}</Td>
                                     <Td>
                                         {p.expired ? <Pill tone="bad">Vencida</Pill> : <Pill tone={daysTone(p.daysLeft)}>{p.daysLeft} día(s)</Pill>}
-                                        {p.cancelled && !p.expired && <p className="mt-1 text-[11px] text-slate-500">Renovación cancelada</p>}
+                                        {p.cancelled && !p.expired && <p className="mt-1 text-xs text-slate-500">Renovación cancelada</p>}
                                     </Td>
                                 </tr>
                             ))}

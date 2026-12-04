@@ -244,8 +244,8 @@ export default function CompletarPerfilPage() {
                                     key={specialty}
                                     type="button"
                                     onClick={() => handleSpecialtyToggle(specialty)}
-                                    className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${specialties.includes(specialty)
-                                        ? 'bg-primary-600 text-white'
+                                    className={`px-3 py-2 rounded-full text-sm font-medium transition-colors ${specialties.includes(specialty)
+                                        ? 'bg-primary-800 text-white'
                                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                         }`}
                                 >

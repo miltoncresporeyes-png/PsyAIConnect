@@ -280,7 +280,7 @@ function VerifyCodeContent() {
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 className="w-10 h-10 text-green-600" />
                     </div>
-                    <h1 className="text-2xl font-bold text-gray-900 mb-2">
+                    <h1 className="page-title mb-2">
                         ¡Registro Completado!
                     </h1>
                     <p className="text-gray-600 mb-4">
@@ -312,7 +312,7 @@ function VerifyCodeContent() {
                     <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <Mail className="w-8 h-8 text-primary-600" />
                     </div>
-                    <h1 className="text-2xl font-bold text-gray-900 mb-2">
+                    <h1 className="page-title mb-2">
                         Verifica tu Correo
                     </h1>
                     <p className="text-gray-600">

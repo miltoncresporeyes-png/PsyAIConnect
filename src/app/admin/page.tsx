@@ -22,7 +22,7 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
             <header className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Resumen de la plataforma</h1>
+                    <h1 className="page-title">Resumen de la plataforma</h1>
                     <p className="text-sm text-slate-500">
                         Actualizado {formatDateTime(data.generatedAt)} · últimos 30 días salvo indicación
                     </p>
@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
                     <button
                         type="button"
                         onClick={reload}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 min-h-[44px] sm:min-h-0 sm:py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     >
                         <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden /> Actualizar
                     </button>
@@ -82,15 +82,15 @@ export default function AdminDashboardPage() {
                     />
                     <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-center">
                         <div>
-                            <dt className="text-[11px] text-slate-500">Aceptación</dt>
+                            <dt className="text-xs text-slate-500">Aceptación</dt>
                             <dd className="text-sm font-semibold text-slate-900">{formatPercent(a.acceptanceRate)}</dd>
                         </div>
                         <div>
-                            <dt className="text-[11px] text-slate-500">Realización</dt>
+                            <dt className="text-xs text-slate-500">Realización</dt>
                             <dd className="text-sm font-semibold text-slate-900">{formatPercent(a.completionRate)}</dd>
                         </div>
                         <div>
-                            <dt className="text-[11px] text-slate-500">Inasistencia</dt>
+                            <dt className="text-xs text-slate-500">Inasistencia</dt>
                             <dd className="text-sm font-semibold text-slate-900">{formatPercent(a.noShowRate)}</dd>
                         </div>
                     </dl>
@@ -147,9 +147,9 @@ export default function AdminDashboardPage() {
             <div className="grid gap-4 lg:grid-cols-3">
                 <Card title="Feedback de usuarios" subtitle="Tickets de soporte, sugerencias y consultas">
                     <dl className="grid grid-cols-3 gap-2 text-center">
-                        <div><dt className="text-[11px] text-slate-500">Nuevos</dt><dd className={`text-2xl font-semibold tabular-nums ${tickets.new > 0 ? 'text-sky-700' : 'text-slate-900'}`}>{formatNumber(tickets.new)}</dd></div>
-                        <div><dt className="text-[11px] text-slate-500">En revisión</dt><dd className="text-2xl font-semibold tabular-nums text-slate-900">{formatNumber(tickets.inReview)}</dd></div>
-                        <div><dt className="text-[11px] text-slate-500">Últimos 7 días</dt><dd className="text-2xl font-semibold tabular-nums text-slate-900">{formatNumber(tickets.last7d)}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Nuevos</dt><dd className={`text-2xl font-semibold tabular-nums ${tickets.new > 0 ? 'text-sky-700' : 'text-slate-900'}`}>{formatNumber(tickets.new)}</dd></div>
+                        <div><dt className="text-xs text-slate-500">En revisión</dt><dd className="text-2xl font-semibold tabular-nums text-slate-900">{formatNumber(tickets.inReview)}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Últimos 7 días</dt><dd className="text-2xl font-semibold tabular-nums text-slate-900">{formatNumber(tickets.last7d)}</dd></div>
                     </dl>
                     {tickets.highPriorityOpen > 0 && (
                         <p className="mt-3 text-xs text-red-700">{tickets.highPriorityOpen} de prioridad alta abierto(s).</p>

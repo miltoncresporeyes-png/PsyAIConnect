@@ -101,9 +101,9 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 lg:p-6 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-gray-100 p-6 lg:p-6 shadow-sm overflow-hidden">
             {/* Header del Bloque */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-gray-100 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-gray-100 pb-4">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 flex-shrink-0">
                         <Activity className="w-5 h-5" />
@@ -111,7 +111,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                     <div>
                         <div className="flex items-center gap-2">
                             <h3 className="text-base font-semibold text-gray-900">Mis Diagnósticos y Tratamiento</h3>
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-50 text-teal-700 border border-teal-100">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-700 border border-teal-100">
                                 <ShieldCheck className="w-3 h-3 text-teal-600" />
                                 Ley 20.584
                             </span>
@@ -123,7 +123,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                 </div>
 
                 <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-gray-50 text-gray-600 border border-gray-200">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-gray-50 text-gray-600 border border-gray-200">
                         {diagnoses.length} {diagnoses.length === 1 ? 'registro' : 'registros'}
                     </span>
                 </div>
@@ -152,7 +152,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
 
             {/* Lista de Diagnósticos */}
             {!loading && diagnoses.length > 0 && (
-                <div className="space-y-3.5">
+                <div className="space-y-4">
                     {diagnoses.map((diag) => {
                         const isExpanded = expandedId === diag.id
 
@@ -185,7 +185,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                                                 <h4 className="text-sm font-bold text-gray-900 truncate">
                                                     {diag.diagnosticTitle}
                                                 </h4>
-                                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                     <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                                                     {diag.status}
                                                 </span>
@@ -218,7 +218,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                                     <div className="px-4 pb-4 pt-1 border-t border-gray-100 text-xs text-gray-700 space-y-4">
                                         {/* Línea Terapéutica */}
                                         <div className="bg-white rounded-lg p-3 border border-gray-100 shadow-2xs">
-                                            <p className="font-semibold text-gray-900 mb-1 flex items-center gap-1.5">
+                                            <p className="font-semibold text-gray-900 mb-1 flex items-center gap-2">
                                                 <Clock className="w-3.5 h-3.5 text-teal-600" />
                                                 Enfoque y Tratamiento:
                                             </p>
@@ -230,7 +230,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                                         {/* Indicaciones Claras para el Paciente */}
                                         {diag.indicaciones && (
                                             <div className="bg-teal-50/60 rounded-lg p-3 border border-teal-100">
-                                                <p className="font-semibold text-teal-900 mb-1.5 flex items-center gap-1.5">
+                                                <p className="font-semibold text-teal-900 mb-2 flex items-center gap-2">
                                                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-700" />
                                                     Indicaciones y Pautas Terapéuticas:
                                                 </p>
@@ -254,7 +254,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
 
                                         {/* Botones de acción del diagnóstico */}
                                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
-                                            <p className="text-[11px] text-gray-400 flex items-center gap-1">
+                                            <p className="text-xs text-gray-400 flex items-center gap-1">
                                                 <ShieldCheck className="w-3.5 h-3.5 text-teal-500" />
                                                 Firma electrónica médica inmutable registrada
                                             </p>
@@ -262,7 +262,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
                                             <button
                                                 type="button"
                                                 onClick={() => handleDownloadCertificate(diag)}
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-teal-700 bg-white hover:bg-teal-50 border border-teal-200 transition-colors shadow-2xs"
+                                                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-teal-700 bg-white hover:bg-teal-50 border border-teal-200 transition-colors shadow-2xs"
                                             >
                                                 <Download className="w-3.5 h-3.5" />
                                                 Descargar Resumen Clínico
@@ -277,7 +277,7 @@ Documento emitido para uso personal del paciente conforme a su derecho a ficha c
             )}
 
             {/* Footer Informativo de la sección */}
-            <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
+            <div className="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
                 <span className="flex items-center gap-1">
                     <AlertCircle className="w-3 h-3 text-teal-600" />
                     Toda tu información está protegida bajo estándares HIPAA y Ley Chilena de Derechos del Paciente.

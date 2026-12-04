@@ -88,7 +88,7 @@ export default function BuscarConCoberturaPage() {
                 <div className="lg:grid lg:grid-cols-12 lg:gap-8">
                     {/* Sidebar de Filtros */}
                     <div className="lg:col-span-3">
-                        <div className="sticky top-4 space-y-5">
+                        <div className="sticky top-4 space-y-6">
                             {/* Toggle de filtros en móvil */}
                             <button
                                 onClick={() => setShowFilters(!showFilters)}
@@ -107,7 +107,7 @@ export default function BuscarConCoberturaPage() {
                                 <CoverageFilter onCoverageChange={setCoverage} />
 
                                 {/* Filtro de Especialidades */}
-                                <div className="dashboard-panel p-5">
+                                <div className="dashboard-panel p-6">
                                     <h3 className="text-lg font-bold text-gray-900 mb-4">
                                         Especialidades
                                     </h3>
@@ -132,7 +132,7 @@ export default function BuscarConCoberturaPage() {
                                 </div>
 
                                 {/* Filtro de Modalidad */}
-                                <div className="dashboard-panel p-5">
+                                <div className="dashboard-panel p-6">
                                     <h3 className="text-lg font-bold text-gray-900 mb-4">
                                         Modalidad
                                     </h3>
@@ -163,7 +163,7 @@ export default function BuscarConCoberturaPage() {
                     {/* Resultados */}
                     <div className="lg:col-span-9 mt-6 lg:mt-0">
                         {/* Barra de resultados */}
-                        <div className="dashboard-panel p-4 mb-5">
+                        <div className="dashboard-panel p-4 mb-6">
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div>
                                     <p className="text-lg font-semibold text-gray-900">
@@ -213,11 +213,11 @@ export default function BuscarConCoberturaPage() {
 
                         {/* Grid de profesionales */}
                         {loading ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {[1, 2, 3, 4].map((i) => (
                                     <div
                                         key={i}
-                                        className="dashboard-panel p-5 animate-pulse"
+                                        className="dashboard-panel p-6 animate-pulse"
                                     >
                                         <div className="h-16 bg-gray-200 rounded mb-4"></div>
                                         <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
@@ -226,7 +226,7 @@ export default function BuscarConCoberturaPage() {
                                 ))}
                             </div>
                         ) : professionals.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {professionals.map((prof: any) => (
                                     <ProfessionalCardWithCoverage key={prof.id} professional={prof} />
                                 ))}

@@ -49,7 +49,7 @@ export function Header() {
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-all duration-150 hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap"
+                                    className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition-all duration-150 hover:bg-slate-50 hover:text-slate-900 whitespace-nowrap"
                                 >
                                     {item.name}
                                 </Link>
@@ -64,7 +64,7 @@ export function Header() {
                                     <button
                                         onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                                         aria-expanded={isUserMenuOpen}
-                                        className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-all hover:border-slate-300 hover:shadow-sm whitespace-nowrap"
+                                        className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-all hover:border-slate-300 hover:shadow-sm whitespace-nowrap"
                                     >
                                         <div className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-teal-100 flex-shrink-0">
                                             {session.user.image ? (
@@ -83,10 +83,10 @@ export function Header() {
                                     </button>
 
                                     {isUserMenuOpen && (
-                                        <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-slate-100 bg-white py-1.5 shadow-xl shadow-slate-900/10">
+                                        <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-slate-100 bg-white py-2 shadow-lg shadow-slate-900/10">
                                             <Link
                                                 href={dashboardHref}
-                                                className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50"
+                                                className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50"
                                                 onClick={() => setIsUserMenuOpen(false)}
                                             >
                                                 <LayoutDashboard className="h-4 w-4 text-slate-400 flex-shrink-0" />
@@ -95,7 +95,7 @@ export function Header() {
                                             {!isAdmin && (
                                                 <Link
                                                     href="/dashboard/perfil"
-                                                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50"
+                                                    className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50"
                                                     onClick={() => setIsUserMenuOpen(false)}
                                                 >
                                                     <UserCircle className="h-4 w-4 text-slate-400 flex-shrink-0" />
@@ -106,7 +106,7 @@ export function Header() {
                                             <div className="my-1 border-t border-slate-100" />
                                             <button
                                                 onClick={() => signOut({ callbackUrl: '/' })}
-                                                className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50"
+                                                className="flex w-full items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50"
                                             >
                                                 <LogOut className="h-4 w-4 text-slate-400 flex-shrink-0" />
                                                 Cerrar sesión
@@ -124,7 +124,7 @@ export function Header() {
                                     </Link>
                                     <Link
                                         href="/registro"
-                                        className="inline-flex items-center gap-1.5 rounded-xl bg-teal-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-teal-900 whitespace-nowrap"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-teal-800 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-teal-900 whitespace-nowrap"
                                     >
                                         <span>Registrarme</span>
                                         <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function Header() {
                         <div className="flex items-center gap-2 lg:hidden shrink-0">
                             <ImmediateHelpModal />
                             <button
-                                className="rounded-xl border border-slate-200 p-2 text-slate-600 transition-colors hover:bg-slate-50"
+                                className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50"
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                                 aria-expanded={isMenuOpen}
                                 aria-label="Abrir menú"
@@ -149,7 +149,7 @@ export function Header() {
 
                     {/* ── Mobile drawer ── */}
                     {isMenuOpen && (
-                        <div className="border-t border-slate-100 pb-5 pt-3 lg:hidden">
+                        <div className="border-t border-slate-100 pb-6 pt-3 lg:hidden">
                             <div className="flex flex-col gap-0.5">
                                 {navigation.map((item) => (
                                     <Link
@@ -192,7 +192,7 @@ export function Header() {
                                         <Link
                                             href="/registro"
                                             onClick={() => setIsMenuOpen(false)}
-                                            className="rounded-xl bg-teal-800 px-4 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-900"
+                                            className="rounded-xl bg-teal-800 px-4 py-4 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-900"
                                         >
                                             Registrarme
                                         </Link>

@@ -71,7 +71,7 @@ export function PricingGuidanceSection() {
     >
       <div className="container-wide">
         <header className="max-w-2xl mx-auto text-center mb-12">
-          <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
+          <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
             Precios claros y reembolsos fáciles
           </span>
           <h2 id="pricing-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -82,7 +82,7 @@ export function PricingGuidanceSection() {
           </p>
         </header>
 
-        <div className="grid md:grid-cols-3 gap-5 mb-8">
+        <div className="grid md:grid-cols-3 gap-6 mb-8">
           {[
             {
               icon: Receipt,
@@ -140,7 +140,7 @@ export function PricingGuidanceSection() {
                   onClick={() =>
                     setOpenPrevision(openPrevision === p.id ? null : p.id)
                   }
-                  className={`w-full flex items-center justify-between gap-4 ${p.bg} px-5 py-4 text-left`}
+                  className={`w-full flex items-center justify-between gap-4 ${p.bg} px-6 py-4 text-left`}
                   aria-expanded={openPrevision === p.id}
                 >
                   <div className="flex items-center gap-3">
@@ -155,7 +155,7 @@ export function PricingGuidanceSection() {
                 </button>
 
                 {openPrevision === p.id && (
-                  <div className="bg-white px-5 py-5 border-t border-slate-100">
+                  <div className="bg-white px-6 py-6 border-t border-slate-100">
                     <p className="text-sm text-gray-600 leading-relaxed">{p.how}</p>
                     <ReimbursementExample prevision={p} />
                   </div>
@@ -164,7 +164,7 @@ export function PricingGuidanceSection() {
             ))}
           </div>
 
-          <p className="mt-5 text-center text-sm text-gray-500">
+          <p className="mt-6 text-center text-sm text-gray-500">
             ¿No sabes qué previsión tienes?{` `}
             <a
               href="https://www.fonasa.cl/sites/fonasaudemy/content/inicio"

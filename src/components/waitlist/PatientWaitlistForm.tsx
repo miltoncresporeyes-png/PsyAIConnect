@@ -136,11 +136,11 @@ export function PatientWaitlistForm({
     return (
         <form
             onSubmit={handleSubmit}
-            className={`rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-sm text-left ${className}`}
+            className={`rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm text-left ${className}`}
         >
             {!compact && (
-                <div className="mb-5">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200/80 px-3 py-1 text-xs font-semibold text-teal-800 mb-2">
+                <div className="mb-6">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200/80 px-3 py-1 text-xs font-semibold text-teal-800 mb-2">
                         <Sparkles className="h-3 w-3 text-teal-600" aria-hidden="true" />
                         <span>Pre-lanzamiento exclusivo</span>
                     </div>
@@ -174,7 +174,7 @@ export function PatientWaitlistForm({
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="tu@correo.cl"
                         required
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
                     />
                 </div>
 
@@ -191,7 +191,7 @@ export function PatientWaitlistForm({
                         onChange={(e) => setComuna(e.target.value)}
                         placeholder="Ej: Providencia, Concepción, Temuco..."
                         required
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
                     />
                     <datalist id="comunas-list">
                         {allComunas.slice(0, 80).map((c) => (
@@ -202,7 +202,7 @@ export function PatientWaitlistForm({
 
                 {/* Tipo de atención */}
                 <div>
-                    <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <span className="block text-xs font-semibold text-slate-700 mb-2">
                         Tipo de atención buscada
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -229,7 +229,7 @@ export function PatientWaitlistForm({
 
                 {/* Modalidad */}
                 <div>
-                    <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <span className="block text-xs font-semibold text-slate-700 mb-2">
                         Modalidad preferida
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -256,7 +256,7 @@ export function PatientWaitlistForm({
 
                 {/* Consent checkbox */}
                 <div className="pt-1">
-                    <label className="flex items-start gap-2.5 cursor-pointer">
+                    <label className="flex items-start gap-3 cursor-pointer">
                         <input
                             type="checkbox"
                             checked={consent}
@@ -287,7 +287,7 @@ export function PatientWaitlistForm({
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     {isSubmitting ? (
                         <>

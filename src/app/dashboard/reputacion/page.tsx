@@ -93,12 +93,12 @@ export default function ReputacionPage() {
     }
 
     return (
-        <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6">
+        <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6">
             <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
                 <ArrowLeft className="h-4 w-4" aria-hidden /> Volver
             </Link>
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Mi reputación</h1>
+                <h1 className="page-title">Mi reputación</h1>
                 <p className="text-sm text-slate-500">Las opiniones vienen de pacientes con sesiones completadas. Evalúan el servicio, no el resultado clínico.</p>
             </header>
 
@@ -107,7 +107,7 @@ export default function ReputacionPage() {
 
             {data && (
                 <>
-                    <section className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <section className="rounded-2xl border border-slate-200 bg-white p-6">
                         <ReputationBadge score={data.score} count={data.count} tier={data.tier} isFounder={data.isFounder} />
                         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                             <div><dt className="text-xs text-slate-500">Nivel</dt><dd className="font-semibold text-slate-900">{data.tierLabel}</dd></div>
@@ -125,7 +125,7 @@ export default function ReputacionPage() {
                         )}
                     </section>
 
-                    <section aria-labelledby="mis-opiniones" className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <section aria-labelledby="mis-opiniones" className="rounded-2xl border border-slate-200 bg-white p-6">
                         <h2 id="mis-opiniones" className="text-lg font-semibold text-slate-900">Tus opiniones</h2>
                         {data.reviews.length === 0 ? (
                             <p className="mt-3 text-sm text-slate-600">Aún no hay opiniones. Se invita a los pacientes 24 horas después de cada sesión completada.</p>

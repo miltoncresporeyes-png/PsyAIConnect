@@ -58,7 +58,7 @@ export function MobileDashboardNav({ isProfessional, hasPendingAppointments }: M
   return (
     <nav
       aria-label="Navegación móvil del panel"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1 py-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] md:hidden overflow-x-auto no-scrollbar"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] md:hidden overflow-x-auto no-scrollbar"
     >
       <div className="flex items-center justify-around min-w-full">
         {items.map((item) => {
@@ -68,7 +68,7 @@ export function MobileDashboardNav({ isProfessional, hasPendingAppointments }: M
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition-all duration-200 shrink-0 ${
+              className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all duration-200 shrink-0 ${
                 isActive
                   ? 'text-teal-900 font-bold scale-105'
                   : 'text-slate-500 hover:text-slate-800 font-medium'
@@ -80,7 +80,7 @@ export function MobileDashboardNav({ isProfessional, hasPendingAppointments }: M
                   <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white animate-pulse" />
                 )}
               </div>
-              <span className="text-[10px] mt-0.5 tracking-tight truncate max-w-[56px] text-center">
+              <span className="text-xs mt-0.5 tracking-tight truncate max-w-[56px] text-center">
                 {item.label}
               </span>
               {isActive && (

@@ -32,7 +32,7 @@ export default function AdminSistemaPage() {
         <div className="space-y-4">
             <header className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Salud del sistema</h1>
+                    <h1 className="page-title">Salud del sistema</h1>
                     <p className="text-sm text-slate-500">
                         Estado de los servicios que sostienen las reservas y las sesiones. Nunca se muestran valores secretos.
                     </p>
@@ -40,7 +40,7 @@ export default function AdminSistemaPage() {
                 <button
                     type="button"
                     onClick={reload}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 min-h-[44px] sm:min-h-0 sm:py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                     <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden /> Revisar de nuevo
                 </button>
@@ -88,9 +88,9 @@ export default function AdminSistemaPage() {
 
                 <Card title="Boletas electrónicas" subtitle="Cola de emisión">
                     <dl className="grid grid-cols-3 gap-2 text-center">
-                        <div><dt className="text-[11px] text-slate-500">En cola</dt><dd className="text-lg font-semibold text-slate-900">{data.invoices.pending}</dd></div>
-                        <div><dt className="text-[11px] text-slate-500">Con error</dt><dd className={`text-lg font-semibold ${data.invoices.failed > 0 ? 'text-red-700' : 'text-slate-900'}`}>{data.invoices.failed}</dd></div>
-                        <div><dt className="text-[11px] text-slate-500">Revisión manual</dt><dd className={`text-lg font-semibold ${data.invoices.manualReview > 0 ? 'text-amber-800' : 'text-slate-900'}`}>{data.invoices.manualReview}</dd></div>
+                        <div><dt className="text-xs text-slate-500">En cola</dt><dd className="text-lg font-semibold text-slate-900">{data.invoices.pending}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Con error</dt><dd className={`text-lg font-semibold ${data.invoices.failed > 0 ? 'text-red-700' : 'text-slate-900'}`}>{data.invoices.failed}</dd></div>
+                        <div><dt className="text-xs text-slate-500">Revisión manual</dt><dd className={`text-lg font-semibold ${data.invoices.manualReview > 0 ? 'text-amber-800' : 'text-slate-900'}`}>{data.invoices.manualReview}</dd></div>
                     </dl>
                     <p className="mt-2 text-xs text-slate-500">La emisión automática al SII figura como «Próximamente» en los planes.</p>
                 </Card>
@@ -99,7 +99,7 @@ export default function AdminSistemaPage() {
             <Card title="Configuración" subtitle="Solo se indica si cada ajuste existe y es válido">
                 <ul className="divide-y divide-slate-100">
                     {data.config.map((c) => (
-                        <li key={c.key} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                        <li key={c.key} className="flex flex-wrap items-center justify-between gap-2 py-3">
                             <div>
                                 <p className="text-sm font-medium text-slate-900">{c.label}</p>
                                 <p className="text-xs text-slate-500">{c.detail}</p>
@@ -107,7 +107,7 @@ export default function AdminSistemaPage() {
                             <Pill tone={c.ok ? 'ok' : 'bad'}>{c.ok ? 'Correcto' : 'Revisar'}</Pill>
                         </li>
                     ))}
-                    <li className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                    <li className="flex flex-wrap items-center justify-between gap-2 py-3">
                         <div>
                             <p className="text-sm font-medium text-slate-900">Modo lista de espera (WAITLIST_MODE)</p>
                             <p className="text-xs text-slate-500">

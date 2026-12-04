@@ -19,8 +19,8 @@ export function WaitlistWhyUsSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
                     {/* Item 1 */}
-                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-7 hover:border-pino/40 transition-colors duration-200">
-                        <div className="flex items-center gap-3.5 mb-3">
+                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-8 hover:border-pino/40 transition-colors duration-200">
+                        <div className="flex items-center gap-4 mb-3">
                             <div className="h-10 w-10 rounded-xl bg-niebla border border-bruma flex items-center justify-center text-pino shrink-0">
                                 <Lock className="h-4 w-4" aria-hidden="true" />
                             </div>
@@ -34,8 +34,8 @@ export function WaitlistWhyUsSection() {
                     </div>
 
                     {/* Item 2 */}
-                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-7 hover:border-pino/40 transition-colors duration-200">
-                        <div className="flex items-center gap-3.5 mb-3">
+                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-8 hover:border-pino/40 transition-colors duration-200">
+                        <div className="flex items-center gap-4 mb-3">
                             <div className="h-10 w-10 rounded-xl bg-niebla border border-bruma flex items-center justify-center text-pino shrink-0">
                                 <FileText className="h-4 w-4" aria-hidden="true" />
                             </div>
@@ -49,8 +49,8 @@ export function WaitlistWhyUsSection() {
                     </div>
 
                     {/* Item 3 */}
-                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-7 hover:border-pino/40 transition-colors duration-200">
-                        <div className="flex items-center gap-3.5 mb-3">
+                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-8 hover:border-pino/40 transition-colors duration-200">
+                        <div className="flex items-center gap-4 mb-3">
                             <div className="h-10 w-10 rounded-xl bg-niebla border border-bruma flex items-center justify-center text-pino shrink-0">
                                 <Clock className="h-4 w-4" aria-hidden="true" />
                             </div>
@@ -64,8 +64,8 @@ export function WaitlistWhyUsSection() {
                     </div>
 
                     {/* Item 4 */}
-                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-7 hover:border-pino/40 transition-colors duration-200">
-                        <div className="flex items-center gap-3.5 mb-3">
+                    <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-8 hover:border-pino/40 transition-colors duration-200">
+                        <div className="flex items-center gap-4 mb-3">
                             <div className="h-10 w-10 rounded-xl bg-niebla border border-bruma flex items-center justify-center text-pino shrink-0">
                                 <CheckCircle className="h-4 w-4" aria-hidden="true" />
                             </div>

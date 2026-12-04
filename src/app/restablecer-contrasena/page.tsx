@@ -75,7 +75,7 @@ function ResetPasswordForm() {
                 <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <XCircle className="w-8 h-8 text-red-600" />
                 </div>
-                <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                <h1 className="page-title mb-2">
                     Enlace inválido
                 </h1>
                 <p className="text-gray-600 mb-6">
@@ -94,7 +94,7 @@ function ResetPasswordForm() {
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                <h1 className="page-title mb-2">
                     ¡Contraseña actualizada!
                 </h1>
                 <p className="text-gray-600 mb-6">
@@ -110,7 +110,7 @@ function ResetPasswordForm() {
 
     return (
         <>
-            <h1 className="text-2xl font-heading font-bold text-center text-gray-900 mb-2">
+            <h1 className="page-title text-center mb-2">
                 Nueva contraseña
             </h1>
             <p className="text-gray-600 text-center mb-8">
@@ -132,6 +132,7 @@ function ResetPasswordForm() {
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                         <input
                             id="password"
+                            autoComplete="new-password"
                             type={showPassword ? 'text' : 'password'}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -180,6 +181,7 @@ function ResetPasswordForm() {
                     </label>
                     <input
                         id="confirmPassword"
+                        autoComplete="new-password"
                         type="password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}

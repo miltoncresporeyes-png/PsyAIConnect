@@ -343,14 +343,14 @@ function RegistroContent() {
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-teal-700 bg-white/80 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 px-3 py-1.5 rounded-full transition-all shadow-sm"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-teal-700 bg-white/80 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 min-h-11 px-4 py-2 rounded-full transition-all shadow-sm"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Volver al inicio
         </Link>
       </div>
 
-      <div className="card rounded-[28px] p-6 shadow-[0_24px_70px_rgba(15,23,42,0.08)] md:p-7">
+      <div className="card rounded-[28px] p-6 shadow-[0_24px_70px_rgba(15,23,42,0.08)] md:p-8">
         {step === 'select' ? (
           <>
             {authError === 'cuenta_paciente' && (
@@ -358,7 +358,7 @@ function RegistroContent() {
                 Ese correo ya tiene una cuenta de <strong>paciente</strong>. Para registrarte como profesional usa otro correo, o inicia sesión como paciente.
               </div>
             )}
-            <h1 className="text-2xl font-heading font-bold text-center text-gray-900 mb-2">{t.selectTitle}</h1>
+            <h1 className="page-title text-center mb-2">{t.selectTitle}</h1>
             <p className="text-gray-600 text-center mb-8">{t.selectSubtitle}</p>
 
             <div className="space-y-4">
@@ -404,7 +404,7 @@ function RegistroContent() {
 
             {isFounderFlow ? (
               <div>
-                <h1 className="text-2xl font-heading font-bold text-center text-gray-900 mb-1">
+                <h1 className="page-title text-center mb-1">
                   Registro de Profesionales Fundadores
                 </h1>
                 <p className="text-sm text-gray-600 text-center mb-4">
@@ -425,7 +425,7 @@ function RegistroContent() {
                   </div>
                 )}
 
-                <h1 className="text-2xl font-heading font-bold text-center text-gray-900 mb-2">{currentContent.title}</h1>
+                <h1 className="page-title text-center mb-2">{currentContent.title}</h1>
                 <p className="text-gray-600 text-center mb-8">{currentContent.subtitle}</p>
 
                 {error && (
@@ -477,6 +477,7 @@ function RegistroContent() {
                   <input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="input pl-10"
@@ -492,6 +493,7 @@ function RegistroContent() {
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     id="password"
+                    autoComplete="new-password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -513,6 +515,7 @@ function RegistroContent() {
                 <label htmlFor="confirmPassword" className="label">{t.confirmPassword}</label>
                 <input
                   id="confirmPassword"
+                  autoComplete="new-password"
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}

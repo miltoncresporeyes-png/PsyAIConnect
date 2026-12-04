@@ -295,7 +295,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                                 <button
                                     type="button"
                                     onClick={() => updateStatus('CONFIRMED')}
-                                    className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+                                    className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
                                 >
                                     Aceptar solicitud
                                 </button>
@@ -305,7 +305,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                                         if (confirm('¿Rechazar esta solicitud? El paciente será avisado.'))
                                             updateStatus('CANCELLED', 'El profesional no puede atender en ese horario')
                                     }}
-                                    className="rounded-xl border border-red-200 px-5 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
+                                    className="rounded-xl border border-red-200 px-6 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
                                 >
                                     Rechazar
                                 </button>
@@ -315,7 +315,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                             <button
                                 type="button"
                                 onClick={reconfirm}
-                                className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+                                className="rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
                             >
                                 Reconfirmar asistencia
                             </button>
@@ -324,7 +324,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                             <button
                                 type="button"
                                 onClick={joinSession}
-                                className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700"
+                                className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white hover:bg-green-700"
                             >
                                 <Video className="w-4 h-4" />
                                 {isProfessional ? 'Iniciar sesión' : 'Unirme a la sesión'}
@@ -338,7 +338,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                                     if (confirm('¿Finalizar la sesión? La cita quedará como completada.'))
                                         updateStatus('COMPLETED')
                                 }}
-                                className="rounded-xl border border-teal-300 px-5 py-2.5 text-sm font-medium text-teal-800 hover:bg-teal-50"
+                                className="rounded-xl border border-teal-300 px-6 py-3 text-sm font-medium text-teal-800 hover:bg-teal-50"
                             >
                                 Finalizar sesión
                             </button>
@@ -350,7 +350,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                                     if (confirm('¿Registrar que el paciente no se conectó? Quedará en su historial.'))
                                         updateStatus('NO_SHOW')
                                 }}
-                                className="rounded-xl border border-amber-300 px-5 py-2.5 text-sm font-medium text-amber-700 hover:bg-amber-50"
+                                className="rounded-xl border border-amber-300 px-6 py-3 text-sm font-medium text-amber-700 hover:bg-amber-50"
                             >
                                 No se conectó
                             </button>
@@ -365,7 +365,7 @@ export default function CitaDetallePage({ params }: { params: { id: string } }) 
                                             isProfessional ? 'Cancelada por el profesional' : 'Cancelada por el paciente'
                                         )
                                 }}
-                                className="rounded-xl border border-red-200 px-5 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50"
+                                className="rounded-xl border border-red-200 px-6 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
                             >
                                 Cancelar cita
                             </button>

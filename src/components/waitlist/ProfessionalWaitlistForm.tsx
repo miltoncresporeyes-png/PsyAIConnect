@@ -160,7 +160,7 @@ export function ProfessionalWaitlistForm() {
     return (
         <form onSubmit={handleSubmit} className="space-y-4 text-left">
             {errorMessage && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700" role="alert">
+                <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700" role="alert">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                     <span>{errorMessage}</span>
                 </div>
@@ -182,7 +182,7 @@ export function ProfessionalWaitlistForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="pro-name" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-name" className="block text-sm font-semibold text-tinta mb-2">
                         Nombre y Apellidos <span className="text-pino">*</span>
                     </label>
                     <input
@@ -198,7 +198,7 @@ export function ProfessionalWaitlistForm() {
                     />
                 </div>
                 <div>
-                    <label htmlFor="pro-email" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-email" className="block text-sm font-semibold text-tinta mb-2">
                         Correo profesional <span className="text-pino">*</span>
                     </label>
                     <input
@@ -218,7 +218,7 @@ export function ProfessionalWaitlistForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                    <label htmlFor="pro-whatsapp" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-whatsapp" className="block text-sm font-semibold text-tinta mb-2">
                         WhatsApp de contacto <span className="text-pino">*</span>
                     </label>
                     <input
@@ -235,21 +235,21 @@ export function ProfessionalWaitlistForm() {
                     />
                 </div>
                 <div>
-                    <label htmlFor="pro-profesion" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-profesion" className="block text-sm font-semibold text-tinta mb-2">
                         Profesión <span className="text-pino">*</span>
                     </label>
                     <select
                         id="pro-profesion"
                         value={profesion}
                         onChange={(e) => setProfesion(e.target.value as 'PSICOLOGO' | 'PSIQUIATRA')}
-                        className="w-full min-h-[48px] rounded-xl border border-bruma bg-white px-3.5 py-3 text-base sm:text-sm text-tinta focus:border-pino focus:outline-none focus:ring-2 focus:ring-pino/20 shadow-2xs"
+                        className="w-full min-h-[48px] rounded-xl border border-bruma bg-white px-4 py-3 text-base sm:text-sm text-tinta focus:border-pino focus:outline-none focus:ring-2 focus:ring-pino/20 shadow-2xs"
                     >
                         <option value="PSICOLOGO">Psicólogo / Psicóloga</option>
                         <option value="PSIQUIATRA">Médico Psiquiatra</option>
                     </select>
                 </div>
                 <div>
-                    <label htmlFor="pro-sis" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-sis" className="block text-sm font-semibold text-tinta mb-2">
                         N° Registro SIS <span className="text-pino">*</span>
                     </label>
                     <input
@@ -267,7 +267,7 @@ export function ProfessionalWaitlistForm() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="pro-ciudad" className="block text-sm font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-ciudad" className="block text-sm font-semibold text-tinta mb-2">
                         Ciudad base <span className="text-pino">*</span>
                     </label>
                     <input
@@ -283,7 +283,7 @@ export function ProfessionalWaitlistForm() {
                     />
                 </div>
                 <div>
-                    <label htmlFor="pro-experiencia" className="block text-xs font-semibold text-tinta mb-1.5">
+                    <label htmlFor="pro-experiencia" className="block text-xs font-semibold text-tinta mb-2">
                         Años de experiencia clínica <span className="text-pino">*</span>
                     </label>
                     <input
@@ -294,13 +294,13 @@ export function ProfessionalWaitlistForm() {
                         required
                         value={aniosExperiencia}
                         onChange={(e) => setAniosExperiencia(Number(e.target.value))}
-                        className="w-full rounded-xl border border-bruma bg-white px-3.5 py-2.5 text-sm text-tinta focus:border-pino focus:outline-none focus:ring-1 focus:ring-pino shadow-2xs"
+                        className="w-full rounded-xl border border-bruma bg-white px-4 py-3 text-sm text-tinta focus:border-pino focus:outline-none focus:ring-1 focus:ring-pino shadow-2xs"
                     />
                 </div>
             </div>
 
             <div>
-                <span className="block text-xs font-semibold text-tinta mb-1.5">
+                <span className="block text-xs font-semibold text-tinta mb-2">
                     Áreas de especialidad / enfoque <span className="text-pino">*</span>
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -311,7 +311,7 @@ export function ProfessionalWaitlistForm() {
                                 key={esp}
                                 type="button"
                                 onClick={() => toggleEspecialidad(esp)}
-                                className={`text-xs px-3 py-1.5 rounded-lg border transition-all ${
+                                className={`text-xs px-3 py-2 rounded-lg border transition-all ${
                                     isSelected
                                         ? 'bg-pino border-pino text-white font-medium shadow-2xs'
                                         : 'bg-niebla border-bruma text-tinta/75 hover:border-slate-300'
@@ -325,7 +325,7 @@ export function ProfessionalWaitlistForm() {
             </div>
 
             <div>
-                <label className="flex items-center gap-2.5 text-xs text-tinta/80 cursor-pointer pt-1">
+                <label className="flex items-center gap-3 text-xs text-tinta/80 cursor-pointer pt-1">
                     <input
                         type="checkbox"
                         checked={atiendeOnline}
@@ -338,7 +338,7 @@ export function ProfessionalWaitlistForm() {
 
             {/* Consentimiento explícito no premarcado */}
             <div className="pt-2">
-                <label className="flex items-start gap-2.5 text-xs text-tinta/80 cursor-pointer">
+                <label className="flex items-start gap-3 text-xs text-tinta/80 cursor-pointer">
                     <input
                         type="checkbox"
                         checked={consentAccepted}
@@ -358,7 +358,7 @@ export function ProfessionalWaitlistForm() {
             <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-pino px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#185752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pino focus-visible:ring-offset-2 disabled:opacity-50 mt-3"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-pino px-6 py-4 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#185752] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pino focus-visible:ring-offset-2 disabled:opacity-50 mt-3"
             >
                 {loading ? (
                     <>

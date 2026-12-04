@@ -12,7 +12,7 @@ export function WaitlistHeroSection() {
             <Container size="wide" className="text-center">
                 
                 {/* Badge sobrio */}
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-bruma bg-white px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-medium text-tinta shadow-2xs mb-6 max-w-full text-center">
+                <div className="inline-flex items-center gap-2 sm:gap-2 rounded-full border border-bruma bg-white px-3 sm:px-4 py-1 text-xs sm:text-xs font-medium text-tinta shadow-2xs mb-6 max-w-full text-center">
                     <Sparkles className="h-3.5 w-3.5 text-pino" aria-hidden="true" />
                     <span>Lanzamiento Oficial Chile · Lista de Espera Abierta</span>
                 </div>
@@ -31,7 +31,7 @@ export function WaitlistHeroSection() {
                 </p>
 
                 {/* CTAs con Ámbar solo en principal y foco visible */}
-                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
                     <Button
                         variant="primary"
                         size="lg"

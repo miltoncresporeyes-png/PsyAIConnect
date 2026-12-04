@@ -33,7 +33,7 @@ export default function SoyProfesionalPage() {
                 <section className="relative py-12 md:py-18 bg-gradient-to-br from-teal-50/60 via-white to-slate-50 overflow-hidden border-b border-slate-200/60">
                     <div className="container-wide relative">
                         <div className="max-w-4xl mx-auto text-center">
-                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100/80 border border-teal-200 mb-5 shadow-2xs">
+                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-100/80 border border-teal-200 mb-6 shadow-2xs">
                                 <Shield className="w-4 h-4 text-teal-700" />
                                 <span className="text-xs font-semibold uppercase tracking-wider text-teal-800">Software para Especialistas en Chile</span>
                             </span>
@@ -223,7 +223,7 @@ export default function SoyProfesionalPage() {
 
                         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                             {/* Funcionalidad 1 */}
-                            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-800">
                                         <Calendar className="h-5 w-5" />
@@ -246,7 +246,7 @@ export default function SoyProfesionalPage() {
                             </div>
 
                             {/* Funcionalidad 2 */}
-                            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-800">
                                         <Lock className="h-5 w-5" />
@@ -269,7 +269,7 @@ export default function SoyProfesionalPage() {
                             </div>
 
                             {/* Funcionalidad 3 */}
-                            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-800">
                                         <Video className="h-5 w-5" />
@@ -292,7 +292,7 @@ export default function SoyProfesionalPage() {
                             </div>
 
                             {/* Funcionalidad 4 */}
-                            <div className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
                                 <div className="flex items-center gap-3 mb-4">
                                     <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-800">
                                         <BarChart3 className="h-5 w-5" />
@@ -367,12 +367,12 @@ export default function SoyProfesionalPage() {
                 <section className="py-12 md:py-16 bg-gradient-to-br from-teal-900 via-teal-950 to-slate-950 text-white">
                     <div className="container-wide">
                         <div className="max-w-4xl mx-auto text-center">
-                            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-teal-200 mb-5 border border-white/15">
+                            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-teal-200 mb-6 border border-white/15">
                                 <Sparkles className="w-4 h-4 text-teal-300" />
                                 <span>Convocatoria Especial · Cupos limitados a 20 profesionales</span>
                             </span>
 
-                            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-5 leading-tight">
+                            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6 leading-tight">
                                 Conviértete en uno de los primeros profesionales que impulsen PsyDoctor en Chile
                             </h2>
 
@@ -381,15 +381,15 @@ export default function SoyProfesionalPage() {
                             </p>
 
                             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left max-w-4xl mx-auto mb-10">
-                                <div className="rounded-xl bg-white/5 border border-white/10 p-5">
+                                <div className="rounded-xl bg-white/5 border border-white/10 p-6">
                                     <div className="font-semibold text-teal-300 text-sm mb-1">12 Meses sin Costo</div>
                                     <p className="text-xs text-slate-300">Exención total del costo de suscripción mensual durante el primer año.</p>
                                 </div>
-                                <div className="rounded-xl bg-white/5 border border-white/10 p-5">
+                                <div className="rounded-xl bg-white/5 border border-white/10 p-6">
                                     <div className="font-semibold text-teal-300 text-sm mb-1">Perfil Destacado</div>
                                     <p className="text-xs text-slate-300">Insignia distintiva de Profesional Fundador en el directorio público.</p>
                                 </div>
-                                <div className="rounded-xl bg-white/5 border border-white/10 p-5">
+                                <div className="rounded-xl bg-white/5 border border-white/10 p-6">
                                     <div className="font-semibold text-teal-300 text-sm mb-1">Acompañamiento VIP</div>
                                     <p className="text-xs text-slate-300">Contacto directo con el equipo fundador para sugerir mejoras y adaptar el producto.</p>
                                 </div>
@@ -398,7 +398,7 @@ export default function SoyProfesionalPage() {
                             <Link
                                 href="/registro?tipo=profesional&programa=fundador"
                                 onClick={() => analyticsEvents.founderCtaClick('profesionales_founders_section')}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-950 shadow-xl hover:bg-slate-100 transition-all"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-950 shadow-lg hover:bg-slate-100 transition-all"
                             >
                                 <span>Quiero ser Profesional Fundador</span>
                                 <ArrowRight className="w-5 h-5 ml-1" />
@@ -425,15 +425,15 @@ export default function SoyProfesionalPage() {
 
                         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch">
                             {/* Plan Fundador */}
-                            <div className="rounded-2xl border-2 border-teal-600 bg-white p-7 shadow-sm flex flex-col justify-between">
+                            <div className="rounded-2xl border-2 border-teal-600 bg-white p-8 shadow-sm flex flex-col justify-between">
                                 <div>
-                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-lg">
                                         Fase Actual
                                     </span>
                                     <h3 className="text-xl font-bold text-slate-900 mt-3 mb-1">Programa Fundadores</h3>
                                     <div className="text-3xl font-bold text-teal-900 mb-1">$0</div>
                                     <div className="text-xs text-slate-500 mb-4">por 12 meses (20 cupos)</div>
-                                    <ul className="text-xs text-slate-600 space-y-2.5 border-t border-slate-100 pt-4">
+                                    <ul className="text-xs text-slate-600 space-y-3 border-t border-slate-100 pt-4">
                                         <li className="flex items-center gap-2">
                                             <CheckCircle2 className="h-4 w-4 text-teal-700 shrink-0" />
                                             <span>Suscripción bonificada por 1 año</span>
@@ -461,15 +461,15 @@ export default function SoyProfesionalPage() {
                             </div>
 
                             {/* Plan Pro */}
-                            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-7 shadow-sm flex flex-col justify-between">
+                            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-8 shadow-sm flex flex-col justify-between">
                                 <div>
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-200 px-2.5 py-1 rounded-md">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-200 px-3 py-1 rounded-lg">
                                         Profesional
                                     </span>
                                     <h3 className="text-xl font-bold text-slate-900 mt-3 mb-1">Plan PRO</h3>
                                     <div className="text-3xl font-bold text-slate-900 mb-1">$29.000</div>
                                     <div className="text-xs text-slate-500 mb-4">mensual / sin permanencia</div>
-                                    <ul className="text-xs text-slate-600 space-y-2.5 border-t border-slate-200 pt-4">
+                                    <ul className="text-xs text-slate-600 space-y-3 border-t border-slate-200 pt-4">
                                         <li className="flex items-center gap-2">
                                             <CheckCircle2 className="h-4 w-4 text-teal-700 shrink-0" />
                                             <span>Citas y agenda online ilimitadas</span>
@@ -497,15 +497,15 @@ export default function SoyProfesionalPage() {
                             </div>
 
                             {/* Plan Premium */}
-                            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-7 shadow-sm flex flex-col justify-between">
+                            <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-8 shadow-sm flex flex-col justify-between">
                                 <div>
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-200 px-2.5 py-1 rounded-md">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-200 px-3 py-1 rounded-lg">
                                         Avanzado
                                     </span>
                                     <h3 className="text-xl font-bold text-slate-900 mt-3 mb-1">Plan PREMIUM</h3>
                                     <div className="text-3xl font-bold text-slate-900 mb-1">$59.000</div>
                                     <div className="text-xs text-slate-500 mb-4">mensual / para consultas consolidadas</div>
-                                    <ul className="text-xs text-slate-600 space-y-2.5 border-t border-slate-200 pt-4">
+                                    <ul className="text-xs text-slate-600 space-y-3 border-t border-slate-200 pt-4">
                                         <li className="flex items-center gap-2">
                                             <CheckCircle2 className="h-4 w-4 text-teal-700 shrink-0" />
                                             <span>Todo lo incluido en el plan PRO</span>
@@ -548,7 +548,7 @@ export default function SoyProfesionalPage() {
                         </div>
 
                         <div className="space-y-4">
-                            <div className="rounded-xl border border-slate-200 bg-white p-5">
+                            <div className="rounded-xl border border-slate-200 bg-white p-6">
                                 <h3 className="font-bold text-slate-900 text-base mb-2">
                                     ¿Qué requisitos debo cumplir para participar del Programa Fundadores?
                                 </h3>
@@ -557,7 +557,7 @@ export default function SoyProfesionalPage() {
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-slate-200 bg-white p-5">
+                            <div className="rounded-xl border border-slate-200 bg-white p-6">
                                 <h3 className="font-bold text-slate-900 text-base mb-2">
                                     ¿Existe algún compromiso de permanencia o cobro oculto?
                                 </h3>
@@ -566,7 +566,7 @@ export default function SoyProfesionalPage() {
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-slate-200 bg-white p-5">
+                            <div className="rounded-xl border border-slate-200 bg-white p-6">
                                 <h3 className="font-bold text-slate-900 text-base mb-2">
                                     ¿Cómo se garantiza la confidencialidad de las fichas clínicas?
                                 </h3>
@@ -575,7 +575,7 @@ export default function SoyProfesionalPage() {
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-slate-200 bg-white p-5">
+                            <div className="rounded-xl border border-slate-200 bg-white p-6">
                                 <h3 className="font-bold text-slate-900 text-base mb-2">
                                     ¿Puedo atender tanto pacientes online como presenciales?
                                 </h3>
@@ -602,7 +602,7 @@ export default function SoyProfesionalPage() {
                                 <Link
                                     href="/registro?tipo=profesional&programa=fundador"
                                     onClick={() => analyticsEvents.founderCtaClick('profesionales_cta_final')}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-900 shadow-xl hover:bg-slate-100 transition-all"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-900 shadow-lg hover:bg-slate-100 transition-all"
                                 >
                                     <span>Postula al Programa Fundadores</span>
                                     <ArrowRight className="w-5 h-5 ml-1" />

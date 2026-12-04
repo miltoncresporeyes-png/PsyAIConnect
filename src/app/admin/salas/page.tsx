@@ -34,7 +34,7 @@ function SalasInner() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Salas de video</h1>
+                <h1 className="page-title">Salas de video</h1>
                 <p className="text-sm text-slate-500">Cada cita recibe su propia sala de Google Meet, creada con la cuenta de Google de PsyDoctor.</p>
             </header>
 

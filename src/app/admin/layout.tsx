@@ -145,7 +145,7 @@ export default function AdminLayout({
             {/* Barra lateral: cajon en celular/tablet, columna fija desde lg */}
             <aside
                 aria-label="Navegación de administración"
-                className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 max-w-[85vw] shrink-0 flex-col bg-slate-900 text-white shadow-xl transition-transform duration-300 lg:static lg:translate-x-0 lg:shadow-none ${
+                className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 max-w-[85vw] shrink-0 flex-col bg-slate-900 text-white shadow-lg transition-transform duration-300 lg:static lg:translate-x-0 lg:shadow-none ${
                     sidebarOpen ? 'translate-x-0' : '-translate-x-full'
                 }`}
             >
@@ -163,7 +163,7 @@ export default function AdminLayout({
                 <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-3">
                     {menuGroups.map((group) => (
                         <div key={group.title} className="pb-2">
-                            <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 {group.title}
                             </p>
                             {group.items.map((item) => {
@@ -254,7 +254,7 @@ export default function AdminLayout({
                         >
                             <Bell className="h-5 w-5 text-gray-600" />
                             {totalPending > 0 && (
-                                <span className="absolute right-1.5 top-1.5 flex min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-[18px] text-white">
+                                <span className="absolute right-1.5 top-1.5 flex min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold leading-[18px] text-white">
                                     {totalPending > 99 ? '99+' : totalPending}
                                 </span>
                             )}
@@ -267,7 +267,7 @@ export default function AdminLayout({
                     className="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth"
                 >
                     {/* Ancho maximo en pantallas muy grandes, centrado; margenes segun el tamano */}
-                    <div className="mx-auto w-full max-w-[1600px] min-w-0 p-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-5 lg:p-6">
+                    <div className="mx-auto w-full max-w-[1600px] min-w-0 p-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-6">
                         {children}
                     </div>
                 </main>

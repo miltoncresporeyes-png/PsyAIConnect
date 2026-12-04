@@ -54,8 +54,8 @@ export async function ReviewsSection({ professionalId }: { professionalId: strin
             ) : (
                 <>
                     {shouldShowScore(total) && (
-                        <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                            <div className="space-y-1.5">
+                        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                            <div className="space-y-2">
                                 {[5, 4, 3, 2, 1].map((stars) => {
                                     const count = grouped.find((g) => g.rating === stars)?._count._all ?? 0
                                     return (
@@ -69,7 +69,7 @@ export async function ReviewsSection({ professionalId }: { professionalId: strin
                                     )
                                 })}
                             </div>
-                            <dl className="space-y-1.5 text-sm">
+                            <dl className="space-y-2 text-sm">
                                 {CRITERIA.map((c) => {
                                     const v = averages._avg[c.key]
                                     return v ? (
@@ -83,7 +83,7 @@ export async function ReviewsSection({ professionalId }: { professionalId: strin
                         </div>
                     )}
 
-                    <ul className="mt-5 divide-y divide-slate-100">
+                    <ul className="mt-6 divide-y divide-slate-100">
                         {items.map((r) => (
                             <li key={r.id} className="py-4">
                                 <div className="flex flex-wrap items-center gap-2">

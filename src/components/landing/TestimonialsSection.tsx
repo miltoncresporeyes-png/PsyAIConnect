@@ -42,7 +42,7 @@ export function TestimonialsSection() {
     <section className="py-16 md:py-20 bg-white" aria-labelledby="benefits-heading">
       <div className="container-wide">
         <header className="max-w-3xl mx-auto text-center mb-12">
-          <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
+          <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
             Transparencia
           </span>
           <h2 id="benefits-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -54,7 +54,7 @@ export function TestimonialsSection() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {BENEFITS.map((benefit) => {
             const Icon = benefit.icon
             return (

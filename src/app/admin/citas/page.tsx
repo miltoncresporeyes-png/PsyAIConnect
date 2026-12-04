@@ -60,7 +60,7 @@ function CitasInner() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Citas</h1>
+                <h1 className="page-title">Citas</h1>
                 <p className="text-sm text-slate-500">
                     Operación de reservas y sesiones. No se muestran motivos de consulta ni enlaces de sala.
                 </p>
@@ -88,11 +88,11 @@ function CitasInner() {
                     <SelectFilter label="Modalidad" value={modality} onChange={setModality} options={[{ value: '', label: 'Todas' }, { value: 'ONLINE', label: 'Online' }, { value: 'IN_PERSON', label: 'Presencial' }]} />
                     <label className="flex flex-col gap-1 text-xs text-slate-500">
                         Desde
-                        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="rounded-lg border border-slate-200 px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900" />
+                        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-3 sm:py-2 text-sm text-slate-900" />
                     </label>
                     <label className="flex flex-col gap-1 text-xs text-slate-500">
                         Hasta
-                        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="rounded-lg border border-slate-200 px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900" />
+                        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-3 sm:py-2 text-sm text-slate-900" />
                     </label>
                     <SelectFilter label="Orden" value={order} onChange={setOrder} options={[{ value: 'desc', label: 'Más recientes primero' }, { value: 'asc', label: 'Más antiguas primero' }]} />
                 </div>
@@ -127,13 +127,13 @@ function CitasInner() {
                                         <Td>
                                             <Pill tone={statusTone[a.status] ?? 'neutral'}>{STATUS_LABELS[a.status] ?? a.status}</Pill>
                                             {a.status === 'CANCELLED' && (
-                                                <p className="mt-1 max-w-[200px] text-[11px] text-slate-500">
+                                                <p className="mt-1 max-w-[200px] text-xs text-slate-500">
                                                     {a.cancelledBy === 'SYSTEM' ? 'Automática: ' : ''}{a.cancellationReason || 'Sin motivo'}
                                                 </p>
                                             )}
                                         </Td>
                                         <Td>
-                                            <ul className="space-y-0.5 text-[11px] text-slate-600">
+                                            <ul className="space-y-0.5 text-xs text-slate-600">
                                                 <li>{a.acceptedByProfessional ? '✓ Aceptada por el profesional' : '— Sin aceptar'}</li>
                                                 {a.status !== 'PENDING' && <li>{a.reconfirmed ? '✓ Paciente reconfirmó' : '— Sin reconfirmar'}</li>}
                                                 {a.modality === 'ONLINE' && a.status !== 'PENDING' && a.status !== 'CANCELLED' && (
@@ -167,7 +167,7 @@ function CitasInner() {
                                     <span className="text-slate-400"> con </span>
                                     <Link href={`/admin/users/${a.professional.userId}`} className="font-medium text-blue-700 hover:underline">{a.professional.name || 'Profesional'}</Link>
                                 </p>
-                                <ul className="mt-1.5 space-y-0.5 text-[11px] text-slate-600">
+                                <ul className="mt-2 space-y-0.5 text-xs text-slate-600">
                                     <li>{a.acceptedByProfessional ? '✓ Aceptada por el profesional' : '— Sin aceptar'}</li>
                                     {a.status !== 'PENDING' && <li>{a.reconfirmed ? '✓ Paciente reconfirmó' : '— Sin reconfirmar'}</li>}
                                     {a.modality === 'ONLINE' && a.status !== 'PENDING' && a.status !== 'CANCELLED' && (

@@ -127,7 +127,7 @@ export function FeedbackForm({ onSent, initialType = 'PROBLEM', pagePath }: Prop
                     maxLength={SUBJECT_MAX}
                     required
                     placeholder="Ej: No puedo ver mi próxima cita"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+                    className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
                 />
             </div>
 
@@ -141,7 +141,7 @@ export function FeedbackForm({ onSent, initialType = 'PROBLEM', pagePath }: Prop
                     required
                     rows={5}
                     placeholder="¿Qué intentabas hacer? ¿Qué pasó? Si es una sugerencia, ¿cómo te gustaría que funcionara?"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+                    className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
                 />
                 <p className="mt-1 text-right text-xs text-slate-400 tabular-nums">{message.length}/{MESSAGE_MAX}</p>
             </div>
@@ -158,7 +158,7 @@ export function FeedbackForm({ onSent, initialType = 'PROBLEM', pagePath }: Prop
                             required
                             autoComplete="email"
                             placeholder="tu@correo.cl"
-                            className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+                            className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
                         />
                     </div>
                     <div>
@@ -169,7 +169,7 @@ export function FeedbackForm({ onSent, initialType = 'PROBLEM', pagePath }: Prop
                             onChange={(e) => setName(e.target.value)}
                             maxLength={80}
                             autoComplete="name"
-                            className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+                            className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
                         />
                     </div>
                 </div>

@@ -81,7 +81,7 @@ export function Logo({ variant = 'full', size = 36, tone = 'light', className = 
   const onDark = tone === 'dark'
 
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`} style={{ height: size }}>
+    <span className={`inline-flex items-center gap-3 ${className}`} style={{ height: size }}>
       <LogoMark size={size} className="shrink-0" />
       <span
         className="font-heading leading-none tracking-[-0.03em]"

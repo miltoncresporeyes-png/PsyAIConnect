@@ -2,8 +2,8 @@
   /* Paleta Sobria Landing v2 */
   --color-niebla: #F2F5F6;
   --color-tinta: #16232E;
-  --color-pino: #1F6F68;
-  --color-pino-hover: #175752;
+  --color-pino: #115e59; /* = primary-800 */
+  --color-pino-hover: #134e4a; /* = primary-900 */
   --color-bruma: #D5E3E1;
   --color-ambar: #E3A72F;
   --color-ambar-hover: #C99124;

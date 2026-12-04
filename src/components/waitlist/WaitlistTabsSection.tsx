@@ -26,7 +26,7 @@ export function WaitlistTabsSection() {
 
                 {/* Tabs Accessible */}
                 <div
-                    className="flex rounded-2xl bg-niebla p-1.5 border border-bruma shadow-xs mb-8 max-w-md mx-auto"
+                    className="flex rounded-2xl bg-niebla p-2 border border-bruma shadow-sm mb-8 max-w-md mx-auto"
                     role="tablist"
                 >
                     <button
@@ -62,7 +62,7 @@ export function WaitlistTabsSection() {
                 </div>
 
                 {/* Tab Panels */}
-                <div className="rounded-3xl border border-bruma bg-white p-6 sm:p-9 shadow-sm">
+                <div className="rounded-2xl border border-bruma bg-white p-6 sm:p-9 shadow-sm">
                     {activeTab === 'patient' && (
                         <div id="panel-paciente" role="tabpanel" aria-labelledby="tab-paciente">
                             <Heading level={3} className="text-xl font-semibold text-tinta mb-1">

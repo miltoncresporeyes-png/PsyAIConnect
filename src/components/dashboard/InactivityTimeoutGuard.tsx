@@ -74,7 +74,7 @@ export default function InactivityTimeoutGuard() {
       aria-labelledby="inactivity-title"
       aria-describedby="inactivity-desc"
     >
-      <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-200 text-slate-800 text-center">
+      <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-lg border border-amber-200 text-slate-800 text-center">
         <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
           <Clock className="w-6 h-6 animate-pulse" />
         </div>
@@ -87,7 +87,7 @@ export default function InactivityTimeoutGuard() {
           Por medidas de privacidad y seguridad clínica, tu sesión se cerrará automáticamente en:
         </p>
 
-        <div className="text-2xl font-mono font-bold text-amber-700 bg-amber-50 py-2 px-4 rounded-xl mb-5 inline-block">
+        <div className="text-2xl font-mono font-bold text-amber-700 bg-amber-50 py-2 px-4 rounded-xl mb-6 inline-block">
           {minutes}:{seconds < 10 ? `0${seconds}` : seconds}
         </div>
 
@@ -98,13 +98,13 @@ export default function InactivityTimeoutGuard() {
               setShowWarning(false)
               if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current)
             }}
-            className="flex-1 py-2.5 px-4 bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold rounded-xl shadow-sm transition"
+            className="flex-1 py-3 px-4 bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold rounded-xl shadow-sm transition"
           >
             Mantener sesión activa
           </button>
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
-            className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-xl transition"
+            className="py-3 px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-xl transition"
           >
             Cerrar ahora
           </button>
