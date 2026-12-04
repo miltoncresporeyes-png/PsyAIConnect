@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import Script from 'next/script'
 import { PwaRegister } from '@/components/pwa/PwaRegister'
+import { CookieConsent } from '@/components/privacy/CookieConsent'
 
 export const viewport: Viewport = {
     width: 'device-width',
@@ -150,18 +151,6 @@ export default async function RootLayout({
     return (
         <html lang={htmlLang}>
             <head>
-                {/* Google tag (gtag.js) */}
-                <script async src="https://www.googletagmanager.com/gtag/js?id=G-81WFYEW04G"></script>
-                <script
-                    dangerouslySetInnerHTML={{
-                        __html: `
-                            window.dataLayer = window.dataLayer || [];
-                            function gtag(){dataLayer.push(arguments);}
-                            gtag('js', new Date());
-                            gtag('config', 'G-81WFYEW04G');
-                        `,
-                    }}
-                />
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -251,6 +240,7 @@ export default async function RootLayout({
                 />
                 <NextIntlClientProvider messages={messages}>
                     <PwaRegister />
+                    <CookieConsent />
                     <Providers>
                         <main className="w-full max-w-full min-w-0">{children}</main>
                         <WhatsAppAssistant />

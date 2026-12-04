@@ -5,7 +5,7 @@ import { BackButton } from '@/components/ui/BackButton'
 
 export const metadata = {
     title: { absolute: 'Política de Privacidad | PsyDoctor' },
-    description: 'Política de privacidad y protección de datos de PsyDoctor - Cumplimiento Ley 19.628 y preparación Ley 21.719 en Chile',
+    description: 'Política de privacidad y protección de datos de PsyDoctor - Ley 19.628 vigente y preparación para la Ley 21.719 en Chile',
     alternates: {
         canonical: '/privacidad',
     },
@@ -114,15 +114,15 @@ export default function PrivacidadPage() {
                             </h1>
                             <div className="legal-metadata">
                                 <span className="legal-metadata-item">
-                                    <strong>Versión:</strong> 1.1
+                                    <strong>Versión:</strong> 1.2
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Fecha de vigencia:</strong> 15 de enero de 2026
+                                    <strong>Fecha de vigencia:</strong> 27 de noviembre de 2026
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Última actualización:</strong> 2026
+                                    <strong>Última actualización:</strong> 27 de noviembre de 2026
                                 </span>
                             </div>
                         </div>
@@ -141,7 +141,7 @@ export default function PrivacidadPage() {
                             <h2 id="seccion-2" className="legal-section-title">2º Marco Legal y Normativo.</h2>
                             <p className="legal-paragraph">Esta Política de Privacidad y el tratamiento de datos en PsyDoctor se rigen estrictamente por la legislación chilena y estándares internacionales aplicables:</p>
                             <ul className="legal-list">
-                                <li className="legal-list-item"><strong>Ley N° 19.628 y adecuación progresiva a la Ley N° 21.719:</strong> Sobre Protección de la Vida Privada y Protección de Datos Personales (conforme a la entrada en vigor formal de la Ley 21.719 el 1 de diciembre de 2026), estableciendo estándares reforzados de licitud, proporcionalidad, seguridad y responsabilidad proactiva en datos sensibles de salud.</li>
+                                <li className="legal-list-item"><strong>Ley N° 19.628 y Ley N° 21.719:</strong> hoy rige la Ley N° 19.628, sobre Protección de la Vida Privada. La Ley N° 21.719, que reemplaza su texto y crea la Agencia de Protección de Datos Personales, fue publicada el 13 de diciembre de 2024; según el texto consolidado de la Biblioteca del Congreso Nacional, sus modificaciones entran en vigencia el 15 de octubre de 2027. PsyDoctor ya aplica sus principios (licitud, finalidad, proporcionalidad, calidad, responsabilidad, seguridad, transparencia y confidencialidad) y se prepara para sus exigencias sobre datos sensibles de salud, derechos del titular, encargados de tratamiento y transferencias internacionales.</li>
                                 <li className="legal-list-item"><strong>Ley N° 20.584:</strong> Que regula los Derechos y Deberes que tienen las personas en relación con acciones vinculadas a su atención en salud (reserva de la ficha clínica, confidencialidad y consentimiento informado).</li>
                                 <li className="legal-list-item"><strong>Ley N° 21.668:</strong> Que modifica la Ley 20.584 para regular la interoperabilidad y estándares de seguridad de las fichas clínicas electrónicas.</li>
                                 <li className="legal-list-item"><strong>Estándares Internacionales:</strong> Preparación y alineación con GDPR (Unión Europea) y LGPD (Brasil).</li>
@@ -219,6 +219,17 @@ export default function PrivacidadPage() {
                                 </p>
                             </div>
 
+                            <h3 className="legal-subsection-title">4.7 Opiniones, reputación y soporte</h3>
+                            <ul className="legal-list">
+                                <li className="legal-list-item"><strong>Opiniones:</strong> puntuación, criterios, recomendación y comentario que el paciente escribe tras una sesión completada. Se publican como «Paciente verificado»; internamente quedan vinculadas a la cuenta de su autor para evitar fraudes y permitir que pueda editarlas o eliminarlas.</li>
+                                <li className="legal-list-item"><strong>Reputación del profesional:</strong> puntuación, nivel, tasa de asistencia y tiempo de respuesta a solicitudes, calculados a partir de sus citas y opiniones.</li>
+                                <li className="legal-list-item"><strong>Soporte:</strong> mensajes enviados por el formulario de feedback (asunto, texto, correo, página de origen y navegador).</li>
+                                <li className="legal-list-item"><strong>Inasistencias y reconfirmaciones</strong> de citas.</li>
+                            </ul>
+                            <p className="legal-paragraph" style={{ fontSize: '0.875rem' }}>
+                                No incluya datos de salud ni de terceros en opiniones ni en mensajes de soporte. Si los incluye, podremos revisarlos y retirarlos.
+                            </p>
+
                             <h2 id="seccion-5" className="legal-section-title">5º Finalidades del Tratamiento de Datos.</h2>
                             <p className="legal-paragraph">Utilizamos sus datos para:</p>
 
@@ -251,6 +262,19 @@ export default function PrivacidadPage() {
                                 <strong>Siempre con opción de darse de baja (opt-out)</strong> en cada comunicación.
                             </p>
 
+                            <h3 className="legal-subsection-title">5.4 Bases de licitud</h3>
+                            <ul className="legal-list">
+                                <li className="legal-list-item"><strong>Ejecución del contrato:</strong> crear su cuenta, gestionar citas y, en el caso de los profesionales, cobrar y activar su suscripción.</li>
+                                <li className="legal-list-item"><strong>Consentimiento:</strong> cookies de analítica, comunicaciones de marketing y los datos de salud que usted entrega para su atención (con consentimiento expreso, para las finalidades de la atención y conforme a las leyes sanitarias). Puede retirarlo en cualquier momento, sin efecto retroactivo.</li>
+                                <li className="legal-list-item"><strong>Obligación legal:</strong> registros contables y tributarios, y los deberes que impongan las leyes sanitarias.</li>
+                                <li className="legal-list-item"><strong>Interés legítimo:</strong> seguridad y prevención de fraude, moderación de opiniones y cálculo de la reputación de los profesionales. Usted puede pedir que le informemos sobre ese interés y oponerse conforme a la ley.</li>
+                            </ul>
+
+                            <h3 className="legal-subsection-title">5.5 Decisiones automatizadas</h3>
+                            <p className="legal-paragraph">
+                                PsyDoctor no toma decisiones sobre las personas basadas únicamente en tratamiento automatizado con efectos jurídicos. El filtro automático de opiniones solo deriva textos dudosos a revisión humana. La puntuación y el nivel de reputación de un profesional se calculan automáticamente y se usan para ordenar resultados de búsqueda; el plan de pago no influye. Puede pedir que una persona revise su caso escribiendo a <a href="mailto:privacidad@psydoctor.cl" className="legal-link">privacidad@psydoctor.cl</a>.
+                            </p>
+
                             <h2 id="seccion-6" className="legal-section-title">6º Compartición de Datos con Terceros.</h2>
 
                             <h3 className="legal-subsection-title">6.1 Proveedores de Servicios</h3>
@@ -266,33 +290,38 @@ export default function PrivacidadPage() {
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>PostgreSQL / Infraestructura Cloud</td>
-                                            <td>Hosting de base de datos cifrada</td>
-                                            <td>EE.UU. / EU</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Vercel</td>
-                                            <td>Hosting y CDN de aplicación</td>
-                                            <td>EE.UU. / Global</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Pasarelas Bancarias (Transbank / Flow)</td>
-                                            <td>Procesamiento de pagos en CLP</td>
-                                            <td>Chile</td>
+                                            <td>Railway</td>
+                                            <td>Hosting de la aplicación y de la base de datos cifrada</td>
+                                            <td>EE.UU. (proveedor)</td>
                                         </tr>
                                         <tr>
                                             <td>Resend</td>
-                                            <td>Envío transaccional de correos</td>
+                                            <td>Envío de correos transaccionales (códigos, recordatorios, comprobantes)</td>
                                             <td>EE.UU.</td>
                                         </tr>
                                         <tr>
-                                            <td>Daily.co</td>
-                                            <td>Infraestructura de videollamadas seguras</td>
+                                            <td>Google (Meet y acceso con Google)</td>
+                                            <td>Videollamadas de las sesiones y autenticación opcional con cuenta de Google</td>
+                                            <td>EE.UU. / Global</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mercado Pago</td>
+                                            <td>Cobro de las suscripciones de los profesionales (no se cobran sesiones)</td>
+                                            <td>Chile / Latinoamérica</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Google Analytics</td>
+                                            <td>Analítica agregada del sitio, solo si usted la acepta</td>
                                             <td>EE.UU. / Global</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
+
+                            <h3 className="legal-subsection-title">6.2 Transferencias internacionales y encargados de tratamiento</h3>
+                            <p className="legal-paragraph">
+                                Varios de estos proveedores operan fuera de Chile. Los tratan por encargo de PsyDoctor, solo para el servicio contratado y bajo contratos o condiciones que exigen confidencialidad y medidas de seguridad. Cuando entren en vigencia las normas de transferencia internacional de la Ley N° 21.719, aplicaremos las garantías que ella exige (países con nivel adecuado, cláusulas contractuales u otros instrumentos).
+                            </p>
 
                             <div className="legal-alert legal-alert-success">
                                 <p className="legal-alert-content text-bold mb-0" style={{ color: '#047857' }}>
@@ -308,6 +337,10 @@ export default function PrivacidadPage() {
                                 <li className="legal-list-item"><strong>Acceso restringido:</strong> Estricto control de acceso basado en roles (RBAC)</li>
                                 <li className="legal-list-item"><strong>Gestión de incidentes:</strong> Protocolos de notificación y respuesta rápida ante cualquier eventualidad de seguridad</li>
                             </ul>
+
+                            <p className="legal-paragraph">
+                                Si ocurre una vulneración de seguridad que afecte datos personales, la investigaremos y la comunicaremos a las personas afectadas y a la autoridad de control cuando la ley lo exija, indicando los datos comprometidos, sus posibles consecuencias y las medidas adoptadas.
+                            </p>
 
                             <h2 id="seccion-8" className="legal-section-title">8º Conservación de Datos.</h2>
                             <div className="legal-table-container">
@@ -330,6 +363,21 @@ export default function PrivacidadPage() {
                                         <tr>
                                             <td>Registros contables</td>
                                             <td>Plazo legal según la normativa del SII de Chile</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Opiniones</td>
+                                            <td>Mientras la cuenta de su autor esté vigente. El autor puede eliminarla en cualquier momento; al eliminarse la cuenta, también se eliminan sus opiniones</td>
+                                            <td>undefined</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mensajes de soporte</td>
+                                            <td>El tiempo necesario para atender el caso; se eliminan o anonimizan a solicitud del titular cuando no exista deber de conservarlos</td>
+                                            <td>undefined</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Preferencia de cookies</td>
+                                            <td>Se guarda en su navegador hasta que usted la borre o cambie su elección</td>
+                                            <td>undefined</td>
                                         </tr>
                                         <tr>
                                             <td>Logs de seguridad</td>
@@ -355,6 +403,14 @@ export default function PrivacidadPage() {
                                     <p className="legal-grid-item-text">Solicitar eliminación cuando no exista deber legal de conservación</p>
                                 </div>
                                 <div className="legal-grid-item">
+                                    <h4 className="legal-grid-item-title">✓ Oposición</h4>
+                                    <p className="legal-grid-item-text">Oponerse a un tratamiento fundado en el interés legítimo o con fines de marketing</p>
+                                </div>
+                                <div className="legal-grid-item">
+                                    <h4 className="legal-grid-item-title">✓ Bloqueo temporal</h4>
+                                    <p className="legal-grid-item-text">Pedir que se suspenda el tratamiento mientras se resuelve una solicitud de rectificación, supresión u oposición</p>
+                                </div>
+                                <div className="legal-grid-item">
                                     <h4 className="legal-grid-item-title">✓ Portabilidad</h4>
                                     <p className="legal-grid-item-text">Recibir sus datos en formato estructurado y de uso común</p>
                                 </div>
@@ -363,16 +419,19 @@ export default function PrivacidadPage() {
                             <h3 className="legal-subsection-title">Cómo Ejercer Sus Derechos</h3>
                             <div className="legal-info-box">
                                 <p><strong>Email:</strong> <a href="mailto:privacidad@psydoctor.cl" className="legal-link">privacidad@psydoctor.cl</a></p>
-                                <p className="mb-0"><strong>Plazo de atención:</strong> Evaluamos y respondemos su requerimiento dentro de los plazos legales aplicables.</p>
+                                <p><strong>Plazo de atención:</strong> acusaremos recibo y responderemos por escrito dentro de 30 días corridos desde que recibimos su solicitud; ese plazo puede prorrogarse una sola vez por hasta 30 días corridos más. Si rechazamos total o parcialmente su solicitud, le explicaremos el motivo.</p>
+                                <p className="mb-0"><strong>Reclamo:</strong> a partir de la entrada en vigencia de la Ley N° 21.719, si rechazamos su solicitud o no la respondemos a tiempo, podrá reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles.</p>
                             </div>
 
                             <h2 id="seccion-10" className="legal-section-title">10º Cookies y Tecnologías Similares.</h2>
-                            <p className="legal-paragraph">Utilizamos cookies para:</p>
+                            <p className="legal-paragraph">PsyDoctor usa dos tipos de tecnologías de almacenamiento en su navegador:</p>
                             <ul className="legal-list">
-                                <li className="legal-list-item">Mantener su sesión iniciada (esenciales)</li>
-                                <li className="legal-list-item">Recordar sus preferencias de uso (funcionales)</li>
-                                <li className="legal-list-item">Analizar agregadamente el desempeño de la plataforma sin recopilar datos clínicos (analíticas)</li>
+                                <li className="legal-list-item"><strong>Esenciales</strong> (sesión iniciada, seguridad y su elección de cookies): son necesarias para que el sitio funcione y no requieren su consentimiento.</li>
+                                <li className="legal-list-item"><strong>Analítica</strong> (Google Analytics 4, cookies <code>_ga</code> y <code>_ga_*</code>): miden de forma agregada cómo se usa el sitio, con la dirección IP anonimizada. <strong>Solo se activan si usted las acepta</strong> en el aviso de cookies; no las usamos dentro de su ficha ni de sus sesiones.</li>
                             </ul>
+                            <p className="legal-paragraph">
+                                No usamos cookies publicitarias. Rechazar la analítica es tan fácil como aceptarla, y puede cambiar su decisión en cualquier momento desde «Preferencias de cookies», al final de cada página; si la retira, se desactiva la medición y se borran sus cookies.
+                            </p>
 
                             <h2 id="seccion-11" className="legal-section-title">11º Menores de Edad.</h2>
                             <p className="legal-paragraph">

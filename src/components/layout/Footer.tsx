@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { PaymentMethods } from '@/components/ui/PaymentMethods'
 import { Logo } from './Logo'
+import { CookieSettingsButton } from '@/components/privacy/CookieConsent'
 import { useBetaWaitlist } from '@/lib/hooks/useBetaWaitlist'
 
 export function Footer() {
@@ -51,10 +52,10 @@ export function Footer() {
                     {/* Producto */}
                     <div>
                         <h4 className="font-semibold text-white mb-4">Producto</h4>
-                        <ul className="space-y-3">
+                        <ul className="space-y-0 md:space-y-1">
                             {footerLinks.producto.map((link) => (
                                 <li key={link.name}>
-                                    <Link href={link.href} className="text-sm hover:text-teal-400 transition-colors">
+                                    <Link href={link.href} className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-teal-400 md:min-h-8">
                                         {link.name}
                                     </Link>
                                 </li>
@@ -65,10 +66,10 @@ export function Footer() {
                     {/* Recursos */}
                     <div>
                         <h4 className="font-semibold text-white mb-4">Recursos</h4>
-                        <ul className="space-y-3">
+                        <ul className="space-y-0 md:space-y-1">
                             {footerLinks.recursos.map((link) => (
                                 <li key={link.name}>
-                                    <Link href={link.href} className="text-sm hover:text-teal-400 transition-colors">
+                                    <Link href={link.href} className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-teal-400 md:min-h-8">
                                         {link.name}
                                     </Link>
                                 </li>
@@ -79,14 +80,17 @@ export function Footer() {
                     {/* Legal */}
                     <div>
                         <h4 className="font-semibold text-white mb-4">Legal</h4>
-                        <ul className="space-y-3">
+                        <ul className="space-y-0 md:space-y-1">
                             {footerLinks.legal.map((link) => (
                                 <li key={link.name}>
-                                    <Link href={link.href} className="text-sm hover:text-teal-400 transition-colors">
+                                    <Link href={link.href} className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-teal-400 md:min-h-8">
                                         {link.name}
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <CookieSettingsButton className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-teal-400 md:min-h-8" />
+                            </li>
                         </ul>
                     </div>
 
@@ -102,17 +106,17 @@ export function Footer() {
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="tu@correo.cl"
                                     required
-                                    className="w-full rounded-xl border border-gray-700 bg-gray-800 px-3 py-2 text-xs text-white placeholder-gray-500 outline-none focus:border-teal-500"
+                                    className="min-h-11 w-full rounded-lg border border-gray-700 bg-gray-800 px-4 text-sm text-white placeholder-gray-500 outline-none focus:border-teal-500 md:min-h-10"
                                 />
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full rounded-xl bg-teal-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+                                    className="min-h-11 w-full rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60 md:min-h-10"
                                 >
                                     {isSubmitting ? 'Enviando...' : 'Suscribirme'}
                                 </button>
                                 {message && (
-                                    <p className={`text-[11px] mt-1 ${message.type === 'success' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                    <p className={`text-xs mt-1 ${message.type === 'success' ? 'text-emerald-400' : 'text-rose-400'}`}>
                                         {message.text}
                                     </p>
                                 )}

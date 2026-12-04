@@ -102,15 +102,15 @@ export default function TerminosPage() {
                             </h1>
                             <div className="legal-metadata">
                                 <span className="legal-metadata-item">
-                                    <strong>Versión:</strong> 1.1
+                                    <strong>Versión:</strong> 1.2
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Fecha de vigencia:</strong> 15 de enero de 2026
+                                    <strong>Fecha de vigencia:</strong> 27 de noviembre de 2026
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Última actualización:</strong> {new Date().toLocaleDateString('es-CL')}
+                                    <strong>Última actualización:</strong> 27 de noviembre de 2026
                                 </span>
                             </div>
                         </div>
@@ -143,7 +143,7 @@ export default function TerminosPage() {
                                 <ul className="legal-list mt-4">
                                     <li className="legal-list-item">Dispone de un directorio digital para conectar a pacientes con profesionales independientes de salud mental.</li>
                                     <li className="legal-list-item">Facilita la búsqueda, comparación y reserva de sesiones.</li>
-                                    <li className="legal-list-item">Proporciona infraestructura tecnológica (videollamadas, agenda, procesamiento de pagos).</li>
+                                    <li className="legal-list-item">Proporciona infraestructura tecnológica (videollamadas, agenda y cobro de las suscripciones de los profesionales).</li>
                                     <li className="legal-list-item"><strong>No es responsable de la experiencia final del cliente</strong>, ni del resultado clínico de las consultas.</li>
                                 </ul>
                             </div>
@@ -159,6 +159,23 @@ export default function TerminosPage() {
                             </ul>
                             <p className="legal-paragraph text-semibold text-gray-900">
                                 Cada profesional es legalmente responsable de su propia práctica, diagnósticos, tratamientos, indicaciones médicas y de la experiencia general del paciente durante la consulta.
+                            </p>
+
+                            <h3 className="legal-subsection-title">2.3 Opiniones verificadas y reputación</h3>
+                            <p className="legal-paragraph">
+                                Las opiniones provienen de pacientes que completaron una sesión con el profesional y evalúan el <strong>servicio</strong> (puntualidad, trato y claridad, facilidad de reserva), no el resultado clínico. Se publican sin nombre, como «Paciente verificado».
+                            </p>
+                            <ul className="legal-list">
+                                <li className="legal-list-item">PsyDoctor revisa y puede retirar las opiniones que contengan datos personales o de contacto, contenido clínico o de salud, insultos o amenazas, spam o información falsa comprobable. <strong>No retira opiniones solo por ser negativas.</strong></li>
+                                <li className="legal-list-item">El paciente puede editar su opinión durante 48 horas y eliminarla en cualquier momento. El profesional puede responder una vez y reportar una opinión para su revisión.</li>
+                                <li className="legal-list-item">Está prohibido ofrecer, pedir o recibir incentivos a cambio de opiniones.</li>
+                                <li className="legal-list-item">La puntuación y los niveles de reputación (Nuevo, Confiable, Destacado, Excelencia) se calculan con reglas objetivas: opiniones verificadas de los últimos 12 meses, asistencia del profesional y tiempo de respuesta. <strong>El plan de pago del profesional no influye.</strong> No son una calificación clínica ni una garantía de resultados.</li>
+                                <li className="legal-list-item">La insignia «Fundador» identifica a los profesionales que participan en el <Link href="/fundadores" className="legal-link">Programa Fundadores</Link>.</li>
+                            </ul>
+
+                            <h3 className="legal-subsection-title">2.4 Videoconsultas y proveedores tecnológicos</h3>
+                            <p className="legal-paragraph">
+                                Las sesiones online se realizan mediante un enlace de Google Meet creado por PsyDoctor para cada cita y entregado solo al paciente y al profesional. <strong>PsyDoctor no graba ni almacena el contenido de las sesiones.</strong> Google actúa como proveedor tecnológico y sus condiciones de uso se aplican al servicio de videollamada. Está prohibido grabar o difundir una sesión sin el consentimiento expreso de todas las personas participantes.
                             </p>
 
                             <h2 id="seccion-3" className="legal-section-title">3º Registro y Cuentas de Usuario.</h2>
@@ -214,6 +231,23 @@ export default function TerminosPage() {
                                 <li className="legal-list-item"><strong className="text-gray-900">PsyDoctor</strong> no procesa pagos de sesiones ni almacena datos de tarjetas</li>
                                 <li className="legal-list-item"><strong className="text-gray-900">PsyDoctor</strong> no gestiona ni garantiza reembolsos de Isapre, Fonasa o seguros complementarios</li>
                             </ul>
+
+                            <h3 className="legal-subsection-title">5.2 Suscripciones de los profesionales</h3>
+                            <p className="legal-paragraph">
+                                PsyDoctor cobra a los profesionales una suscripción por el uso de la plataforma. <strong>No cobra comisión sobre el valor de las sesiones ni cobra nada al paciente.</strong>
+                            </p>
+                            <ul className="legal-list">
+                                <li className="legal-list-item">Los planes de pago (Pro y Premium) se contratan por 1 o 12 meses; el plan de 12 meses se cobra como 10 mensualidades. Los precios vigentes se publican en <Link href="/planes" className="legal-link">/planes</Link>.</li>
+                                <li className="legal-list-item">El pago se procesa a través de <strong>Mercado Pago</strong>. PsyDoctor no almacena datos de tarjetas.</li>
+                                <li className="legal-list-item">El plan se activa al confirmarse el pago y vence en la fecha indicada en la cuenta. PsyDoctor avisa por correo una semana antes del vencimiento y envía un comprobante de cada pago.</li>
+                                <li className="legal-list-item">El profesional puede dar de baja la renovación en cualquier momento y conserva los beneficios hasta el término del período pagado. Al vencer, la cuenta vuelve al plan gratuito sin perder su perfil.</li>
+                                <li className="legal-list-item">Los pagos por períodos ya iniciados no se reembolsan, salvo cobros duplicados o errores de cobro, o cuando la ley lo exija.</li>
+                                <li className="legal-list-item">PsyDoctor podrá modificar los precios y las condiciones de los planes avisando por correo con al menos 30 días de anticipación; los cambios no afectan el período ya pagado.</li>
+                                <li className="legal-list-item">El Programa Fundadores se rige por sus <Link href="/fundadores" className="legal-link">términos específicos</Link>.</li>
+                            </ul>
+                            <p className="legal-paragraph" style={{ fontSize: '0.875rem' }}>
+                                Nada de lo anterior limita los derechos que la ley reconoce irrenunciablemente a quien contrata.
+                            </p>
 
                             <h2 id="seccion-6" className="legal-section-title">6º Uso Prohibido y Exclusión de Emergencias.</h2>
 

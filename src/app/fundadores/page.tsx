@@ -21,7 +21,7 @@ export default function FundadoresPage() {
                 <div className="max-w-4xl mx-auto mb-6">
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-teal-700 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-200 px-3 py-1.5 rounded-full transition-all shadow-sm"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-teal-700 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-200 min-h-11 px-4 py-2 rounded-full transition-all shadow-sm"
                     >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         Volver al inicio
@@ -30,9 +30,9 @@ export default function FundadoresPage() {
 
                 {/* Hero / Header */}
                 <div className="max-w-4xl mx-auto mb-10 pb-8 border-b border-slate-200">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-4 shadow-2xs">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs font-semibold text-teal-800 mb-4 shadow-2xs">
                         <ShieldCheck className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-                        <span>Versión 1.0 | Vigente desde 18 de octubre de 2026</span>
+                        <span>Versión 1.1 | Publicada el 27 de noviembre de 2026 · vigente desde el 26 de enero de 2027 (60 días de aviso) · Versión 1.0 vigente desde el 18 de octubre de 2026</span>
                     </div>
 
                     <PageHeader
@@ -44,7 +44,7 @@ export default function FundadoresPage() {
                     <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
                         <Link
                             href="/registro?tipo=profesional&programa=fundador"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900"
                         >
                             <UserPlus className="h-4 w-4" aria-hidden="true" />
                             <span>Quiero ser Profesional Fundador</span>
@@ -57,7 +57,7 @@ export default function FundadoresPage() {
 
                 {/* Legal Body */}
                 <article className="max-w-4xl mx-auto pb-16">
-                    <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5 mb-8">
+                    <div className="rounded-2xl border border-teal-100 bg-teal-50/50 p-6 mb-8">
                         <div className="flex items-start gap-3">
                             <AlertCircle className="h-5 w-5 text-teal-700 mt-0.5 flex-shrink-0" />
                             <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -115,10 +115,10 @@ export default function FundadoresPage() {
                             </h2>
                             <ol className="list-none space-y-2 pl-2">
                                 <li>
-                                    <strong>a)</strong> 12 meses sin costo de suscripción, contados desde la fecha en que el perfil sea aprobado y activado (&ldquo;Período Preferente&rdquo;).
+                                    <strong>a)</strong> 12 meses sin costo del plan Pro, contados desde la fecha en que el perfil sea aprobado y activado (&ldquo;Período Preferente&rdquo;).
                                 </li>
                                 <li>
-                                    <strong>b)</strong> Insignia de &ldquo;Profesional Fundador&rdquo; y perfil destacado durante los primeros 6 meses desde el lanzamiento público de la plataforma.
+                                    <strong>b)</strong> Insignia de &ldquo;Profesional Fundador&rdquo; visible en su perfil y en los resultados de búsqueda mientras participe en el Programa. La insignia no altera el orden de los resultados, que depende de la puntuación de las opiniones verificadas.
                                 </li>
                                 <li>
                                     <strong>c)</strong> Canal directo con el equipo de PsyDoctor para sugerencias y mejoras.
@@ -133,7 +133,7 @@ export default function FundadoresPage() {
                             </h2>
                             <ol className="list-none space-y-2 pl-2">
                                 <li>
-                                    <strong>a)</strong> Costos de terceros asociados a pagos (por ejemplo, comisiones de procesamiento de medios de pago), que se informarán en <Link href="/planes" className="text-teal-800 underline font-medium">/planes</Link>.
+                                    <strong>a)</strong> El costo de los planes de pago que se contraten después del Período Preferente (PsyDoctor no cobra comisión sobre el valor de las sesiones), que se informa en <Link href="/planes" className="text-teal-800 underline font-medium">/planes</Link>.
                                 </li>
                                 <li>
                                     <strong>b)</strong> Garantía de cantidad de pacientes, ingresos o reservas. PsyDoctor es una plataforma de intermediación tecnológica y no asegura resultados comerciales.
@@ -229,7 +229,7 @@ export default function FundadoresPage() {
                     </div>
 
                     {/* Final CTA Card */}
-                    <div className="mt-12 rounded-3xl border border-teal-900/10 bg-gradient-to-br from-teal-900 via-teal-950 to-slate-950 p-8 text-white shadow-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                    <div className="mt-12 rounded-2xl border border-teal-900/10 bg-gradient-to-br from-teal-900 via-teal-950 to-slate-950 p-8 text-white shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                         <div>
                             <h3 className="text-xl font-bold text-white mb-1">
                                 ¿Cumples con los requisitos?
@@ -240,7 +240,7 @@ export default function FundadoresPage() {
                         </div>
                         <Link
                             href="/registro?tipo=profesional&programa=fundador"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-teal-50 flex-shrink-0"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-teal-50 flex-shrink-0"
                         >
                             <UserPlus className="h-4 w-4 text-teal-800" aria-hidden="true" />
                             <span>Quiero ser Profesional Fundador</span>
