@@ -21,6 +21,7 @@ describe('Email Service', () => {
         })
 
         it('should log email to console in dev mode', async () => {
+            const warnSpy = jest.spyOn(console, 'warn').mockImplementation()
             const consoleSpy = jest.spyOn(console, 'log').mockImplementation()
 
             const result = await sendEmail({
@@ -30,9 +31,11 @@ describe('Email Service', () => {
             })
 
             expect(result.success).toBe(true)
-            expect(result.messageId).toContain('dev-mode-')
-            expect(consoleSpy).toHaveBeenCalledWith('📧 [EMAIL SERVICE - DEV MODE]')
+            expect(result.messageId).toMatch(/^simulated-/)
+            expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Simulando envío'), 'test@example.com')
+            expect(consoleSpy).toHaveBeenCalledWith('Subject:', 'Test Subject')
 
+            warnSpy.mockRestore()
             consoleSpy.mockRestore()
         })
     })
