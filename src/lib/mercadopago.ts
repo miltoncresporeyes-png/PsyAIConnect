@@ -25,6 +25,17 @@ export interface MercadoPagoPreferenceResult {
     sandboxInitPoint: string
 }
 
+/** Mercado Pago solo acepta retorno automático y notificaciones hacia direcciones públicas https (no localhost). */
+function isPublicHttps(url: string | undefined): boolean {
+    try {
+        if (!url) return false
+        const u = new URL(url)
+        return u.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(u.hostname) && !u.hostname.endsWith('.localhost')
+    } catch {
+        return false
+    }
+}
+
 function getMercadoPagoAccessToken(): string {
     return process.env.MERCADOPAGO_ACCESS_TOKEN || ''
 }
@@ -60,12 +71,13 @@ export async function createMercadoPagoPreference(
         },
         external_reference: params.externalReference,
         back_urls: params.backUrls,
-        auto_return: 'approved',
+        // Sin dirección pública (desarrollo local) se omite el retorno automático: la persona vuelve con el botón de Mercado Pago
+        ...(isPublicHttps(params.backUrls.success) && { auto_return: 'approved' }),
         statement_descriptor: 'PSYDOCTOR',
         // El enlace de pago caduca a las 48 h: la orden pendiente no queda abierta para siempre
         expires: true,
         expiration_date_to: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
-        ...(params.notificationUrl && { notification_url: params.notificationUrl }),
+        ...(isPublicHttps(params.notificationUrl) && { notification_url: params.notificationUrl }),
     }
 
     const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
