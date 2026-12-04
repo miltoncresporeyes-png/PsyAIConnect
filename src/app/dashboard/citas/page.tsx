@@ -175,7 +175,7 @@ export default function CitasPage() {
                 />
 
                 {/* Filter Tabs */}
-                <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Filtrar citas">
+                <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filtrar citas">
                     {(['upcoming', 'past', 'all'] as const).map(f => (
                         <button
                             key={f}
@@ -200,7 +200,7 @@ export default function CitasPage() {
 
                 {/* Appointments List */}
                 {filteredAppointments.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-xs">
+                    <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-sm">
                         <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-3">
                             <Calendar className="w-6 h-6" />
                         </div>
@@ -213,11 +213,11 @@ export default function CitasPage() {
                                 : 'Cuando estés listo/a, te ayudamos a encontrar apoyo.'}
                         </p>
                         {!isProfessional ? (
-                            <Link href="/buscar" className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition">
+                            <Link href="/buscar" className="inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition">
                                 Encontrar apoyo
                             </Link>
                         ) : (
-                            <Link href="/dashboard/disponibilidad" className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition">
+                            <Link href="/dashboard/disponibilidad" className="inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition">
                                 Ver mi agenda
                             </Link>
                         )}
@@ -251,13 +251,13 @@ export default function CitasPage() {
                                                 <>
                                                     <button
                                                         onClick={() => handleAccept(apt.id)}
-                                                        className="rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-teal-800 whitespace-nowrap"
+                                                        className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800 whitespace-nowrap"
                                                     >
                                                         Aceptar
                                                     </button>
                                                     <button
                                                         onClick={() => handleReject(apt.id)}
-                                                        className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 whitespace-nowrap"
+                                                        className="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 whitespace-nowrap"
                                                     >
                                                         Rechazar
                                                     </button>
@@ -266,7 +266,7 @@ export default function CitasPage() {
                                             {needsReconfirm && (
                                                 <button
                                                     onClick={() => handleReconfirm(apt.id)}
-                                                    className="rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-teal-800 whitespace-nowrap"
+                                                    className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800 whitespace-nowrap"
                                                 >
                                                     Reconfirmar asistencia
                                                 </button>
@@ -274,7 +274,7 @@ export default function CitasPage() {
                                             {canMarkNoShow && (
                                                 <button
                                                     onClick={() => handleNoShow(apt.id)}
-                                                    className="rounded-lg border border-amber-300 px-3 py-1.5 text-sm font-medium text-amber-700 hover:bg-amber-50 whitespace-nowrap"
+                                                    className="rounded-lg border border-amber-300 px-3 py-2 text-sm font-medium text-amber-700 hover:bg-amber-50 whitespace-nowrap"
                                                 >
                                                     No se conectó
                                                 </button>

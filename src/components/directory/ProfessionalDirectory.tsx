@@ -90,7 +90,7 @@ export async function ProfessionalDirectory({ limit = 12 }: Props) {
                     </p>
                 </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
                     {professionals.map((professional) => {
                         const typeLabel =
                             TYPE_LABELS[professional.professionalType] ?? 'Profesional'
@@ -104,7 +104,7 @@ export async function ProfessionalDirectory({ limit = 12 }: Props) {
                             <li key={professional.slug}>
                                 <Link
                                     href={`/profesional/${professional.slug}`}
-                                    className="card p-5 flex flex-col h-full hover:border-primary-300"
+                                    className="card p-6 flex flex-col h-full hover:border-primary-300"
                                 >
                                     <div className="flex items-start gap-3 mb-3">
                                         <div className="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center font-bold text-primary-700 flex-shrink-0 overflow-hidden">
@@ -136,11 +136,11 @@ export async function ProfessionalDirectory({ limit = 12 }: Props) {
                                         </div>
                                     </div>
 
-                                    <ul className="flex flex-wrap gap-1.5 mb-3" role="list">
+                                    <ul className="flex flex-wrap gap-2 mb-3" role="list">
                                         {specialties.map((specialty) => (
                                             <li
                                                 key={specialty}
-                                                className="px-2.5 py-0.5 bg-primary-50 text-primary-700 rounded-full text-xs"
+                                                className="px-3 py-0.5 bg-primary-50 text-primary-700 rounded-full text-xs"
                                             >
                                                 {specialty}
                                             </li>

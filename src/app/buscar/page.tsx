@@ -78,7 +78,7 @@ function SearchContent() {
       <div className="border-b border-slate-200/70 bg-white/90 py-8 backdrop-blur-sm">
         <div className="container-wide">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs font-semibold text-teal-800 mb-3">
               <Sparkles className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
               <span>Directorio Oficial de Salud Mental</span>
             </div>
@@ -102,8 +102,8 @@ function SearchContent() {
           ) : professionals.length === 0 ? (
             /* Estado Sin Profesionales Reales Aprobados: Página de conversión */
             <div className="mx-auto max-w-2xl text-center py-12">
-              <div className="rounded-3xl border border-teal-100 bg-teal-50 p-6 sm:p-10 shadow-sm text-center">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-3xl bg-white text-teal-700 border border-teal-200">
+              <div className="rounded-2xl border border-teal-100 bg-teal-50 p-6 sm:p-10 shadow-sm text-center">
+                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-teal-700 border border-teal-200">
                   <MapPin className="h-8 w-8 text-teal-600" aria-hidden="true" />
                 </div>
 
@@ -134,7 +134,7 @@ function SearchContent() {
                   </span>
                   <Link
                     href="/registro?tipo=profesional"
-                    className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700 transition-colors shadow-sm"
                   >
                     <UserPlus className="h-4 w-4" />
                     <span>Únete como Profesional Fundador</span>
@@ -181,7 +181,7 @@ function SearchContent() {
                   <Link
                     key={prof.id}
                     href={`/profesional/${prof.slug}`}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-400 hover:shadow-md transition-all group flex flex-col justify-between"
+                    className="rounded-2xl border border-slate-200 bg-white p-6 hover:border-teal-400 hover:shadow-md transition-all group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-start gap-4 mb-4">
@@ -208,18 +208,18 @@ function SearchContent() {
                           <p className="text-xs text-slate-500 mt-0.5">
                             Inscrito en el Registro de la Superintendencia de Salud
                           </p>
-                          <div className="mt-1.5">
+                          <div className="mt-2">
                             <ReputationBadge compact score={prof.ratingScore} count={prof.ratingCount} tier={prof.reputationTier} isFounder={prof.isFounder} />
                           </div>
                         </div>
                       </div>
 
                       {prof.specialties.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mb-4">
+                        <div className="flex flex-wrap gap-2 mb-4">
                           {prof.specialties.slice(0, 3).map((spec) => (
                             <span
                               key={spec}
-                              className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px]"
+                              className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-lg text-xs"
                             >
                               {spec}
                             </span>

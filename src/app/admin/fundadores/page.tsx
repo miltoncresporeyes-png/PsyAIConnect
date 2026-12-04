@@ -182,7 +182,7 @@ export default function AdminFundadoresPage() {
             {/* Header & Badges */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <h1 className="page-title flex items-center gap-2">
                         <Sparkles className="h-6 w-6 text-teal-600" />
                         <span>Postulaciones Programa Profesionales Fundadores</span>
                     </h1>
@@ -210,7 +210,7 @@ export default function AdminFundadoresPage() {
 
             {/* Cupos Counter Banner */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-6 shadow-sm">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
                             Cupos Asignados
@@ -222,7 +222,7 @@ export default function AdminFundadoresPage() {
                         <span className="text-sm font-semibold text-teal-700">/ 20 cupos</span>
                     </div>
                     {approvedCount >= 20 ? (
-                        <span className="mt-2 inline-block rounded-full bg-rose-100 text-rose-800 font-bold px-2.5 py-0.5 text-xs">
+                        <span className="mt-2 inline-block rounded-full bg-rose-100 text-rose-800 font-bold px-3 py-0.5 text-xs">
                             Cupos completos (bloqueado)
                         </span>
                     ) : (
@@ -232,7 +232,7 @@ export default function AdminFundadoresPage() {
                     )}
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Postulaciones Pendientes
                     </span>
@@ -242,12 +242,12 @@ export default function AdminFundadoresPage() {
                         </span>
                         <span className="text-xs text-slate-500">por revisar</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-2">
+                    <p className="text-xs text-slate-400 mt-2">
                         Ningún perfil se publica sin aprobación manual.
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                         Total Postulaciones
                     </span>
@@ -255,14 +255,14 @@ export default function AdminFundadoresPage() {
                         <span className="text-3xl font-extrabold text-slate-900">{applications.length}</span>
                         <span className="text-xs text-slate-500">recibidas</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-2">
+                    <p className="text-xs text-slate-400 mt-2">
                         Términos aceptados: Versión 1.0
                     </p>
                 </div>
             </div>
 
             {/* Filter & Search Bar */}
-            <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                 <div className="relative w-full sm:w-80">
                     <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
@@ -290,7 +290,7 @@ export default function AdminFundadoresPage() {
             </div>
 
             {/* Table */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 {isLoading ? (
                     <div className="p-12 text-center">
                         <Loader2 className="h-8 w-8 animate-spin text-teal-600 mx-auto mb-2" />
@@ -303,7 +303,7 @@ export default function AdminFundadoresPage() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs text-slate-700">
-                            <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                            <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                                 <tr>
                                     <th className="px-4 py-3">Cupo</th>
                                     <th className="px-4 py-3">Postulante</th>
@@ -318,7 +318,7 @@ export default function AdminFundadoresPage() {
                             <tbody className="divide-y divide-slate-100">
                                 {filtered.map((app) => (
                                     <tr key={app.id} className="hover:bg-slate-50/70 transition">
-                                        <td className="px-4 py-3.5 font-bold">
+                                        <td className="px-4 py-4 font-bold">
                                             {app.numeroCupo ? (
                                                 <span className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-teal-100 text-teal-900 font-extrabold text-xs">
                                                     #{app.numeroCupo}
@@ -328,16 +328,16 @@ export default function AdminFundadoresPage() {
                                             )}
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             <div className="font-semibold text-slate-900">{app.nombreCompleto}</div>
-                                            <div className="text-[11px] text-slate-500 font-mono">{app.rut}</div>
-                                            <div className="text-[11px] text-teal-700 font-medium capitalize">
+                                            <div className="text-xs text-slate-500 font-mono">{app.rut}</div>
+                                            <div className="text-xs text-teal-700 font-medium capitalize">
                                                 {app.profesion === 'psicologo' ? 'Psicólogo/a' : 'Psiquiatra'}
                                             </div>
-                                            <div className="text-[11px] text-slate-400">{app.email} · {app.telefono}</div>
+                                            <div className="text-xs text-slate-400">{app.email} · {app.telefono}</div>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             <div className="font-mono font-semibold text-slate-900">
                                                 N° {app.registroSuperintendencia}
                                             </div>
@@ -345,7 +345,7 @@ export default function AdminFundadoresPage() {
                                                 type="button"
                                                 onClick={() => handleToggleVerificado(app)}
                                                 disabled={processingId === app.id}
-                                                className={`mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold transition ${
+                                                className={`mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold transition ${
                                                     app.verificadoEnRegistro
                                                         ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
                                                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -365,12 +365,12 @@ export default function AdminFundadoresPage() {
                                             </button>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             <div className="capitalize text-slate-800 font-medium">{app.modalidadAtencion}</div>
-                                            <div className="text-[11px] text-slate-500">{app.comunaRegion}</div>
+                                            <div className="text-xs text-slate-500">{app.comunaRegion}</div>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             <div className="text-slate-700">
                                                 {new Date(app.fechaAceptacion).toLocaleDateString('es-CL', {
                                                     day: '2-digit',
@@ -378,14 +378,14 @@ export default function AdminFundadoresPage() {
                                                     year: 'numeric',
                                                 })}
                                             </div>
-                                            <div className="text-[11px] text-slate-400">
+                                            <div className="text-xs text-slate-400">
                                                 Versión: <strong>{app.versionTerminos}</strong>
                                             </div>
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             {app.fechaInicioBeneficio && app.fechaFinBeneficio ? (
-                                                <div className="text-[11px]">
+                                                <div className="text-xs">
                                                     <div className="text-emerald-700 font-medium flex items-center gap-1">
                                                         <Calendar className="h-3 w-3" />
                                                         <span>12 meses activos</span>
@@ -395,13 +395,13 @@ export default function AdminFundadoresPage() {
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <span className="text-slate-300 text-[11px]">No iniciada</span>
+                                                <span className="text-slate-300 text-xs">No iniciada</span>
                                             )}
                                         </td>
 
-                                        <td className="px-4 py-3.5">
+                                        <td className="px-4 py-4">
                                             <span
-                                                className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                                className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                                                     app.estado === 'aprobado'
                                                         ? 'bg-teal-100 text-teal-800 border border-teal-200'
                                                         : app.estado === 'rechazado'
@@ -412,20 +412,20 @@ export default function AdminFundadoresPage() {
                                                 {app.estado}
                                             </span>
                                             {app.motivoRechazo && (
-                                                <div className="text-[10px] text-rose-600 mt-1 max-w-[150px] truncate" title={app.motivoRechazo}>
+                                                <div className="text-xs text-rose-600 mt-1 max-w-[150px] truncate" title={app.motivoRechazo}>
                                                     Motivo: {app.motivoRechazo}
                                                 </div>
                                             )}
                                         </td>
 
-                                        <td className="px-4 py-3.5 text-right space-x-1.5 whitespace-nowrap">
+                                        <td className="px-4 py-4 text-right space-x-2 whitespace-nowrap">
                                             {app.estado === 'pendiente' && (
                                                 <>
                                                     <button
                                                         type="button"
                                                         onClick={() => handleApprove(app)}
                                                         disabled={processingId === app.id || approvedCount >= 20}
-                                                        className="inline-flex items-center gap-1 px-3 py-2.5 sm:py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs disabled:opacity-40 transition"
+                                                        className="inline-flex items-center gap-1 px-3 py-3 sm:py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs disabled:opacity-40 transition"
                                                     >
                                                         {processingId === app.id ? (
                                                             <Loader2 className="h-3 w-3 animate-spin" />
@@ -439,7 +439,7 @@ export default function AdminFundadoresPage() {
                                                         type="button"
                                                         onClick={() => openRejectModal(app)}
                                                         disabled={processingId === app.id}
-                                                        className="inline-flex items-center gap-1 px-3 py-2.5 sm:py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs transition"
+                                                        className="inline-flex items-center gap-1 px-3 py-3 sm:py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs transition"
                                                     >
                                                         <XCircle className="h-3 w-3" />
                                                         <span>Rechazar</span>
@@ -448,13 +448,13 @@ export default function AdminFundadoresPage() {
                                             )}
 
                                             {app.estado === 'aprobado' && (
-                                                <span className="text-[11px] text-teal-700 font-semibold">
+                                                <span className="text-xs text-teal-700 font-semibold">
                                                     Fundador #{app.numeroCupo} activo
                                                 </span>
                                             )}
 
                                             {app.estado === 'rechazado' && (
-                                                <span className="text-[11px] text-rose-500 font-medium">
+                                                <span className="text-xs text-rose-500 font-medium">
                                                     Postulación rechazada
                                                 </span>
                                             )}
@@ -470,7 +470,7 @@ export default function AdminFundadoresPage() {
             {/* Modal de Rechazo con Motivo Obligatorio */}
             {showRejectModal && rejectApp && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-                    <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-scale-in">
+                    <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg border border-slate-200 animate-scale-in">
                         <h3 className="text-base font-bold text-slate-900 mb-1">
                             Rechazar Postulación
                         </h3>
@@ -479,7 +479,7 @@ export default function AdminFundadoresPage() {
                         </p>
 
                         {actionError && (
-                            <div className="rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-700 mb-3 flex items-start gap-1.5">
+                            <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700 mb-3 flex items-start gap-2">
                                 <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
                                 <span>{actionError}</span>
                             </div>
@@ -514,7 +514,7 @@ export default function AdminFundadoresPage() {
                                 type="button"
                                 onClick={handleConfirmReject}
                                 disabled={processingId === rejectApp.id}
-                                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition disabled:opacity-50 flex items-center gap-1.5"
+                                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition disabled:opacity-50 flex items-center gap-2"
                             >
                                 {processingId === rejectApp.id && <Loader2 className="h-3 w-3 animate-spin" />}
                                 <span>Confirmar Rechazo</span>

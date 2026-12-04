@@ -66,7 +66,7 @@ export default function EmotionalCheckInCard() {
   }
 
   return (
-    <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs mb-6">
+    <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm mb-6">
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center">
@@ -76,7 +76,7 @@ export default function EmotionalCheckInCard() {
             ¿Cómo te sientes hoy?
           </h3>
         </div>
-        <span className="text-[11px] text-slate-400 font-medium">Opcional</span>
+        <span className="text-xs text-slate-400 font-medium">Opcional</span>
       </div>
 
       <p className="text-xs text-slate-500 mb-4 leading-relaxed">
@@ -84,7 +84,7 @@ export default function EmotionalCheckInCard() {
       </p>
 
       {/* Botones de selección */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
         {[
           { key: 'mal', label: 'Mal', emoji: '😔', color: 'hover:border-rose-300 hover:bg-rose-50/50' },
           { key: 'regular', label: 'Regular', emoji: '😐', color: 'hover:border-amber-300 hover:bg-amber-50/50' },
@@ -113,7 +113,7 @@ export default function EmotionalCheckInCard() {
       </div>
 
       {savedSuccess && (
-        <p className="text-xs text-teal-700 flex items-center gap-1.5 mt-2 bg-teal-50 p-2 rounded-lg">
+        <p className="text-xs text-teal-700 flex items-center gap-2 mt-2 bg-teal-50 p-2 rounded-lg">
           <CheckCircle2 className="w-3.5 h-3.5" />
           Registrado solo para ti. Puedes borrar tu historial cuando desees desde Privacidad.
         </p>
@@ -135,7 +135,7 @@ export default function EmotionalCheckInCard() {
                 <ImmediateHelpModal />
                 <a
                   href="/buscar"
-                  className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-800 text-white hover:bg-teal-900 transition"
+                  className="inline-flex items-center px-3 py-2 rounded-full text-xs font-semibold bg-teal-800 text-white hover:bg-teal-900 transition"
                 >
                   Encontrar apoyo
                 </a>

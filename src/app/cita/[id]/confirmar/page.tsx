@@ -165,7 +165,7 @@ export default function ConfirmarCitaPage({ params }: Props) {
                             <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Check className="w-8 h-8 text-primary-600" />
                             </div>
-                            <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                            <h1 className="page-title mb-2">
                                 ¡Reserva solicitada!
                             </h1>
                             <p className="text-gray-600">

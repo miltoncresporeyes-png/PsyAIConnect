@@ -18,15 +18,15 @@ export function CTASection() {
             </div>
 
             <div className="container-wide">
-                <div className="mx-auto max-w-5xl rounded-[36px] border border-white/10 bg-white/[0.07] p-7 text-center shadow-[0_34px_100px_rgba(0,0,0,0.22)] backdrop-blur-xl md:p-10">
-                    <div className="mx-auto mb-5 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-cyan-50">
+                <div className="mx-auto max-w-5xl rounded-[36px] border border-white/10 bg-white/[0.07] p-8 text-center shadow-[0_34px_100px_rgba(0,0,0,0.22)] backdrop-blur-xl md:p-10">
+                    <div className="mx-auto mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-cyan-50">
                         Plataforma de salud mental creada para Chile
                     </div>
 
                     <h2 id="cta-heading" className="mx-auto max-w-3xl text-3xl font-bold text-white md:text-4xl lg:text-5xl">
                         Da el primer paso hacia tu bienestar, con certeza y transparencia
                     </h2>
-                    <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/78 md:text-xl">
+                    <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/78 md:text-xl">
                         Acceso a psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud, precios claros y boleta para reembolso según tu plan de Isapre o seguro.
                     </p>
 
@@ -59,7 +59,7 @@ export function CTASection() {
                     </div>
 
                     <div className="mt-8 grid gap-4 text-left md:grid-cols-3">
-                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-5">
+                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-6">
                             <div className="mb-3 flex items-center gap-2 text-white">
                                 <Check className="w-5 h-5 text-emerald-300" aria-hidden="true" />
                                 <span className="text-sm font-semibold">Para pacientes</span>
@@ -68,7 +68,7 @@ export function CTASection() {
                                 Encuentra al profesional indicado según tu motivo de consulta, reserva online y mantén el control ético de tu ficha.
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-5">
+                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-6">
                             <div className="mb-3 flex items-center gap-2 text-white">
                                 <Shield className="w-5 h-5 text-cyan-300" aria-hidden="true" />
                                 <span className="text-sm font-semibold">Privacidad</span>
@@ -77,7 +77,7 @@ export function CTASection() {
                                 Diseñada considerando la normativa chilena de protección de datos y derechos del paciente. Cifrado en tránsito (TLS) y en reposo (AES-256).
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-5">
+                        <div className="rounded-2xl border border-white/10 bg-teal-950/30 p-6">
                             <div className="mb-3 flex items-center gap-2 text-white">
                                 <Users className="w-5 h-5 text-teal-300" aria-hidden="true" />
                                 <span className="text-sm font-semibold">Para profesionales</span>

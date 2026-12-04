@@ -62,9 +62,9 @@ export function ClinicalConsentForm({
 
     return (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-            <div className="bg-white rounded-xl shadow-2xl max-w-3xl w-full my-8">
+            <div className="bg-white rounded-xl shadow-lg max-w-3xl w-full my-8">
                 {/* Header */}
-                <div className="bg-primary-600 text-white p-6 rounded-t-xl">
+                <div className="bg-primary-800 text-white p-6 rounded-t-xl">
                     <div className="flex items-center gap-3 mb-2">
                         <FileText className="w-6 h-6" />
                         <h2 className="text-2xl font-heading font-bold">

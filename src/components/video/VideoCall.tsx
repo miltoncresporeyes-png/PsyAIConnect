@@ -185,7 +185,7 @@ export default function VideoCall({
         <p className="text-gray-400 text-center mb-6 max-w-md">{error}</p>
         <button
           onClick={onLeave}
-          className="px-6 py-3 bg-primary-600 hover:bg-primary-700 rounded-lg font-medium"
+          className="px-6 py-3 bg-primary-800 hover:bg-primary-900 rounded-lg font-medium"
         >
           Volver al dashboard
         </button>
@@ -208,7 +208,7 @@ export default function VideoCall({
 
         {/* Participant Count Badge */}
         <div className="absolute top-4 left-4 z-10">
-          <div className="bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full text-white text-sm flex items-center gap-2">
+          <div className="bg-black/50 backdrop-blur-sm px-3 py-2 rounded-full text-white text-sm flex items-center gap-2">
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             {participants} {participants === 1 ? 'participante' : 'participantes'}
           </div>
@@ -216,7 +216,7 @@ export default function VideoCall({
 
         {/* Session Duration */}
         <div className="absolute top-4 right-4 z-10">
-          <div className="bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full text-white text-sm">
+          <div className="bg-black/50 backdrop-blur-sm px-3 py-2 rounded-full text-white text-sm">
             <span className="font-mono">
               {Math.floor((Date.now() - sessionStartTime) / 60000)}:
               {String(Math.floor(((Date.now() - sessionStartTime) % 60000) / 1000)).padStart(2, '0')}

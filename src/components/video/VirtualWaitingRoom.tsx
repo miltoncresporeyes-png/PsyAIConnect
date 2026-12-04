@@ -369,7 +369,7 @@ export default function VirtualWaitingRoom({
       <button
         onClick={handleContinueToWaiting}
         disabled={!devices.camera || !devices.microphone}
-        className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Continuar a la sala de espera
         <ChevronRight className="w-5 h-5" />
@@ -397,12 +397,12 @@ export default function VirtualWaitingRoom({
       )}
 
       {/* Backup Channel Notice */}
-      <div className="p-3.5 bg-teal-50/70 border border-teal-200/80 rounded-xl text-xs text-teal-900 leading-relaxed text-center">
+      <div className="p-4 bg-teal-50/70 border border-teal-200/80 rounded-xl text-xs text-teal-900 leading-relaxed text-center">
         💡 <strong>Canal de respaldo:</strong> Si falla la conexión, tu profesional podrá contactarte directamente al número o correo registrado en tu perfil.
       </div>
 
       <div className="text-center">
-        <div className="w-24 h-24 bg-gradient-to-br from-sky-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
+        <div className="w-24 h-24 bg-gradient-to-br from-sky-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
           <Clock className="w-12 h-12 text-sky-600 animate-pulse" />
         </div>
         <h2 className="text-2xl font-bold text-gray-800 mb-2">
@@ -477,7 +477,7 @@ export default function VirtualWaitingRoom({
   const renderReady = () => (
     <div className="space-y-6">
       <div className="text-center">
-        <div className="w-24 h-24 bg-gradient-to-br from-emerald-100 to-green-100 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
+        <div className="w-24 h-24 bg-gradient-to-br from-emerald-100 to-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
           <CheckCircle className="w-12 h-12 text-emerald-600" />
         </div>
         <h2 className="text-2xl font-bold text-gray-800 mb-2">
@@ -531,7 +531,7 @@ export default function VirtualWaitingRoom({
       {/* Enter Button */}
       <button
         onClick={onReady}
-        className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 text-lg"
+        className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-lg"
       >
         <Video className="w-5 h-5" />
         Entrar a la sesión
@@ -541,7 +541,7 @@ export default function VirtualWaitingRoom({
 
   const renderConnecting = () => (
     <div className="space-y-6 text-center">
-      <div className="w-24 h-24 bg-gradient-to-br from-sky-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5">
+      <div className="w-24 h-24 bg-gradient-to-br from-sky-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
         <Loader2 className="w-12 h-12 text-sky-600 animate-spin" />
       </div>
       <h2 className="text-2xl font-bold text-gray-800">
@@ -590,7 +590,7 @@ export default function VirtualWaitingRoom({
         </div>
 
         {/* Main Card */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl p-8 border border-white/50">
+        <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-lg p-8 border border-white/50">
           {status === WaitingRoomStatus.CHECK_IN && renderCheckIn()}
           {status === WaitingRoomStatus.WAITING && renderWaiting()}
           {status === WaitingRoomStatus.READY && renderReady()}

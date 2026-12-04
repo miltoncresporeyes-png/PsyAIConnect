@@ -132,7 +132,7 @@ export default function MonthlyReportViewer() {
         <div className="space-y-6">
             {/* Header con selectores */}
             <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-                <h1 className="text-2xl font-bold text-gray-900 mb-6">
+                <h1 className="page-title mb-6">
                     📊 Reportes Mensuales
                 </h1>
 
@@ -360,7 +360,7 @@ export default function MonthlyReportViewer() {
                     <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                             <h2 className="text-xl font-bold">📄 Estado de Boletas ({report.invoices.length})</h2>
-                            <span className="inline-flex items-center gap-1.5 text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-medium self-start sm:self-auto">
+                            <span className="inline-flex items-center gap-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full font-medium self-start sm:self-auto">
                                 <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                                 Emisión automática de boletas: Próximamente
                             </span>
@@ -368,7 +368,7 @@ export default function MonthlyReportViewer() {
 
                         {/* Observación informativa de etapa de implementación */}
                         <div className="mb-6 rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 text-xs text-amber-900 leading-relaxed">
-                            <div className="flex items-start gap-2.5">
+                            <div className="flex items-start gap-3">
                                 <span className="text-base leading-none">ℹ️</span>
                                 <div>
                                     <p className="font-semibold text-amber-950">

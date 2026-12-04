@@ -298,7 +298,7 @@ export default function ReservarPage({ params }: Props) {
                         {/* Back link */}
                         <Link
                             href={`/profesional/${params.slug}`}
-                            className="inline-flex items-center gap-1 text-gray-500 hover:text-gray-700 mb-5"
+                            className="inline-flex items-center gap-1 text-gray-500 hover:text-gray-700 mb-6"
                         >
                             <ChevronLeft className="w-4 h-4" />
                             Volver al perfil
@@ -307,7 +307,7 @@ export default function ReservarPage({ params }: Props) {
                         <div className="grid lg:grid-cols-3 gap-6">
                             {/* Calendar / Booking Flow */}
                             <div className="lg:col-span-2">
-                                <div className="dashboard-panel p-5 md:p-6">
+                                <div className="dashboard-panel p-6 md:p-6">
                                     {/* Step Indicator */}
                                     <div className="flex items-center gap-3 mb-6 flex-wrap">
                                         {(requiresConsent && !hasSignedConsent
@@ -323,7 +323,7 @@ export default function ReservarPage({ params }: Props) {
 
                                             return (
                                                 <div key={label} className="flex items-center gap-2">
-                                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${isComplete ? 'bg-primary-600 text-white' :
+                                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${isComplete ? 'bg-primary-800 text-white' :
                                                         isActive ? 'bg-primary-100 text-primary-600 border-2 border-primary-600' :
                                                             'bg-gray-100 text-gray-400'
                                                         }`}>
@@ -347,7 +347,7 @@ export default function ReservarPage({ params }: Props) {
                                     {/* Step: Date Selection */}
                                     {step === 'date' && (
                                         <div>
-                                            <h2 className="text-xl font-heading font-semibold mb-5">
+                                            <h2 className="text-xl font-heading font-semibold mb-6">
                                                 Selecciona una fecha
                                             </h2>
 
@@ -391,7 +391,7 @@ export default function ReservarPage({ params }: Props) {
                                                             key={date.toISOString()}
                                                             onClick={() => isAvailable && handleDateSelect(date)}
                                                             disabled={!isAvailable}
-                                                            className={`p-3 rounded-lg text-center transition-colors ${isSelected ? 'bg-primary-600 text-white' :
+                                                            className={`p-3 rounded-lg text-center transition-colors ${isSelected ? 'bg-primary-800 text-white' :
                                                                 isAvailable ? 'hover:bg-primary-50 text-gray-900' :
                                                                     'text-gray-300 cursor-not-allowed'
                                                                 } ${isToday && !isSelected ? 'ring-2 ring-primary-200' : ''}`}
@@ -421,7 +421,7 @@ export default function ReservarPage({ params }: Props) {
                                             <h2 className="text-xl font-heading font-semibold mb-2">
                                                 Selecciona una hora
                                             </h2>
-                                            <p className="text-gray-600 mb-5">
+                                            <p className="text-gray-600 mb-6">
                                                 {selectedDate.toLocaleDateString('es-CL', {
                                                     weekday: 'long',
                                                     day: 'numeric',
@@ -457,7 +457,7 @@ export default function ReservarPage({ params }: Props) {
 
                                             {/* Selección de modalidad - solo si el profesional ofrece ambas */}
                                             {selectedTime && professional.modality === 'BOTH' && (
-                                                <div className="mt-6 pt-5 border-t border-gray-100">
+                                                <div className="mt-6 pt-6 border-t border-gray-100">
                                                     <h3 className="text-lg font-heading font-semibold mb-4">
                                                         ¿Cómo prefieres tu sesión?
                                                     </h3>
@@ -491,7 +491,7 @@ export default function ReservarPage({ params }: Props) {
                                     {/* Step: Consent */}
                                     {step === 'consent' && requiresConsent && !hasSignedConsent && (
                                         <div>
-                                            <div className="mb-5 p-4 bg-primary-50 border border-primary-200 rounded-xl">
+                                            <div className="mb-6 p-4 bg-primary-50 border border-primary-200 rounded-xl">
                                                 <div className="flex items-start gap-3">
                                                     <FileText className="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0" />
                                                     <div>
@@ -525,12 +525,12 @@ export default function ReservarPage({ params }: Props) {
                                                 ← Cambiar hora
                                             </button>
 
-                                            <h2 className="text-xl font-heading font-semibold mb-5">
+                                            <h2 className="text-xl font-heading font-semibold mb-6">
                                                 Confirma tu reserva
                                             </h2>
 
                                             {/* Resumen de modalidad seleccionada */}
-                                            <div className="mb-5 p-4 bg-gray-50 rounded-xl">
+                                            <div className="mb-6 p-4 bg-gray-50 rounded-xl">
                                                 <p className="text-sm text-gray-500 mb-1">Modalidad seleccionada</p>
                                                 <div className="flex items-center gap-2">
                                                     {selectedModality === 'ONLINE' ? (
@@ -559,7 +559,7 @@ export default function ReservarPage({ params }: Props) {
                                             </div>
 
                                             {/* Reason */}
-                                            <div className="mb-5">
+                                            <div className="mb-6">
                                                 <label className="label">¿Qué te gustaría trabajar? (opcional)</label>
                                                 <textarea
                                                     value={consultationReason}
@@ -574,7 +574,7 @@ export default function ReservarPage({ params }: Props) {
 
                                             {/* Guest email (only when not authenticated) */}
                                             {!session && (
-                                                <div className="mb-5">
+                                                <div className="mb-6">
                                                     <label className="block text-sm font-medium text-slate-700 mb-2">
                                                         Correo electrónico <span className="text-rose-600">*</span>
                                                     </label>
@@ -583,7 +583,7 @@ export default function ReservarPage({ params }: Props) {
                                                         value={guestEmail}
                                                         onChange={(e) => setGuestEmail(e.target.value)}
                                                         placeholder="tu@correo.cl"
-                                                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
+                                                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-1 focus:ring-teal-700"
                                                     />
                                                     <p className="text-xs text-gray-500 mt-1">
                                                         Se creará una cuenta de invitado asociada a este correo.
@@ -592,7 +592,7 @@ export default function ReservarPage({ params }: Props) {
                                             )}
 
                                             {/* Política de cancelación */}
-                                            <label className="flex items-start gap-3 mb-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4 cursor-pointer">
+                                            <label className="flex items-start gap-3 mb-6 rounded-xl border border-slate-200 bg-slate-50/60 p-4 cursor-pointer">
                                                 <input
                                                     type="checkbox"
                                                     checked={policyAccepted}
@@ -626,9 +626,9 @@ export default function ReservarPage({ params }: Props) {
 
                             {/* Sidebar - Summary */}
                             <div className="lg:col-span-1">
-                                <div className="dashboard-panel p-5 md:p-6 sticky top-24">
+                                <div className="dashboard-panel p-6 md:p-6 sticky top-24">
                                     {/* Professional info */}
-                                    <div className="flex items-center gap-4 mb-5 pb-5 border-b border-gray-100">
+                                    <div className="flex items-center gap-4 mb-6 pb-6 border-b border-gray-100">
                                         <div className="w-14 h-14 rounded-xl bg-primary-100 flex items-center justify-center overflow-hidden relative">
                                             {professional.user.image ? (
                                                 <Image
@@ -667,7 +667,7 @@ export default function ReservarPage({ params }: Props) {
                                     )}
 
                                     {/* Booking Summary */}
-                                    <div className="space-y-3 mb-5">
+                                    <div className="space-y-3 mb-6">
                                         {selectedDate && (
                                             <div className="flex items-center gap-3 text-gray-600">
                                                 <Calendar className="w-5 h-5 text-gray-400" />
@@ -689,7 +689,7 @@ export default function ReservarPage({ params }: Props) {
                                     </div>
 
                                     {/* Price */}
-                                    <div className="pt-5 border-t border-gray-100">
+                                    <div className="pt-6 border-t border-gray-100">
                                         <div className="flex items-center justify-between">
                                             <span className="text-gray-600">Total a pagar</span>
                                             <span className="text-2xl font-bold text-gray-900">

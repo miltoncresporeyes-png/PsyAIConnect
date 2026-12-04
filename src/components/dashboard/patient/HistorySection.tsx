@@ -9,7 +9,7 @@ interface HistorySectionProps {
 
 export function HistorySection({ hasHistory }: HistorySectionProps) {
     return (
-        <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+        <div className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
             <h3 className="text-sm font-semibold text-gray-900 mb-1">Mi historial</h3>
             <p className="text-xs text-gray-500 mb-4">
                 Tu información organizada y bajo tu control.
@@ -26,7 +26,7 @@ export function HistorySection({ hasHistory }: HistorySectionProps) {
                         </div>
                         <div>
                             <span className="text-sm font-medium text-gray-800">Indicaciones de mi profesional</span>
-                            <span className="block text-[11px] text-teal-600 font-normal">Acompañamiento clínico</span>
+                            <span className="block text-xs text-teal-600 font-normal">Acompañamiento clínico</span>
                         </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />

@@ -90,69 +90,113 @@
     @apply font-semibold underline hover:no-underline;
   }
 
-  /* Button variants */
+  /* ============================================
+     DESIGN SYSTEM (escala de 8 px: 4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)
+     Botones: sm 32/40 · md 40/44 · lg 48 (alto en escritorio / móvil).
+     Radios: controles 8 (lg) · tarjetas 12 (xl) · modales 16 (2xl) · chips y avatares full.
+     Sombras: tarjetas sm · menús md · modales lg.
+     Texto mínimo: 12 px (text-xs).
+     ============================================ */
+
+  /* Tipografía */
+  .page-title {
+    @apply font-heading text-2xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .section-title {
+    @apply font-heading text-xl font-semibold text-slate-900;
+  }
+
+  .card-title {
+    @apply text-base font-semibold text-slate-900;
+  }
+
+  .body-text {
+    @apply text-sm leading-6 text-slate-600;
+  }
+
+  .caption {
+    @apply text-xs text-slate-500;
+  }
+
+  /* Botones */
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 sm:min-h-10;
   }
 
   .btn-primary {
-    @apply btn bg-primary-900 text-white hover:bg-primary-800 focus:ring-primary-900 px-6 py-3;
+    @apply btn bg-primary-800 text-white hover:bg-primary-900;
   }
 
   .btn-secondary {
-    @apply btn bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus:ring-secondary-500 px-6 py-3;
+    @apply btn bg-slate-100 text-slate-900 hover:bg-slate-200;
   }
 
   .btn-outline {
-    @apply btn border-2 border-primary-900 text-primary-900 hover:bg-primary-50 focus:ring-primary-900 px-6 py-3;
+    @apply btn border border-primary-800 text-primary-800 hover:bg-primary-50;
   }
 
   .btn-outline-light {
-    @apply btn border-2 border-white/30 text-white hover:bg-white/10 focus:ring-white px-6 py-3;
+    @apply btn border border-white/30 text-white hover:bg-white/10;
   }
 
   .btn-ghost {
-    @apply btn text-gray-600 hover:bg-gray-100 focus:ring-gray-500 px-4 py-2;
+    @apply btn text-slate-700 hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
   }
 
   .btn-sm {
-    @apply text-sm px-4 py-2;
+    @apply min-h-10 px-3 text-sm sm:min-h-8;
   }
 
   .btn-lg {
-    @apply text-lg px-8 py-4;
+    @apply min-h-12 px-6 text-base sm:min-h-12;
   }
 
-  /* Card */
+  /* Tarjetas: estáticas por defecto; las clicables usan .card-interactive */
   .card {
-    @apply bg-white rounded-2xl border border-secondary-200 shadow-sm hover:shadow-md transition-all duration-300;
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .card-interactive {
+    @apply card transition-shadow duration-200 hover:shadow-md;
   }
 
   .card-glass {
-    @apply bg-white/80 backdrop-blur-md rounded-2xl border border-white/20 shadow-lg;
+    @apply rounded-2xl border border-white/20 bg-white/80 shadow-lg backdrop-blur-md;
   }
 
   .card-glass-dark {
-    @apply bg-primary-900/90 backdrop-blur-md rounded-2xl border border-white/10 shadow-lg;
+    @apply rounded-2xl border border-white/10 bg-primary-900/90 shadow-lg backdrop-blur-md;
   }
 
-  /* Input */
+  /* Formularios */
   .input {
-    @apply w-full px-4 py-3 rounded-lg border border-secondary-200 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-900 focus:border-transparent transition-all duration-200;
+    @apply min-h-11 w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-900 transition-colors duration-200 placeholder:text-slate-400 focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600/30 sm:min-h-10;
   }
 
   .input-error {
-    @apply border-red-500 focus:ring-red-500;
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/30;
   }
 
-  /* Label */
   .label {
-    @apply block text-sm font-medium text-gray-700 mb-1.5;
+    @apply mb-2 block text-sm font-medium text-slate-700;
   }
 
-  /* Badge */
+  .field-hint {
+    @apply mt-1 text-xs text-slate-500;
+  }
+
+  .field-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+
+  /* Badges (chips) */
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
   }
 
   .badge-primary {
@@ -160,16 +204,16 @@
   }
 
   .badge-verified {
-    @apply badge bg-green-100 text-green-700;
+    @apply badge bg-emerald-100 text-emerald-800;
   }
 
   .badge-pending {
-    @apply badge bg-yellow-100 text-yellow-700;
+    @apply badge bg-amber-100 text-amber-800;
   }
 
   /* Professional Card */
   .professional-card {
-    @apply card p-6 hover:border-primary-300 cursor-pointer flex flex-col;
+    @apply card-interactive flex cursor-pointer flex-col p-6 hover:border-primary-300;
     min-height: 280px;
   }
 
@@ -179,7 +223,7 @@
 
   /* Payment Method Badges */
   .badge-payment {
-    @apply px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-medium;
+    @apply rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700;
   }
 
   /* Section - Compact professional layout */

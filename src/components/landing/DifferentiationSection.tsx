@@ -33,14 +33,14 @@ export async function DifferentiationSection() {
                     </p>
                 </header>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" role="list" aria-label={t('sectionLabel')}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" role="list" aria-label={t('sectionLabel')}>
                     {items.map((item, index) => {
                         const Icon = iconList[index]
                         const s = styles[index]
                         return (
                             <article 
                                 key={index}
-                                className={`flex flex-col ${s.bgGradient} p-7 rounded-3xl border border-slate-100/80 ${s.borderAccent} shadow-sm hover:shadow-lg hover:shadow-teal-100/50 hover:-translate-y-0.5 transition-all duration-300`}
+                                className={`flex flex-col ${s.bgGradient} p-8 rounded-2xl border border-slate-100/80 ${s.borderAccent} shadow-sm hover:shadow-lg hover:shadow-teal-100/50 hover:-translate-y-0.5 transition-all duration-300`}
                                 role="listitem"
                             >
                                 <div 

@@ -64,7 +64,7 @@ export default function AdminAuditoriaPage() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Auditoría</h1>
+                <h1 className="page-title">Auditoría</h1>
                 <p className="text-sm text-slate-500">Registro de las acciones de los administradores. No contiene datos clínicos.</p>
             </header>
 
@@ -79,11 +79,11 @@ export default function AdminAuditoriaPage() {
                     />
                     <label className="flex flex-col gap-1 text-xs text-slate-500">
                         Desde
-                        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="rounded-lg border border-slate-200 px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900" />
+                        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-3 sm:py-2 text-sm text-slate-900" />
                     </label>
                     <label className="flex flex-col gap-1 text-xs text-slate-500">
                         Hasta
-                        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="rounded-lg border border-slate-200 px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900" />
+                        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-3 sm:py-2 text-sm text-slate-900" />
                     </label>
                 </div>
             </Card>
@@ -107,7 +107,7 @@ export default function AdminAuditoriaPage() {
                                         <Td>{r.adminName || 'Administrador'}</Td>
                                         <Td>
                                             {ACTION_LABELS[r.action] ?? r.action}
-                                            {describe(r) && <span className="ml-1.5 text-xs text-slate-500">({describe(r)})</span>}
+                                            {describe(r) && <span className="ml-2 text-xs text-slate-500">({describe(r)})</span>}
                                         </Td>
                                         <Td>
                                             {r.targetType === 'SYSTEM' ? (
@@ -132,7 +132,7 @@ export default function AdminAuditoriaPage() {
                             <li key={r.id} className="px-4 py-3">
                                 <p className="text-sm font-medium text-slate-900">
                                     {ACTION_LABELS[r.action] ?? r.action}
-                                    {describe(r) && <span className="ml-1.5 text-xs font-normal text-slate-500">({describe(r)})</span>}
+                                    {describe(r) && <span className="ml-2 text-xs font-normal text-slate-500">({describe(r)})</span>}
                                 </p>
                                 <p className="mt-0.5 text-xs text-slate-500">{r.adminName || 'Administrador'} · {formatDateTime(r.createdAt)}</p>
                                 <p className="mt-1 text-xs text-slate-600">

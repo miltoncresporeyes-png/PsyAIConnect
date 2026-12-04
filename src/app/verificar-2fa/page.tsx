@@ -135,11 +135,11 @@ function TwoFactorContent() {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-teal-50/60 to-white px-4">
-            <div className="w-full max-w-md card rounded-[28px] p-7 shadow-[0_24px_70px_rgba(15,23,42,0.08)] bg-white">
+            <div className="w-full max-w-md card rounded-[28px] p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)] bg-white">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-teal-100 text-teal-800">
                     <ShieldCheck className="h-7 w-7" />
                 </div>
-                <h1 className="text-2xl font-heading font-bold text-center text-gray-900 mb-2">
+                <h1 className="page-title text-center mb-2">
                     Confirma tu inicio de sesión
                 </h1>
                 <p className="text-gray-600 text-center mb-6 text-sm">
@@ -147,13 +147,13 @@ function TwoFactorContent() {
                 </p>
 
                 {error && (
-                    <div role="alert" className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+                    <div role="alert" className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-3 text-sm text-red-700">
                         <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                         <span>{error}</span>
                     </div>
                 )}
                 {info && !error && (
-                    <div className="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2.5 text-sm text-teal-900">{info}</div>
+                    <div className="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3 py-3 text-sm text-teal-900">{info}</div>
                 )}
 
                 <div className="flex justify-center gap-2 mb-6">
@@ -188,7 +188,7 @@ function TwoFactorContent() {
                             type="button"
                             onClick={sendCode}
                             disabled={isSending || countdown > 0}
-                            className="inline-flex items-center gap-1.5 font-medium text-teal-700 hover:text-teal-900 disabled:text-slate-400"
+                            className="inline-flex items-center gap-2 font-medium text-teal-700 hover:text-teal-900 disabled:text-slate-400"
                         >
                             <RefreshCw className={`h-4 w-4 ${isSending ? 'animate-spin' : ''}`} />
                             {countdown > 0 ? `Reenviar código en ${countdown}s` : 'Reenviar código'}

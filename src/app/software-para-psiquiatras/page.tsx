@@ -62,7 +62,7 @@ export default function SoftwareParaPsiquiatrasPage() {
                 <section className="relative py-14 md:py-20 bg-gradient-to-br from-teal-50/70 via-white to-slate-50 border-b border-slate-200/60">
                     <div className="container-wide">
                         <div className="max-w-3xl mx-auto text-center">
-                            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-200 shadow-2xs">
+                            <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-200 shadow-2xs">
                                 <Shield className="w-3.5 h-3.5" />
                                 Software Médico Especializado
                             </span>
@@ -135,7 +135,7 @@ export default function SoftwareParaPsiquiatrasPage() {
                         </p>
                         <Link
                             href="/registro?tipo=profesional&programa=fundador"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-950 shadow-xl hover:bg-slate-100 transition-all"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-teal-950 shadow-lg hover:bg-slate-100 transition-all"
                         >
                             <span>Postular al Programa Fundadores</span>
                             <ArrowRight className="w-5 h-5 ml-1" />

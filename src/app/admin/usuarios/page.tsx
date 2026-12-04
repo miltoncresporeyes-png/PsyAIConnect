@@ -52,7 +52,7 @@ function UsuariosInner() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Usuarios</h1>
+                <h1 className="page-title">Usuarios</h1>
                 {data && (
                     <p className="text-sm text-slate-500">
                         {formatNumber(data.summary.all)} en total · {formatNumber(data.summary.patients)} pacientes ·{' '}
@@ -99,7 +99,7 @@ function UsuariosInner() {
                                             <p className="text-xs text-slate-500">{u.email}</p>
                                         </Td>
                                         <Td>
-                                            <div className="flex flex-wrap items-center gap-1.5">
+                                            <div className="flex flex-wrap items-center gap-2">
                                                 <Pill tone={u.role === 'ADMIN' ? 'info' : 'neutral'}>{ROLE_LABELS[u.role] ?? u.role}</Pill>
                                                 {u.professional && (
                                                     <>
@@ -113,7 +113,7 @@ function UsuariosInner() {
                                         </Td>
                                         <Td>
                                             {u.isActive ? <Pill tone="ok">Activo</Pill> : <Pill tone="bad">Desactivado</Pill>}
-                                            {u.noShowCount > 0 && <p className="mt-1 text-[11px] text-amber-800">{u.noShowCount} inasistencia(s)</p>}
+                                            {u.noShowCount > 0 && <p className="mt-1 text-xs text-amber-800">{u.noShowCount} inasistencia(s)</p>}
                                         </Td>
                                         <Td className="tabular-nums">
                                             {u.professional ? `${formatNumber(u.professional.appointments)} atendidas/agendadas` : `${formatNumber(u.appointmentsAsPatient)} reservadas`}
@@ -147,7 +147,7 @@ function UsuariosInner() {
                                         </div>
                                         {u.isActive ? <Pill tone="ok">Activo</Pill> : <Pill tone="bad">Desactivado</Pill>}
                                     </div>
-                                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                    <div className="mt-2 flex flex-wrap items-center gap-2">
                                         <Pill tone={u.role === 'ADMIN' ? 'info' : 'neutral'}>{ROLE_LABELS[u.role] ?? u.role}</Pill>
                                         {u.professional && (
                                             <Pill tone={verificationTone[u.professional.verificationStatus] ?? 'neutral'}>
@@ -156,7 +156,7 @@ function UsuariosInner() {
                                         )}
                                         {u.professional && u.professional.tier !== 'STARTER' && <Pill tone="info">{TIER_LABELS[u.professional.tier]}</Pill>}
                                     </div>
-                                    <p className="mt-1.5 text-xs text-slate-500">
+                                    <p className="mt-2 text-xs text-slate-500">
                                         {u.professional ? `${formatNumber(u.professional.appointments)} citas` : `${formatNumber(u.appointmentsAsPatient)} reservas`} · registro {formatDate(u.createdAt)}
                                         {u.noShowCount > 0 ? ` · ${u.noShowCount} inasistencia(s)` : ''}
                                     </p>

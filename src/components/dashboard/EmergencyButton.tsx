@@ -22,7 +22,7 @@ export function EmergencyButton({ position = 'bottom-right' }: EmergencyButtonPr
             <div className={`fixed ${positionClasses[position]} z-50`}>
                 {isExpanded ? (
                     // Expanded Card
-                    <div className="bg-white rounded-2xl shadow-2xl border-2 border-red-500 p-6 max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
+                    <div className="bg-white rounded-2xl shadow-lg border-2 border-red-500 p-6 max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
                         <div className="flex items-start justify-between mb-4">
                             <div className="flex items-center gap-2">
                                 <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
@@ -100,7 +100,7 @@ export function EmergencyButton({ position = 'bottom-right' }: EmergencyButtonPr
                     // Compact Button
                     <button
                         onClick={() => setIsExpanded(true)}
-                        className="group bg-red-500 hover:bg-red-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
+                        className="group bg-red-500 hover:bg-red-600 text-white rounded-full p-4 shadow-lg hover:shadow-lg transition-all duration-200 hover:scale-105"
                         aria-label="Emergencia - Ver contactos de ayuda"
                     >
                         <div className="flex items-center gap-2">

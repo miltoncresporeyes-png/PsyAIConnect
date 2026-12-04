@@ -66,8 +66,8 @@ export function DesktopDashboardSidebar({
     <aside className="hidden md:flex flex-col w-64 border-r border-slate-200 bg-white min-h-[calc(100vh-4rem)] p-4 shrink-0">
       <div className="mb-6 px-3 py-2 bg-slate-50 rounded-xl border border-slate-100">
         <p className="text-xs font-semibold text-slate-800 truncate">{userName || 'Mi Cuenta'}</p>
-        <p className="text-[11px] text-slate-500 truncate">{userEmail || ''}</p>
-        <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-teal-50 text-teal-800 border border-teal-200">
+        <p className="text-xs text-slate-500 truncate">{userEmail || ''}</p>
+        <div className="mt-2 inline-flex items-center gap-2 px-2 py-0.5 rounded-full text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200">
           <span className="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
           {isProfessional ? 'Panel Profesional' : 'Panel de Paciente'}
         </div>
@@ -81,9 +81,9 @@ export function DesktopDashboardSidebar({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition ${
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium transition ${
                 isActive
-                  ? 'bg-teal-50 text-teal-900 font-bold border border-teal-200/60 shadow-xs'
+                  ? 'bg-teal-50 text-teal-900 font-bold border border-teal-200/60 shadow-sm'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
@@ -104,7 +104,7 @@ export function DesktopDashboardSidebar({
       <div className="pt-4 border-t border-slate-100">
         <button
           onClick={() => signOut({ callbackUrl: '/login' })}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-700 transition"
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-700 transition"
         >
           <LogOut className="w-4 h-4 text-slate-400" />
           <span>Cerrar sesión</span>

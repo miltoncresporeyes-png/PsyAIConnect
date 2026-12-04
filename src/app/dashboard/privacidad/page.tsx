@@ -133,40 +133,40 @@ export default function PrivacidadYConsentimientosPage() {
         </div>
 
         {/* 1. Qué datos tiene PsyDoctor sobre mí */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs mb-6">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm mb-6">
           <h3 className="text-sm font-bold text-slate-900 mb-2">
             1. Qué datos guarda PsyDoctor sobre ti
           </h3>
           <p className="text-xs text-slate-600 mb-3 leading-relaxed">
             Mantenemos únicamente la información estrictamente necesaria para facilitar tus citas y la facturación electrónica:
           </p>
-          <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4 mb-3">
+          <ul className="text-xs text-slate-600 space-y-2 list-disc pl-4 mb-3">
             <li>Datos de contacto y perfil: Nombre, correo electrónico y teléfono.</li>
             <li>Historial de citas: Fechas, horarios y modalidad acordada con el profesional.</li>
             <li>Comprobantes de pago y boletas de honorarios emitidas para tus reembolsos.</li>
             <li>Consentimientos legales y fecha exacta en que los aceptaste.</li>
           </ul>
-          <p className="text-[11px] text-slate-500 italic">
+          <p className="text-xs text-slate-500 italic">
             Las anotaciones clínicas que tu terapeuta realice son de custodia reservada y no se utilizan para fines de analítica ni publicidad.
           </p>
         </div>
 
         {/* 2. Con quién comparto mi información */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs mb-6">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm mb-6">
           <h3 className="text-sm font-bold text-slate-900 mb-2">
             2. Con quién compartes tu información
           </h3>
           {data?.assignedProfessional ? (
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-slate-800">
                   {data.assignedProfessional.name}
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   Acceso activo para fines de tu atención psicológica / psiquiátrica
                 </p>
               </div>
-              <span className="text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-medium">
                 Vigente
               </span>
             </div>
@@ -189,7 +189,7 @@ export default function PrivacidadYConsentimientosPage() {
                 <p className="text-xs font-semibold text-slate-800">
                   Compartir mi historial de sesiones si decido cambiar de profesional
                 </p>
-                <p className="text-[11px] text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   Por defecto viene desactivado. Si lo marcas, solo se compartirá con el nuevo especialista si tú lo autorizas expresamente al momento del cambio.
                 </p>
               </div>
@@ -199,7 +199,7 @@ export default function PrivacidadYConsentimientosPage() {
 
         {/* 3. Indicaciones de mi profesional (visible solo si existen) */}
         {data?.indications && data.indications.length > 0 && (
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs mb-6">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm mb-6">
             <h3 className="text-sm font-bold text-slate-900 mb-2">
               Indicaciones de mi profesional
             </h3>
@@ -214,7 +214,7 @@ export default function PrivacidadYConsentimientosPage() {
         )}
 
         {/* 4. Descarga de datos y Ejercicio de Derechos ARCO */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs mb-6">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm mb-6">
           <h3 className="text-sm font-bold text-slate-900 mb-2">
             3. Descarga de datos y ejercicio de tus derechos
           </h3>
@@ -222,11 +222,11 @@ export default function PrivacidadYConsentimientosPage() {
             Puedes solicitar copia de tu expediente de datos personales, rectificación, supresión o revocación de autorizaciones:
           </p>
 
-          <div className="flex flex-wrap gap-3 mb-5">
+          <div className="flex flex-wrap gap-3 mb-6">
             <button
               onClick={handleDownloadExport}
               disabled={downloadingData}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
             >
               {downloadingData ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -238,7 +238,7 @@ export default function PrivacidadYConsentimientosPage() {
 
             <Link
               href="/dashboard/cuenta#eliminar"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 transition"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Solicitar eliminación de cuenta</span>
@@ -253,7 +253,7 @@ export default function PrivacidadYConsentimientosPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
                   Tipo de solicitud:
                 </label>
                 <select
@@ -270,7 +270,7 @@ export default function PrivacidadYConsentimientosPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
                   Canal directo de privacidad:
                 </label>
                 <p className="text-xs text-slate-500 py-2">
@@ -280,7 +280,7 @@ export default function PrivacidadYConsentimientosPage() {
             </div>
 
             <div className="mb-3">
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Motivo o detalle de tu solicitud:
               </label>
               <textarea
@@ -289,7 +289,7 @@ export default function PrivacidadYConsentimientosPage() {
                 value={rightsReason}
                 onChange={(e) => setRightsReason(e.target.value)}
                 placeholder="Indica qué datos necesitas actualizar o consultar..."
-                className="w-full text-xs p-2.5 rounded-lg border border-slate-300 bg-white"
+                className="w-full text-xs p-3 rounded-lg border border-slate-300 bg-white"
               />
             </div>
 
@@ -305,7 +305,7 @@ export default function PrivacidadYConsentimientosPage() {
             <button
               type="submit"
               disabled={rightsSubmitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
             >
               {rightsSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
               <span>Enviar solicitud de derechos</span>
@@ -314,7 +314,7 @@ export default function PrivacidadYConsentimientosPage() {
         </div>
 
         {/* 5. Historial de Consentimientos Aceptados */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs mb-6">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm mb-6">
           <h3 className="text-sm font-bold text-slate-900 mb-2">
             4. Consentimientos vigentes
           </h3>
@@ -326,7 +326,7 @@ export default function PrivacidadYConsentimientosPage() {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
               <div>
                 <p className="font-semibold text-slate-800">Términos y Condiciones de Uso</p>
-                <p className="text-[11px] text-slate-500">Versión 1.0 • Aceptado al registrarse</p>
+                <p className="text-xs text-slate-500">Versión 1.0 • Aceptado al registrarse</p>
               </div>
               <Link href="/terminos" target="_blank" className="text-teal-700 hover:underline flex items-center gap-1 font-medium">
                 <span>Ver documento</span>
@@ -337,7 +337,7 @@ export default function PrivacidadYConsentimientosPage() {
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
               <div>
                 <p className="font-semibold text-slate-800">Política de Privacidad y Tratamiento de Datos</p>
-                <p className="text-[11px] text-slate-500">Versión 1.0 • Aceptado al registrarse</p>
+                <p className="text-xs text-slate-500">Versión 1.0 • Aceptado al registrarse</p>
               </div>
               <Link href="/privacidad" target="_blank" className="text-teal-700 hover:underline flex items-center gap-1 font-medium">
                 <span>Ver documento</span>

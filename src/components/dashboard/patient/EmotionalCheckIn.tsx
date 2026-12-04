@@ -26,7 +26,7 @@ export function EmotionalCheckIn() {
                                 className="flex flex-col items-center justify-center p-2 rounded-lg hover:bg-gray-50 transition-all border border-transparent hover:border-gray-200"
                             >
                                 <span className="text-xl mb-1">{option.emoji}</span>
-                                <span className="text-[10px] text-gray-500">{option.label}</span>
+                                <span className="text-xs text-gray-500">{option.label}</span>
                             </button>
                         ))}
                     </div>

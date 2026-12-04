@@ -285,7 +285,7 @@ export default function OrientadorInteligentePage() {
                 <div className="flex-1 flex items-center justify-center px-4 py-20">
                     <div className="w-full max-w-2xl">
                         <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1.5 text-xs font-semibold text-teal-800">
+                            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-4 py-2 text-xs font-semibold text-teal-800">
                                 <span>Orientador de Bienestar (Asistente Informativo)</span>
                             </div>
                             <h1 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3 leading-tight">
@@ -311,7 +311,7 @@ export default function OrientadorInteligentePage() {
                                         key={option.id}
                                         onClick={() => handleAnswer(currentQuestion.id, option.id)}
                                         className={`
-                                            group relative w-full text-left p-5 rounded-2xl border-2 transition-all duration-200
+                                            group relative w-full text-left p-6 rounded-2xl border-2 transition-all duration-200
                                             hover:scale-[1.02] hover:shadow-lg
                                             animate-in fade-in slide-in-from-bottom-2
                                             ${isSelected
@@ -437,7 +437,7 @@ function ResultsScreen({ answers, professionals, loading, onRestart }: ResultsSc
                     {professionals.map((prof, index) => (
                         <div
                             key={prof.id}
-                            className="bg-white rounded-3xl border-2 border-gray-200 hover:border-primary-300 p-6 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
+                            className="bg-white rounded-2xl border-2 border-gray-200 hover:border-primary-300 p-6 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
                             style={{ animationDelay: `${index * 100}ms` }}
                         >
                             <div className="flex flex-col md:flex-row gap-6">
@@ -448,7 +448,7 @@ function ResultsScreen({ answers, professionals, loading, onRestart }: ResultsSc
                                             <Users className="w-16 h-16 text-primary-600" />
                                         </div>
                                         {/* Match Badge */}
-                                        <div className="absolute -top-2 -right-2 bg-primary-600 text-white px-3 py-1.5 rounded-full shadow-lg">
+                                        <div className="absolute -top-2 -right-2 bg-primary-800 text-white px-3 py-2 rounded-full shadow-lg">
                                             <span className="text-sm font-bold">{prof.matchScore}%</span>
                                         </div>
                                     </div>

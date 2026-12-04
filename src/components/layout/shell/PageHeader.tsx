@@ -24,7 +24,7 @@ export function PageHeader({
     return (
         <div className={`page-header ${className}`}>
             <div className={`page-header-title ${titleClassName}`}>
-                <h1 className="text-2xl font-heading font-bold text-gray-900 truncate">{title}</h1>
+                <h1 className="page-title truncate">{title}</h1>
                 {description && (
                     <p className={`text-gray-600 mt-1 ${descriptionClassName}`}>{description}</p>
                 )}

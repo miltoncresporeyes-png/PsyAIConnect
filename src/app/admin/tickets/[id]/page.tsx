@@ -110,7 +110,7 @@ export default function AdminTicketDetailPage() {
                     <Pill tone="neutral">{TICKET_TYPE_LABELS[data.type]}</Pill>
                     {data.priority === 'HIGH' && <Pill tone="bad">Prioridad alta</Pill>}
                 </div>
-                <h1 className="mt-2 text-2xl font-semibold text-slate-900">{data.subject}</h1>
+                <h1 className="page-title mt-2">{data.subject}</h1>
                 <p className="text-sm text-slate-500">Recibido el {formatDateTime(data.createdAt)}</p>
             </header>
 
@@ -157,13 +157,13 @@ export default function AdminTicketDetailPage() {
                         <div className="space-y-3">
                             <label className="flex flex-col gap-1 text-xs text-slate-500">
                                 Estado
-                                <select value={status} onChange={(e) => setStatus(e.target.value as TicketStatusValue)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900">
+                                <select value={status} onChange={(e) => setStatus(e.target.value as TicketStatusValue)} className="rounded-lg border border-slate-200 bg-white px-3 py-3 sm:py-2 text-sm text-slate-900">
                                     {TICKET_STATUSES.map((s) => <option key={s} value={s}>{TICKET_STATUS_LABELS[s]}</option>)}
                                 </select>
                             </label>
                             <label className="flex flex-col gap-1 text-xs text-slate-500">
                                 Prioridad
-                                <select value={priority} onChange={(e) => setPriority(e.target.value as TicketPriorityValue)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2.5 sm:py-1.5 text-sm text-slate-900">
+                                <select value={priority} onChange={(e) => setPriority(e.target.value as TicketPriorityValue)} className="rounded-lg border border-slate-200 bg-white px-3 py-3 sm:py-2 text-sm text-slate-900">
                                     {TICKET_PRIORITIES.map((p) => <option key={p} value={p}>{TICKET_PRIORITY_LABELS[p]}</option>)}
                                 </select>
                             </label>
@@ -171,7 +171,7 @@ export default function AdminTicketDetailPage() {
                                 type="button"
                                 onClick={save}
                                 disabled={saving || !dirty}
-                                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                             >
                                 <Save className="h-4 w-4" aria-hidden /> {saving ? 'Guardando…' : 'Guardar cambios'}
                             </button>

@@ -28,7 +28,7 @@ function SimuladorContent() {
                 <CreditCard className="w-8 h-8 text-amber-600" />
             </div>
 
-            <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+            <h1 className="page-title mb-2">
                 Simulador de Pagos
             </h1>
 

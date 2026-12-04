@@ -148,7 +148,7 @@ export default function SessionCompleteModal({
 
     return (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-lg max-w-lg w-full max-h-[90vh] overflow-hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white">
                     {state === 'confirmation' && (
@@ -256,7 +256,7 @@ export default function SessionCompleteModal({
                                         onChange={(e) => setOptions(prev => ({ ...prev, recipeContent: e.target.value }))}
                                         placeholder="Medicamentos:&#10;- Sertralina 50mg - 1 comprimido al día&#10;- Lorazepam 1mg - Si requiere"
                                         rows={3}
-                                        className="w-full px-3 py-2 border rounded-lg text-sm font-mono ml-7"
+                                        className="w-full px-3 py-2 border rounded-lg text-sm font-mono ml-8"
                                     />
                                 )}
 
@@ -279,7 +279,7 @@ export default function SessionCompleteModal({
                                 </label>
 
                                 {options.generateCertificate && (
-                                    <div className="space-y-2 ml-7">
+                                    <div className="space-y-2 ml-8">
                                         <input
                                             type="text"
                                             value={options.diagnosis || ''}

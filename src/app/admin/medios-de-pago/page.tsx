@@ -42,7 +42,7 @@ export default function MediosDePagoPage() {
     return (
         <div className="space-y-4">
             <header>
-                <h1 className="text-2xl font-semibold text-slate-900">Medios de pago</h1>
+                <h1 className="page-title">Medios de pago</h1>
                 <p className="text-sm text-slate-500">
                     Define qué medios pueden ofrecer los profesionales. Un medio inactivo deja de elegirse y de mostrarse a los pacientes; la
                     elección guardada por cada profesional se conserva por si lo reactivas.

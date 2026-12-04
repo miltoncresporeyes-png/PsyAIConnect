@@ -18,9 +18,9 @@ const CRISIS_SAMU_PHONE = process.env.NEXT_PUBLIC_CRISIS_SAMU_PHONE || '131'
 export function CrisisBanner() {
   return (
     <div className="w-full max-w-full overflow-hidden bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200">
-      <div className="container-wide py-1.5 sm:py-2 max-w-full">
-        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1.5 text-xs sm:text-sm max-w-full">
-          <div className="flex items-center gap-1.5 text-amber-800 font-semibold">
+      <div className="container-wide py-2 sm:py-2 max-w-full">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-2 text-xs sm:text-sm max-w-full">
+          <div className="flex items-center gap-2 text-amber-800 font-semibold">
             <AlertTriangle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
             <span>¿Emergencia?</span>
           </div>
@@ -28,12 +28,12 @@ export function CrisisBanner() {
           {/* Línea prevención suicidio *4141 */}
           <a
             href={`tel:${CRISIS_SUICIDE_PHONE}`}
-            className="inline-flex items-center min-h-[44px] px-2 py-1 text-amber-950 font-bold bg-amber-100/80 rounded-md hover:bg-amber-200 transition-colors"
+            className="inline-flex items-center min-h-[44px] px-2 py-1 text-amber-950 font-bold bg-amber-100/80 rounded-lg hover:bg-amber-200 transition-colors"
             aria-label="Línea de prevención del suicidio asterisco 4141 disponible 24/7"
           >
             <Phone className="w-3.5 h-3.5 mr-1 text-amber-800" aria-hidden="true" />
             <span>*4141</span>
-            <span className="text-[11px] font-normal text-amber-700 ml-1">(24/7)</span>
+            <span className="text-xs font-normal text-amber-700 ml-1">(24/7)</span>
           </a>
 
           {/* Salud Responde */}

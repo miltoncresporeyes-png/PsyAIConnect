@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { runReminderCycle } from '@/lib/appointmentPolicy'
 import { runPlanExpiryReminders } from '@/lib/subscriptionReminders'
+import { runDataHygieneIfDue } from '@/lib/dataHygiene'
 import { runReviewInvites } from '@/lib/reviewInvites'
 import { recomputeAllReputations } from '@/lib/reputationSync'
 import { recordHeartbeat } from '@/lib/admin/heartbeat'
@@ -33,12 +34,14 @@ export async function GET(req: NextRequest) {
                 return { invited: 0, reminded: 0, recomputed: 0, failed: 1 }
             }
         })()
+        // Limpieza diaria de datos efímeros vencidos (mantiene pequeña la base de datos)
+        const hygiene = await runDataHygieneIfDue()
         const planReminders = await runPlanExpiryReminders().catch((err) => {
             console.error('Plan expiry reminders error:', err)
             return { sent: 0, failed: 1 }
         })
-        await recordHeartbeat('cron-recordatorios', 'ok', { result: { ...result, planReminders, reviews } })
-        return NextResponse.json({ ok: true, ...result, planReminders, reviews })
+        await recordHeartbeat('cron-recordatorios', 'ok', { result: { ...result, planReminders, reviews, hygiene } })
+        return NextResponse.json({ ok: true, ...result, planReminders, reviews, hygiene })
     } catch (error) {
         console.error('Reminder cycle error:', error)
         await recordHeartbeat('cron-recordatorios', 'error', {

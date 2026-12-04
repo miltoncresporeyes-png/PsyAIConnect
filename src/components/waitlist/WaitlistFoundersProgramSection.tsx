@@ -16,16 +16,16 @@ export function WaitlistFoundersProgramSection() {
                     <Heading level={2} editorial className="text-white mt-1">
                         Programa de Profesionales Fundadores
                     </Heading>
-                    <p className="text-sm sm:text-base text-slate-300 mt-3.5 leading-relaxed max-w-xl mx-auto">
+                    <p className="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed max-w-xl mx-auto">
                         Buscamos a los primeros profesionales de la salud mental que liderarán el estándar de atención digital en Chile.
                     </p>
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                     {/* Tarjeta 1 */}
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
                         <div>
-                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-5">
+                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-6">
                                 <Award className="h-5 w-5" aria-hidden="true" />
                             </div>
                             <Heading level={3} className="text-base sm:text-lg font-semibold text-white mb-2">
@@ -40,9 +40,9 @@ export function WaitlistFoundersProgramSection() {
                     </div>
 
                     {/* Tarjeta 2 */}
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
                         <div>
-                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-5">
+                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-6">
                                 <TrendingUp className="h-5 w-5" aria-hidden="true" />
                             </div>
                             <Heading level={3} className="text-base sm:text-lg font-semibold text-white mb-2">
@@ -55,9 +55,9 @@ export function WaitlistFoundersProgramSection() {
                     </div>
 
                     {/* Tarjeta 3 */}
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 flex flex-col justify-between hover:border-white/20 transition-colors duration-200">
                         <div>
-                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-5">
+                            <div className="h-10 w-10 rounded-xl bg-pino/30 text-bruma border border-pino/40 flex items-center justify-center mb-6">
                                 <Calendar className="h-5 w-5" aria-hidden="true" />
                             </div>
                             <Heading level={3} className="text-base sm:text-lg font-semibold text-white mb-2">
@@ -73,7 +73,7 @@ export function WaitlistFoundersProgramSection() {
                 <div className="mt-12 text-center">
                     <a
                         href="#lista-espera"
-                        className="inline-flex items-center gap-2 rounded-xl bg-white text-tinta px-6 py-3.5 text-sm font-semibold hover:bg-niebla transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
+                        className="inline-flex items-center gap-2 rounded-xl bg-white text-tinta px-6 py-4 text-sm font-semibold hover:bg-niebla transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
                     >
                         Postular como Profesional Fundador
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />

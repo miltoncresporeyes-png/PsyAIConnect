@@ -74,7 +74,7 @@ export default function EstadisticasPage() {
                         {/* Back to Dashboard */}
                         <BackToDashboard />
                         <div className="dashboard-header">
-                            <h1 className="text-2xl font-heading font-bold text-gray-900">
+                            <h1 className="page-title">
                                 Estadísticas
                             </h1>
                             <p className="text-gray-600">
@@ -111,8 +111,8 @@ export default function EstadisticasPage() {
                         </div>
 
                         {/* Comparison */}
-                        <div className="grid md:grid-cols-2 gap-5 mb-6">
-                            <div className="dashboard-panel p-5">
+                        <div className="grid md:grid-cols-2 gap-6 mb-6">
+                            <div className="dashboard-panel p-6">
                                 <h3 className="font-semibold text-gray-900 mb-4">Este mes vs. anterior</h3>
                                 <div className="flex items-center gap-4">
                                     <div className="flex-1">
@@ -135,7 +135,7 @@ export default function EstadisticasPage() {
                                 </div>
                             </div>
 
-                            <div className="dashboard-panel p-5">
+                            <div className="dashboard-panel p-6">
                                 <h3 className="font-semibold text-gray-900 mb-4">Tasa de completado</h3>
                                 <div className="flex items-center gap-4">
                                     <div className="flex-1">
@@ -192,7 +192,7 @@ function StatCard({
     }
 
     return (
-        <div className="dashboard-panel p-5">
+        <div className="dashboard-panel p-6">
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colorClasses[color]} mb-4`}>
                 <Icon className="w-6 h-6" />
             </div>

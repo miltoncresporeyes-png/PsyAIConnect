@@ -276,7 +276,7 @@ export default function CompletarPerfilPage() {
             <div className="max-w-2xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-6">
-                    <Link href="/" className="inline-flex items-center gap-2 mb-5">
+                    <Link href="/" className="inline-flex items-center gap-2 mb-6">
                         <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
                             <span className="text-white font-bold text-xl">P</span>
                         </div>
@@ -285,7 +285,7 @@ export default function CompletarPerfilPage() {
                         </span>
                     </Link>
 
-                    <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">
+                    <h1 className="page-title mb-2">
                         Completa tu perfil
                     </h1>
                     <p className="text-gray-600">
@@ -342,11 +342,11 @@ export default function CompletarPerfilPage() {
                 </div>
 
                 {/* Form Card */}
-                <div className="card rounded-[28px] p-6 shadow-[0_24px_70px_rgba(15,23,42,0.08)] md:p-7">
+                <div className="card rounded-[28px] p-6 shadow-[0_24px_70px_rgba(15,23,42,0.08)] md:p-8">
                     {/* Step 1: Personal Data */}
                     {currentStep === 1 && (
-                        <div className="space-y-5">
-                            <div className="text-center mb-5">
+                        <div className="space-y-6">
+                            <div className="text-center mb-6">
                                 <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-3">
                                     <User className="w-6 h-6 text-primary-600" />
                                 </div>
@@ -390,7 +390,7 @@ export default function CompletarPerfilPage() {
                                             key={option.value}
                                             type="button"
                                             onClick={() => updateField('gender', option.value)}
-                                            className={`px-4 py-2.5 rounded-lg border-2 text-sm font-medium transition-all
+                                            className={`px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all
                                                 ${formData.gender === option.value
                                                     ? 'border-primary-500 bg-primary-50 text-primary-700'
                                                     : 'border-gray-200 hover:border-gray-300 text-gray-600'
@@ -436,8 +436,8 @@ export default function CompletarPerfilPage() {
 
                     {/* Step 2: Context */}
                     {currentStep === 2 && (
-                        <div className="space-y-5">
-                            <div className="text-center mb-5">
+                        <div className="space-y-6">
+                            <div className="text-center mb-6">
                                 <div className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-3">
                                     <Heart className="w-6 h-6 text-secondary-600" />
                                 </div>
@@ -471,7 +471,7 @@ export default function CompletarPerfilPage() {
                                             key={option.value}
                                             type="button"
                                             onClick={() => updateField('occupationStatus', option.value)}
-                                            className={`px-4 py-2.5 rounded-lg border-2 text-sm font-medium transition-all
+                                            className={`px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all
                                                 ${formData.occupationStatus === option.value
                                                     ? 'border-primary-500 bg-primary-50 text-primary-700'
                                                     : 'border-gray-200 hover:border-gray-300 text-gray-600'
@@ -509,7 +509,7 @@ export default function CompletarPerfilPage() {
                                                 key={value}
                                                 type="button"
                                                 onClick={() => updateField('hasChildren', value)}
-                                                className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-medium transition-all
+                                                className={`flex-1 px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all
                                                     ${formData.hasChildren === value
                                                         ? 'border-primary-500 bg-primary-50 text-primary-700'
                                                         : 'border-gray-200 hover:border-gray-300 text-gray-600'
@@ -548,7 +548,7 @@ export default function CompletarPerfilPage() {
                                                 key={value}
                                                 type="button"
                                                 onClick={() => updateField('previousTherapy', value)}
-                                                className={`flex-1 px-4 py-2.5 rounded-lg border-2 text-sm font-medium transition-all
+                                                className={`flex-1 px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all
                                                     ${formData.previousTherapy === value
                                                         ? 'border-primary-500 bg-primary-50 text-primary-700'
                                                         : 'border-gray-200 hover:border-gray-300 text-gray-600'
@@ -566,8 +566,8 @@ export default function CompletarPerfilPage() {
 
                     {/* Step 3: Consultation Reason */}
                     {currentStep === 3 && (
-                        <div className="space-y-5">
-                            <div className="text-center mb-5">
+                        <div className="space-y-6">
+                            <div className="text-center mb-6">
                                 <div className="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-3">
                                     <Brain className="w-6 h-6 text-accent-600" />
                                 </div>
@@ -600,7 +600,7 @@ export default function CompletarPerfilPage() {
                                             key={area}
                                             type="button"
                                             onClick={() => toggleInterestArea(area)}
-                                            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all
+                                            className={`px-3 py-2 rounded-full text-sm font-medium transition-all
                                                 ${formData.interestAreas.includes(area)
                                                     ? 'bg-primary-500 text-white'
                                                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -659,8 +659,8 @@ export default function CompletarPerfilPage() {
 
                     {/* Step 4: Emergency Contact */}
                     {currentStep === 4 && (
-                        <div className="space-y-5">
-                            <div className="text-center mb-5">
+                        <div className="space-y-6">
+                            <div className="text-center mb-6">
                                 <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
                                     <Shield className="w-6 h-6 text-red-600" />
                                 </div>
@@ -704,7 +704,7 @@ export default function CompletarPerfilPage() {
                                             key={option.value}
                                             type="button"
                                             onClick={() => updateField('emergencyRelationship', option.value)}
-                                            className={`px-4 py-2.5 rounded-lg border-2 text-sm font-medium transition-all
+                                            className={`px-4 py-3 rounded-lg border-2 text-sm font-medium transition-all
                                                 ${formData.emergencyRelationship === option.value
                                                     ? 'border-primary-500 bg-primary-50 text-primary-700'
                                                     : 'border-gray-200 hover:border-gray-300 text-gray-600'
@@ -729,7 +729,7 @@ export default function CompletarPerfilPage() {
                     )}
 
                     {/* Navigation Buttons */}
-                    <div className="flex items-center justify-between mt-6 pt-5 border-t border-gray-100">
+                    <div className="flex items-center justify-between mt-6 pt-6 border-t border-gray-100">
                         {currentStep > 1 ? (
                             <button
                                 type="button"
@@ -786,7 +786,7 @@ export default function CompletarPerfilPage() {
                 </div>
 
                 {/* Privacy note */}
-                <p className="text-xs text-gray-400 text-center mt-5">
+                <p className="text-xs text-gray-400 text-center mt-6">
                     🔒 Tu información está protegida y solo será compartida con los profesionales que elijas.
                     <br />
                     <Link href="/privacidad" className="underline hover:text-gray-600">

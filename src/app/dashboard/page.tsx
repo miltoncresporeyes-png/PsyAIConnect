@@ -290,7 +290,7 @@ export default function DashboardPage() {
                     {/* =========================================================
                         HERO HEADER MÓVIL ENRIQUECIDO
                        ========================================================= */}
-                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-900 via-teal-950 to-slate-950 p-6 sm:p-8 text-white shadow-xl mb-6">
+                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-teal-950 to-slate-950 p-6 sm:p-8 text-white shadow-lg mb-6">
                         <div className="absolute top-0 right-0 -mt-10 -mr-10 h-48 w-48 rounded-full bg-teal-500/10 blur-2xl pointer-events-none" />
                         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                             <div className="flex items-center gap-4">
@@ -311,12 +311,12 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 border border-teal-300/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-200">
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/20 border border-teal-300/30 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-teal-200">
                                             <Sparkles className="h-3 w-3" />
                                             {isProfessional ? 'Portal Profesional' : 'Espacio de Bienestar'}
                                         </span>
                                         {isProfessional && professionalStats.isSuspended && (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-xs font-bold text-amber-200">
                                                 Agenda en pausa
                                             </span>
                                         )}
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                             <div className="flex items-center gap-2 self-start sm:self-center">
                                 <Link
                                     href="/dashboard/cuenta"
-                                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 text-xs font-semibold text-white transition backdrop-blur-xs"
+                                    className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 text-xs font-semibold text-white transition backdrop-blur-xs"
                                 >
                                     <Settings className="h-3.5 w-3.5 text-teal-200" />
                                     <span>Mi cuenta</span>
@@ -374,10 +374,10 @@ export default function DashboardPage() {
                                     hour12: false,
                                 })
                                 return (
-                                    <div className="rounded-2xl border border-teal-200/90 bg-white p-5 shadow-xs">
+                                    <div className="rounded-2xl border border-teal-200/90 bg-white p-6 shadow-sm">
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                             <div>
-                                                <span className="text-[10px] bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                                <span className="text-xs bg-teal-100 text-teal-800 font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
                                                     {canStart ? 'Sesión disponible ahora' : 'Tu próxima sesión'}
                                                 </span>
                                                 <h3 className="text-base font-bold text-slate-900 mt-2">{proNext.patientName}</h3>
@@ -388,7 +388,7 @@ export default function DashboardPage() {
                                             </div>
                                             <Link
                                                 href={`/dashboard/citas/${proNext.id}`}
-                                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+                                                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
                                             >
                                                 {canStart ? (
                                                     <>
@@ -422,7 +422,7 @@ export default function DashboardPage() {
                                     </div>
                                     <Link
                                         href="/dashboard/citas"
-                                        className="rounded-xl bg-amber-700 hover:bg-amber-800 text-white px-3 py-2 text-xs font-semibold shadow-xs flex-shrink-0 transition"
+                                        className="rounded-xl bg-amber-700 hover:bg-amber-800 text-white px-3 py-2 text-xs font-semibold shadow-sm flex-shrink-0 transition"
                                     >
                                         Confirmar
                                     </Link>
@@ -431,7 +431,7 @@ export default function DashboardPage() {
 
                             {/* Alerta de Suspensión Activa */}
                             {professionalStats.isSuspended && (
-                                <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-4 shadow-xs flex items-center justify-between gap-3">
+                                <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-4 shadow-sm flex items-center justify-between gap-3">
                                     <div className="flex items-center gap-3">
                                         <AlertCircle className="h-5 w-5 text-amber-700 flex-shrink-0" />
                                         <p className="text-xs text-amber-900">
@@ -440,7 +440,7 @@ export default function DashboardPage() {
                                     </div>
                                     <Link
                                         href="/dashboard/cuenta"
-                                        className="rounded-xl bg-teal-800 hover:bg-teal-900 text-white px-3 py-1.5 text-xs font-semibold flex-shrink-0 transition"
+                                        className="rounded-xl bg-teal-800 hover:bg-teal-900 text-white px-3 py-2 text-xs font-semibold flex-shrink-0 transition"
                                     >
                                         Reactivar
                                     </Link>
@@ -449,9 +449,9 @@ export default function DashboardPage() {
 
                             {/* Métricas Principales (KPIs móviles con tarjetas suaves) */}
                             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:border-teal-300 transition">
+                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm hover:border-teal-300 transition">
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Citas hoy
                                         </span>
                                         <div className="h-8 w-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center">
@@ -461,12 +461,12 @@ export default function DashboardPage() {
                                     <p className="text-2xl font-extrabold text-slate-900">
                                         {loading ? '-' : professionalStats.todayAppointments}
                                     </p>
-                                    <p className="text-[11px] text-slate-400 mt-0.5">sesiones programadas</p>
+                                    <p className="text-xs text-slate-400 mt-0.5">sesiones programadas</p>
                                 </div>
 
-                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:border-teal-300 transition">
+                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm hover:border-teal-300 transition">
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Esta semana
                                         </span>
                                         <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
@@ -476,12 +476,12 @@ export default function DashboardPage() {
                                     <p className="text-2xl font-extrabold text-slate-900">
                                         {loading ? '-' : professionalStats.weekAppointments}
                                     </p>
-                                    <p className="text-[11px] text-slate-400 mt-0.5">atenciones agendadas</p>
+                                    <p className="text-xs text-slate-400 mt-0.5">atenciones agendadas</p>
                                 </div>
 
-                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:border-teal-300 transition">
+                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm hover:border-teal-300 transition">
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Pacientes
                                         </span>
                                         <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center">
@@ -491,12 +491,12 @@ export default function DashboardPage() {
                                     <p className="text-2xl font-extrabold text-slate-900">
                                         {loading ? '-' : professionalStats.totalPatients}
                                     </p>
-                                    <p className="text-[11px] text-slate-400 mt-0.5">fichas activas</p>
+                                    <p className="text-xs text-slate-400 mt-0.5">fichas activas</p>
                                 </div>
 
-                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs hover:border-teal-300 transition">
+                                <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm hover:border-teal-300 transition">
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                                             Ingresos mes
                                         </span>
                                         <div className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -506,7 +506,7 @@ export default function DashboardPage() {
                                     <p className="text-2xl font-extrabold text-slate-900">
                                         {loading ? '-' : formatCurrency(professionalStats.monthlyIncome)}
                                     </p>
-                                    <p className="text-[11px] text-slate-400 mt-0.5">bruto estimado</p>
+                                    <p className="text-xs text-slate-400 mt-0.5">bruto estimado</p>
                                 </div>
                             </div>
 
@@ -527,7 +527,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Agenda de Citas
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Revisa y gestiona próximas sesiones
                                             </p>
                                         </div>
@@ -544,7 +544,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Fichas de Pacientes
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Historial y notas clínicas reservadas
                                             </p>
                                         </div>
@@ -561,7 +561,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Horarios de Atención
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Configura días y bloques online/presencial
                                             </p>
                                         </div>
@@ -578,7 +578,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Mi reputación
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Opiniones, nivel y respuestas
                                             </p>
                                         </div>
@@ -595,7 +595,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Estadísticas e Ingresos
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Métricas de retención y consulta
                                             </p>
                                         </div>
@@ -612,7 +612,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Reportes Mensuales
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Comprobantes e integración SII
                                             </p>
                                         </div>
@@ -629,7 +629,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Mi Plan y Suscripción
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Renovar, escalar, pausar o dar de baja
                                             </p>
                                         </div>
@@ -646,7 +646,7 @@ export default function DashboardPage() {
                                             <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 transition">
                                                 Editar Perfil
                                             </h3>
-                                            <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                            <p className="text-xs text-slate-500 mt-0.5 leading-tight">
                                                 Bio, especialidades y foto
                                             </p>
                                         </div>
@@ -655,7 +655,7 @@ export default function DashboardPage() {
                             </div>
 
                             {/* Calculadora de Honorarios y Retención SII */}
-                            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+                            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                                 <FeeCalculator />
                             </div>
                         </div>
@@ -677,10 +677,10 @@ export default function DashboardPage() {
                             ) : (
                                 <>
                                     {patientData.nextSession && (
-                                        <div className="bg-white rounded-2xl border border-teal-200/90 p-5 shadow-xs mb-4">
+                                        <div className="bg-white rounded-2xl border border-teal-200/90 p-6 shadow-sm mb-4">
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                                 <div>
-                                                    <span className="text-[10px] bg-teal-100 text-teal-800 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                                    <span className="text-xs bg-teal-100 text-teal-800 font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
                                                         Tu próxima sesión
                                                     </span>
                                                     <h3 className="text-base font-bold text-slate-900 mt-2">
@@ -692,7 +692,7 @@ export default function DashboardPage() {
                                                 </div>
                                                 <Link
                                                     href={patientData.nextAppointmentId ? `/dashboard/citas/${patientData.nextAppointmentId}` : '/dashboard/citas'}
-                                                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+                                                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
                                                 >
                                                     {patientData.nextStatus === 'CONFIRMED' && patientData.nextModality !== 'IN_PERSON'
                                                         ? 'Entrar a la sesión'
@@ -719,9 +719,9 @@ export default function DashboardPage() {
                             />
 
                             {/* ZONA 3: Grid de Acompañamiento y Ficha */}
-                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                                 {/* Columna Principal */}
-                                <div className="lg:col-span-7 space-y-5 min-w-0">
+                                <div className="lg:col-span-7 space-y-6 min-w-0">
                                     <EmotionalCheckInCard />
                                     <HistorySection hasHistory={patientData.hasHistory} />
                                 </div>

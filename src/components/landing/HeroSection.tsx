@@ -15,7 +15,7 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 mb-4 shadow-2xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs font-semibold text-teal-800 mb-4 shadow-2xs">
               <Shield className="h-3.5 w-3.5 text-teal-700" />
               <span>Plataforma SaaS para Profesionales de Salud Mental · Chile</span>
             </span>
@@ -27,18 +27,18 @@ export function HeroSection() {
               Gestiona tu consulta, organiza tus pacientes y desarrolla tu presencia profesional.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#374151] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#374151] sm:text-lg">
               La plataforma digital integral para psicólogos y psiquiatras en Chile: agenda médica online, ficha clínica protegida (Ley 20.584) y directorio profesional para conectar con nuevos consultantes.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
-              <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-medium text-slate-700 shadow-2xs">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <span className="rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 Agenda online y teleconsulta segura
               </span>
-              <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-medium text-slate-700 shadow-2xs">
+              <span className="rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 Fichas clínicas con estándar Ley 20.584
               </span>
-              <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-medium text-slate-700 shadow-2xs">
+              <span className="rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 Directorio verificado Superintendencia
               </span>
             </div>
@@ -47,14 +47,14 @@ export function HeroSection() {
               <Link
                 href="/registro?tipo=profesional&programa=fundador"
                 onClick={() => analyticsEvents.founderCtaClick('hero_primary')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-900"
               >
                 <span>Postula al Programa Fundadores</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/profesionales"
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 shadow-2xs"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 shadow-2xs"
               >
                 Conoce la plataforma
               </Link>
@@ -95,24 +95,24 @@ export function HeroSection() {
                     <div className="h-2 w-2 rounded-full bg-teal-600" aria-hidden="true" />
                     <span className="text-xs font-semibold text-slate-800">Programa Fundadores · 20 Cupos</span>
                   </div>
-                  <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 border border-teal-200">12 Meses Gratis</span>
+                  <span className="rounded-lg bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-800 border border-teal-200">12 Meses Gratis</span>
                 </div>
 
                 {/* Pilares clave */}
                 <div className="grid grid-cols-2 divide-x divide-slate-100 border-t border-slate-100 bg-slate-50/70">
-                  <div className="flex flex-col items-center py-2.5">
+                  <div className="flex flex-col items-center py-3">
                     <span className="text-sm font-semibold text-slate-800">Agenda SaaS</span>
-                    <span className="text-[10px] text-slate-500">sin software local</span>
+                    <span className="text-xs text-slate-500">sin software local</span>
                   </div>
-                  <div className="flex flex-col items-center py-2.5">
+                  <div className="flex flex-col items-center py-3">
                     <span className="text-sm font-semibold text-slate-800">Boletas & Pagos</span>
-                    <span className="text-[10px] text-slate-500">en pesos chilenos</span>
+                    <span className="text-xs text-slate-500">en pesos chilenos</span>
                   </div>
                 </div>
               </div>
 
               {/* Nota de privacidad al pie */}
-              <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+              <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-500">
                 <Shield className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                 <span>Cumplimiento normativo Ley 20.584 y preparación Ley 21.719</span>
               </div>

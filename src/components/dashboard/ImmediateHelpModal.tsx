@@ -31,7 +31,7 @@ export function ImmediateHelpModal() {
       <button
         onClick={() => setIsOpen(true)}
         type="button"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 hover:text-rose-800 transition shadow-sm active:scale-95"
+        className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 hover:text-rose-800 transition shadow-sm active:scale-95"
         aria-label="Abrir recursos de ayuda inmediata y emergencias"
       >
         <span className="relative flex h-2 w-2">
@@ -52,7 +52,7 @@ export function ImmediateHelpModal() {
             if (e.target === e.currentTarget) setIsOpen(false)
           }}
         >
-          <div className="bg-white rounded-2xl max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 shadow-2xl border border-rose-100 text-slate-800 relative">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 shadow-lg border border-rose-100 text-slate-800 relative">
             <button
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
@@ -75,16 +75,16 @@ export function ImmediateHelpModal() {
               </div>
             </div>
 
-            <div className="p-3.5 bg-rose-50 border border-rose-100 rounded-xl mb-4 text-xs text-rose-900 leading-relaxed">
+            <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl mb-4 text-xs text-rose-900 leading-relaxed">
               <p className="font-semibold mb-1">Aviso importante:</p>
               PsyDoctor es un intermediario tecnológico para consultas programadas y <strong>no es un servicio de emergencias</strong>. Si estás en peligro o piensas en hacerte daño, llama ahora:
             </div>
 
-            <div className="space-y-2.5 mb-5">
+            <div className="space-y-3 mb-6">
               {/* *4141 */}
               <a
                 href="tel:*4141"
-                className="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-rose-50/80 border border-slate-200 hover:border-rose-200 rounded-xl transition group"
+                className="flex items-center justify-between p-4 bg-slate-50 hover:bg-rose-50/80 border border-slate-200 hover:border-rose-200 rounded-xl transition group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
@@ -105,7 +105,7 @@ export function ImmediateHelpModal() {
               {/* 600 360 7777 */}
               <a
                 href="tel:6003607777"
-                className="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-teal-50/80 border border-slate-200 hover:border-teal-200 rounded-xl transition group"
+                className="flex items-center justify-between p-4 bg-slate-50 hover:bg-teal-50/80 border border-slate-200 hover:border-teal-200 rounded-xl transition group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-xs shadow-sm">
@@ -126,7 +126,7 @@ export function ImmediateHelpModal() {
               {/* 131 */}
               <a
                 href="tel:131"
-                className="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-red-50/80 border border-slate-200 hover:border-red-200 rounded-xl transition group"
+                className="flex items-center justify-between p-4 bg-slate-50 hover:bg-red-50/80 border border-slate-200 hover:border-red-200 rounded-xl transition group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
@@ -147,7 +147,7 @@ export function ImmediateHelpModal() {
 
             <button
               onClick={() => setIsOpen(false)}
-              className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition"
+              className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition"
             >
               Cerrar
             </button>

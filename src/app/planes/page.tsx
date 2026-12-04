@@ -48,7 +48,7 @@ export default function PlanesPage() {
 
                 {/* Header */}
                 <div className="max-w-3xl mx-auto text-center mb-16">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-100 shadow-sm">
+                    <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-100 shadow-sm">
                         <Sparkles className="w-3.5 h-3.5" />
                         Potencia tu consulta clínica
                     </span>
@@ -64,15 +64,15 @@ export default function PlanesPage() {
                     {plans.map((plan, index) => (
                         <div
                             key={index}
-                            className={`relative rounded-3xl p-8 transition-all duration-300 hover:shadow-xl flex flex-col justify-between h-full ${
+                            className={`relative rounded-2xl p-8 transition-all duration-300 hover:shadow-lg flex flex-col justify-between h-full ${
                                 plan.featured
-                                    ? 'bg-teal-950 text-white shadow-xl shadow-teal-950/20 md:scale-[1.03] z-10 border border-teal-800'
+                                    ? 'bg-teal-950 text-white shadow-lg shadow-teal-950/20 md:scale-[1.03] z-10 border border-teal-800'
                                     : 'bg-white border border-gray-200 shadow-sm'
                             }`}
                         >
                             {plan.featured && (
                                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                                    <span className="bg-gradient-to-r from-teal-400 to-emerald-400 text-teal-950 text-xs font-extrabold px-5 py-1.5 rounded-full shadow-md uppercase tracking-wider">
+                                    <span className="bg-gradient-to-r from-teal-400 to-emerald-400 text-teal-950 text-xs font-extrabold px-6 py-2 rounded-full shadow-md uppercase tracking-wider">
                                         Recomendado
                                     </span>
                                 </div>
@@ -80,7 +80,7 @@ export default function PlanesPage() {
 
                             <div>
                                 {/* Plan Icon & Name */}
-                                <div className="flex items-center gap-3.5 mb-6">
+                                <div className="flex items-center gap-4 mb-6">
                                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm ${
                                         plan.featured ? 'bg-white/10 text-teal-300' : 'bg-teal-50 text-teal-700'
                                     }`}>
@@ -140,7 +140,7 @@ export default function PlanesPage() {
                                             }`}>
                                                 {feature.text}
                                                 {feature.status === 'soon' && (
-                                                    <span className={`ml-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide align-middle ${
+                                                    <span className={`ml-2 inline-block rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide align-middle ${
                                                         plan.featured ? 'bg-teal-800 text-teal-200' : 'bg-amber-100 text-amber-800'
                                                     }`}>
                                                         Próximamente
@@ -155,7 +155,7 @@ export default function PlanesPage() {
                             {/* CTA Button */}
                             <Link
                                 href={index === 0 ? "/registro?tipo=profesional&programa=fundador" : "/registro?tipo=profesional"}
-                                className={`w-full py-3.5 px-6 rounded-2xl font-semibold transition-all duration-200 text-center block text-sm active:scale-[0.98] ${
+                                className={`w-full py-4 px-6 rounded-2xl font-semibold transition-all duration-200 text-center block text-sm active:scale-[0.98] ${
                                     plan.featured
                                         ? 'bg-teal-400 text-teal-950 hover:bg-teal-300 shadow-md shadow-teal-400/10'
                                         : 'bg-teal-700 hover:bg-teal-800 text-white shadow-sm'
@@ -183,7 +183,7 @@ export default function PlanesPage() {
 
                 {/* Trust Banner */}
                 <div className="mt-16 text-center max-w-4xl mx-auto">
-                    <div className="inline-grid sm:grid-cols-3 gap-6 py-6 px-8 rounded-3xl bg-white border border-gray-100 shadow-sm mb-12 w-full">
+                    <div className="inline-grid sm:grid-cols-3 gap-6 py-6 px-8 rounded-2xl bg-white border border-gray-100 shadow-sm mb-12 w-full">
                         <div>
                             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Privacidad y Leyes</h4>
                             <p className="text-sm font-semibold text-gray-700">Ley N° 20.584 y 19.628</p>
@@ -196,7 +196,7 @@ export default function PlanesPage() {
                             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Emisión Contable</h4>
                             <p className="text-sm font-semibold text-gray-700">
                                 Integración con Boleta SII
-                                <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide align-middle text-amber-800">
+                                <span className="ml-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wide align-middle text-amber-800">
                                     Próximamente
                                 </span>
                             </p>
@@ -204,7 +204,7 @@ export default function PlanesPage() {
                     </div>
 
                     {/* Interactive Help / Lead Generation */}
-                    <div className="page-panel bg-gradient-to-br from-teal-50 to-emerald-50/20 border border-teal-100/50 p-8 rounded-3xl max-w-2xl mx-auto shadow-sm">
+                    <div className="page-panel bg-gradient-to-br from-teal-50 to-emerald-50/20 border border-teal-100/50 p-8 rounded-2xl max-w-2xl mx-auto shadow-sm">
                         <HelpCircle className="w-10 h-10 text-teal-600 mx-auto mb-4" />
                         <h2 className="text-2xl font-bold text-gray-900 mb-2">
                             ¿Tienes consultas o necesitas un plan a medida?

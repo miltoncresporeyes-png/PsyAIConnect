@@ -84,10 +84,10 @@ export default function PatientOnboardingChecklist({
           return (
             <div
               key={item.id}
-              className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
+              className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
                 item.done
                   ? 'bg-slate-50/60 border-slate-200 text-slate-600'
-                  : 'bg-white border-teal-100/90 hover:border-teal-300 shadow-xs'
+                  : 'bg-white border-teal-100/90 hover:border-teal-300 shadow-sm'
               }`}
             >
               <div className="flex items-start sm:items-center gap-3">
@@ -104,19 +104,19 @@ export default function PatientOnboardingChecklist({
                       {idx + 1}. {item.title}
                     </span>
                     {item.done && (
-                      <span className="text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-xs bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-medium">
                         Listo
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{item.description}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">{item.description}</p>
                 </div>
               </div>
 
               {!item.done && (
                 <Link
                   href={item.href}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white transition self-start sm:self-auto shadow-xs shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white transition self-start sm:self-auto shadow-sm shrink-0"
                 >
                   <span>{item.actionLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

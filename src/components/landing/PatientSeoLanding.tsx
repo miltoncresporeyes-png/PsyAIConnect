@@ -80,7 +80,7 @@ export function PatientSeoLanding({
             <main className="flex-1">
                 <section className="py-14 md:py-20 bg-gradient-to-br from-teal-50/70 via-white to-slate-50 border-b border-slate-200/60">
                     <div className="container-wide max-w-3xl mx-auto text-center">
-                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-200">
+                        <span className="inline-flex items-center px-4 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-teal-200">
                             {eyebrow}
                         </span>
                         <h1 className="text-3xl md:text-5xl font-heading font-bold text-slate-900 mb-6 leading-tight">
@@ -108,9 +108,9 @@ export function PatientSeoLanding({
                 {blocks.map((block) => (
                     <section key={block.title} className="py-10 md:py-12 border-b border-slate-200/60">
                         <div className="container-wide max-w-3xl mx-auto">
-                            <h2 className="text-2xl font-heading font-bold text-slate-900 mb-5">{block.title}</h2>
+                            <h2 className="text-2xl font-heading font-bold text-slate-900 mb-6">{block.title}</h2>
                             {block.ordered ? (
-                                <ol className="space-y-3 list-decimal pl-5 text-slate-700 leading-relaxed marker:font-semibold marker:text-teal-800">
+                                <ol className="space-y-3 list-decimal pl-6 text-slate-700 leading-relaxed marker:font-semibold marker:text-teal-800">
                                     {block.items.map((item) => (
                                         <li key={item}>{item}</li>
                                     ))}
@@ -131,10 +131,10 @@ export function PatientSeoLanding({
 
                 <section className="py-10 md:py-12 bg-slate-50 border-b border-slate-200/60">
                     <div className="container-wide max-w-3xl mx-auto">
-                        <h2 className="text-2xl font-heading font-bold text-slate-900 mb-5">Preguntas frecuentes</h2>
+                        <h2 className="text-2xl font-heading font-bold text-slate-900 mb-6">Preguntas frecuentes</h2>
                         <div className="space-y-4">
                             {faq.map((f) => (
-                                <div key={f.q} className="bg-white rounded-2xl border border-slate-200 p-5">
+                                <div key={f.q} className="bg-white rounded-2xl border border-slate-200 p-6">
                                     <h3 className="font-semibold text-slate-900 mb-2">{f.q}</h3>
                                     <p className="text-sm text-slate-600 leading-relaxed">{f.a}</p>
                                 </div>

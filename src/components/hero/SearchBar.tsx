@@ -28,9 +28,9 @@ const SelectField = ({
   disabled?: boolean;
 }) => (
   <div className="flex-1 flex flex-col">
-    <div className="flex items-center gap-1.5 text-gray-400 mb-1.5">
+    <div className="flex items-center gap-2 text-gray-400 mb-2">
       <Icon className="w-3.5 h-3.5" />
-      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+      <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
         {label}
       </span>
     </div>
@@ -68,9 +68,9 @@ const UbicacionSection = ({
 
   return (
     <div className="flex-1 px-4 py-3 hover:bg-gray-50 cursor-pointer transition-colors rounded-l-xl">
-      <div className="flex items-center gap-1.5 text-gray-400 mb-2">
+      <div className="flex items-center gap-2 text-gray-400 mb-2">
         <MapPin className="w-3.5 h-3.5" />
-        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+        <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
           Ubicación
         </span>
       </div>
@@ -133,7 +133,7 @@ export default function SearchBar() {
 
   return (
     <div className="w-full max-w-6xl mx-auto">
-      <div className="bg-white rounded-2xl shadow-xl p-2">
+      <div className="bg-white rounded-2xl shadow-lg p-2">
         <div className="flex flex-col md:flex-row md:items-stretch gap-2">
           <div className="flex-1 flex flex-col md:flex-row md:items-stretch">
             <UbicacionSection

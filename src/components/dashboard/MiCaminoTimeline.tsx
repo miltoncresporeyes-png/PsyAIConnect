@@ -27,7 +27,7 @@ export function MiCaminoTimeline({ sessions, startDate }: MiCaminoTimelineProps)
         : 0
 
     return (
-        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-3xl p-6 md:p-8 border border-purple-100">
+        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-6 md:p-8 border border-purple-100">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div>
@@ -115,7 +115,7 @@ export function MiCaminoTimeline({ sessions, startDate }: MiCaminoTimelineProps)
                                 </div>
 
                                 {/* Session Card */}
-                                <div className={`flex-1 bg-white rounded-2xl p-4 md:p-5 shadow-sm border ${isFirst ? 'border-purple-200 shadow-md' : 'border-gray-200'
+                                <div className={`flex-1 bg-white rounded-2xl p-4 md:p-6 shadow-sm border ${isFirst ? 'border-purple-200 shadow-md' : 'border-gray-200'
                                     }`}>
                                     <div className="flex items-start justify-between mb-2">
                                         <div>

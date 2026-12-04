@@ -79,7 +79,7 @@ export default function ProfessionalsHistoryPage() {
                         <Link href="/dashboard" className="text-sm text-gray-500 hover:text-primary-600 mb-2 inline-block">
                             ← Volver al Dashboard
                         </Link>
-                        <h1 className="text-2xl font-bold text-gray-900">Profesionales Consultados</h1>
+                        <h1 className="page-title">Profesionales Consultados</h1>
                         <p className="text-gray-600">Historial de profesionales con los que te has atendido</p>
                     </div>
 
@@ -118,7 +118,7 @@ export default function ProfessionalsHistoryPage() {
                                         <div>
                                             <h3 className="font-semibold text-gray-900 line-clamp-1">{prof.user.name}</h3>
                                             <p className="text-sm text-gray-500 mb-1">{prof.professionalType.replace('_', ' ')}</p>
-                                            <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                                            <div className="flex items-center gap-2 text-xs text-gray-400">
                                                 <Calendar className="w-3.5 h-3.5" />
                                                 <span>Última vez: {prof.lastSeen.toLocaleDateString('es-CL')}</span>
                                             </div>

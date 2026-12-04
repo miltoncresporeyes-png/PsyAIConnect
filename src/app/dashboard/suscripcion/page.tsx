@@ -153,7 +153,7 @@ function SuscripcionContent() {
             <main className="min-h-screen bg-slate-50 py-8 px-4">
                 <div className="mx-auto max-w-5xl">
                     <BackToDashboard />
-                    <h1 className="mt-4 text-2xl font-bold text-slate-900">Mi plan y suscripción</h1>
+                    <h1 className="page-title mt-4">Mi plan y suscripción</h1>
                     <p className="text-sm text-slate-600 mb-6">
                         Renueva, escala de plan o gestiona tu suscripción. Lo que ves aquí es lo mismo que publicamos en{' '}
                         <Link href="/planes" className="text-teal-700 underline">Planes</Link>.
@@ -205,14 +205,14 @@ function SuscripcionContent() {
                             )}
                         </div>
 
-                        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                        <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                             {current.features.map((f) => (
                                 <li key={f.text} className="flex items-start gap-2 text-sm text-slate-700">
                                     <Check className="h-4 w-4 mt-0.5 text-teal-600 flex-shrink-0" />
                                     <span>
                                         {f.text}
                                         {f.status === 'soon' && (
-                                            <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">
+                                            <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase text-amber-800">
                                                 Próximamente
                                             </span>
                                         )}
@@ -242,7 +242,7 @@ function SuscripcionContent() {
                             >
                                 {m === 1 ? 'Mensual' : 'Anual'}
                                 {m === ANNUAL_MONTHS && (
-                                    <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800">
+                                    <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold uppercase text-emerald-800">
                                         12 meses, pagas 10
                                     </span>
                                 )}
@@ -270,7 +270,7 @@ function SuscripcionContent() {
                                     : `Escalar a ${plan.shortName} · ${clp(quote.amount)}`
                                 : 'Disponible al terminar tu período'
                             return (
-                                <div key={tier} className={`rounded-2xl border p-5 bg-white ${isCurrent ? 'border-teal-400 ring-1 ring-teal-200' : 'border-slate-200'}`}>
+                                <div key={tier} className={`rounded-2xl border p-6 bg-white ${isCurrent ? 'border-teal-400 ring-1 ring-teal-200' : 'border-slate-200'}`}>
                                     <div className="flex items-baseline justify-between">
                                         <h3 className="text-lg font-bold text-slate-900">{plan.shortName}</h3>
                                         <span className="text-sm font-semibold text-slate-700">
@@ -294,7 +294,7 @@ function SuscripcionContent() {
                                         type="button"
                                         disabled={!quote || !data.paymentsEnabled || busy !== null}
                                         onClick={() => post({ action: 'checkout', tier, months: cycle }, tier)}
-                                        className="w-full rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900 disabled:bg-slate-200 disabled:text-slate-500 transition inline-flex items-center justify-center gap-2"
+                                        className="w-full rounded-xl bg-teal-800 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-900 disabled:bg-slate-200 disabled:text-slate-500 transition inline-flex items-center justify-center gap-2"
                                     >
                                         {busy === tier && <Loader2 className="h-4 w-4 animate-spin" />}
                                         {label}
@@ -307,7 +307,7 @@ function SuscripcionContent() {
                     {/* Suspender / baja */}
                     <h2 className="text-lg font-bold text-slate-900 mb-3">Pausar o dar de baja</h2>
                     <div className="grid gap-4 md:grid-cols-3 mb-8">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-6">
                             <h3 className="font-bold text-slate-900 mb-1">Cancelar renovación</h3>
                             <p className="text-sm text-slate-600 mb-4">
                                 Tu plan no se renovará. Conservas sus beneficios hasta la fecha de término.
@@ -337,7 +337,7 @@ function SuscripcionContent() {
                             )}
                         </div>
 
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-6">
                             <h3 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
                                 <PauseCircle className="h-4 w-4 text-amber-600" /> Pausar mi agenda
                             </h3>
@@ -349,7 +349,7 @@ function SuscripcionContent() {
                             </Link>
                         </div>
 
-                        <div className="rounded-2xl border border-red-200 bg-white p-5">
+                        <div className="rounded-2xl border border-red-200 bg-white p-6">
                             <h3 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
                                 <UserX className="h-4 w-4 text-red-600" /> Dar de baja mi cuenta
                             </h3>
@@ -366,17 +366,17 @@ function SuscripcionContent() {
                     <h2 className="text-lg font-bold text-slate-900 mb-3">Historial de cobros</h2>
                     <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
                         {data.orders.length === 0 ? (
-                            <p className="p-5 text-sm text-slate-500">Aún no tienes cobros de suscripción.</p>
+                            <p className="p-6 text-sm text-slate-500">Aún no tienes cobros de suscripción.</p>
                         ) : (
                             <ul className="divide-y divide-slate-100">
                                 {data.orders.map((o) => (
-                                    <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+                                    <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 text-sm">
                                         <span className="text-slate-800">
                                             {o.kind === 'UPGRADE' ? 'Cambio a' : 'Renovación'} {PLANS[o.toTier].shortName} · {o.months} {o.months === 1 ? 'mes' : 'meses'}
                                         </span>
                                         <span className="text-slate-500">{fmtDate(o.createdAt)}</span>
                                         <span className="font-semibold text-slate-800">{clp(o.amount)}</span>
-                                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{STATUS_LABEL[o.status]}</span>
+                                        <span className="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-700">{STATUS_LABEL[o.status]}</span>
                                     </li>
                                 ))}
                             </ul>

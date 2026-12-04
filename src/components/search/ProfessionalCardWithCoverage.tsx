@@ -56,7 +56,7 @@ export function ProfessionalCardWithCoverage({
     }
 
     return (
-        <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100">
+        <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100">
             {/* Header con Score y Compatibilidad */}
             {matchScore !== undefined && financialCompatibility && (
                 <div className="bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-3 flex justify-between items-center">

@@ -219,7 +219,7 @@ export default function NewReimbursementPage() {
             {step === 1 && (
                 <div className="space-y-6">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 mb-2">Selecciona las sesiones</h1>
+                        <h1 className="page-title mb-2">Selecciona las sesiones</h1>
                         <p className="text-gray-600">Marca las sesiones que quieres incluir en tu solicitud de reembolso</p>
                     </div>
 
@@ -294,7 +294,7 @@ export default function NewReimbursementPage() {
             {step === 2 && (
                 <div className="space-y-6">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 mb-2">Validación de Requisitos</h1>
+                        <h1 className="page-title mb-2">Validación de Requisitos</h1>
                         <p className="text-gray-600">Verifica que cuentas con los documentos necesarios</p>
                     </div>
 
@@ -361,7 +361,7 @@ export default function NewReimbursementPage() {
             {step === 3 && (
                 <div className="space-y-6">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 mb-2">📦 Tu Kit de Reembolso</h1>
+                        <h1 className="page-title mb-2">📦 Tu Kit de Reembolso</h1>
                         <p className="text-gray-600">Genera el PDF con todos los documentos necesarios</p>
                     </div>
 
@@ -388,7 +388,7 @@ export default function NewReimbursementPage() {
             {step === 4 && guide && (
                 <div className="space-y-6">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 mb-2">📋 Cómo solicitar tu reembolso</h1>
+                        <h1 className="page-title mb-2">📋 Cómo solicitar tu reembolso</h1>
                         <p className="text-gray-600">Sigue estas instrucciones para tramitar tu reembolso</p>
                     </div>
 

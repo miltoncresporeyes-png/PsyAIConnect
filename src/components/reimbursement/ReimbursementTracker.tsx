@@ -103,7 +103,7 @@ export default function ReimbursementTracker() {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">📊 Mis Solicitudes de Reembolso</h1>
+                    <h1 className="page-title">📊 Mis Solicitudes de Reembolso</h1>
                     <p className="text-gray-600 mt-1">Gestiona y da seguimiento a tus solicitudes</p>
                 </div>
                 <Link
@@ -159,7 +159,7 @@ export default function ReimbursementTracker() {
             ) : (
                 <div className="space-y-4">
                     {requests.map(request => (
-                        <div key={request.id} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div key={request.id} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-lg transition-shadow">
                             <div className="flex items-start justify-between mb-4">
                                 <div>
                                     <h3 className="text-lg font-semibold text-gray-900 mb-1">

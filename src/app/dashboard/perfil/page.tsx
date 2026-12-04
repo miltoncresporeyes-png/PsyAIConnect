@@ -375,7 +375,7 @@ export default function PerfilPage() {
                             </div>
                         )}
                         <div>
-                            <h1 className="text-2xl font-heading font-bold text-gray-900">
+                            <h1 className="page-title">
                                 Mi Perfil
                             </h1>
                             <p className="text-gray-600">
@@ -497,14 +497,14 @@ export default function PerfilPage() {
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                    <div className="flex flex-col justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+                                    <div className="flex flex-col justify-between p-4 bg-slate-50 border border-slate-200 rounded-xl">
                                         <div className="flex items-center justify-between mb-1">
                                             <span className="text-xs font-semibold text-slate-600">Registro Superintendencia de Salud</span>
                                             <a
                                                 href="https://rnpi.superdesalud.gob.cl/"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-[11px] text-teal-700 hover:underline flex items-center gap-1 font-medium"
+                                                className="text-xs text-teal-700 hover:underline flex items-center gap-1 font-medium"
                                             >
                                                 <span>Verificar RNPI</span>
                                                 <ExternalLink className="w-3 h-3" />
@@ -515,10 +515,10 @@ export default function PerfilPage() {
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+                                    <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-xl">
                                         <div>
                                             <span className="text-xs font-semibold text-slate-600 block">Estado de Verificación</span>
-                                            <span className="text-[11px] text-slate-500">Asignado manualmente por administración</span>
+                                            <span className="text-xs text-slate-500">Asignado manualmente por administración</span>
                                         </div>
                                         <span className={`text-xs font-bold px-3 py-1 rounded-full ${
                                             professionalData.verificationStatus === 'VERIFIED'
@@ -537,7 +537,7 @@ export default function PerfilPage() {
                                 </div>
 
                                 {professionalData.verificationStatus !== 'VERIFIED' && (
-                                    <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+                                    <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
                                         <p className="font-semibold mb-0.5">Tu perfil no es visible para pacientes hasta completar la verificación.</p>
                                         <p className="text-amber-800/90 leading-relaxed">
                                             Para verificar tu cuenta, nuestro equipo valida tu inscripción vigente en el Registro Nacional de Prestadores Individuales (RNPI). Si necesitas adjuntar constancia o título, puedes enviarlo a <strong>contacto@psydoctor.cl</strong>.
@@ -925,7 +925,7 @@ export default function PerfilPage() {
                                                         key={area}
                                                         type="button"
                                                         onClick={() => toggleInterestArea(area)}
-                                                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all
+                                                        className={`px-3 py-2 rounded-full text-sm font-medium transition-all
                                                             ${editData.interestAreas.includes(area)
                                                                 ? 'bg-primary-500 text-white'
                                                                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'

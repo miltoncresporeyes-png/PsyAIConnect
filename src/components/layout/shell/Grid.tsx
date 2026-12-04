@@ -24,8 +24,8 @@ const columnClasses = {
 
 const gapClasses = {
     sm: 'gap-3',
-    md: 'gap-4 sm:gap-5',
-    lg: 'gap-5 sm:gap-6 lg:gap-8',
+    md: 'gap-4 sm:gap-6',
+    lg: 'gap-6 sm:gap-6 lg:gap-8',
     xl: 'gap-6 sm:gap-8 lg:gap-10',
 }
 
@@ -62,7 +62,7 @@ export function FlexGrid({
 }: FlexGridProps) {
     return (
         <div
-            className={`grid gap-4 sm:gap-5 lg:gap-6 ${className}`}
+            className={`grid gap-4 sm:gap-6 lg:gap-6 ${className}`}
             style={{
                 gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${minItemWidth}), 1fr))`,
             }}
@@ -87,8 +87,8 @@ const kpiColumnClasses = {
 
 const kpiGapClasses = {
     sm: 'gap-3',
-    md: 'gap-4 sm:gap-5',
-    lg: 'gap-5 sm:gap-6 lg:gap-8',
+    md: 'gap-4 sm:gap-6',
+    lg: 'gap-6 sm:gap-6 lg:gap-8',
 }
 
 export function KPIGrid({

@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import colors from 'tailwindcss/colors'
 
 const config: Config = {
     content: [
@@ -10,19 +11,10 @@ const config: Config = {
         extend: {
             colors: {
                 // Brand colors - Institutional, serious, trustworthy
-                primary: {
-                    50: '#f0f7f4',
-                    100: '#dceee6',
-                    200: '#bcddd0',
-                    300: '#8fc5b3',
-                    400: '#5fa692',
-                    500: '#3f8a76',
-                    600: '#2d6f5e',
-                    700: '#265a4d',
-                    800: '#214940',
-                    900: '#1B4D3E', // Main institutional green
-                    950: '#0f2a22',
-                },
+                // --- Sistema de diseño PsyDoctor ---
+                // Marca = teal (coincide con el color del tema PWA y con el uso real en pantallas).
+                // Acción principal: primary-800 (hover primary-900). Foco/acento: primary-600.
+                primary: colors.teal,
                 secondary: {
                     50: '#FDFBF7',  // Cream background
                     100: '#F5F1EB', // Beige warm
@@ -49,6 +41,10 @@ const config: Config = {
                     900: '#2D3E50', // Night blue accent
                     950: '#1d2833',
                 },
+                // Neutros: una sola familia (slate). "gray" se mantiene como alias para no romper clases existentes.
+                gray: colors.slate,
+                // Éxito: emerald. "green" es alias.
+                green: colors.emerald,
                 // Semantic colors
                 crisis: {
                     light: '#fef2f2',

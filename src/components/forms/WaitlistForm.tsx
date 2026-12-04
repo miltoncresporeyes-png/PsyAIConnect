@@ -75,7 +75,7 @@ export function WaitlistForm({ variant = 'default', type = 'patient' }: Waitlist
                     disabled={isLoading}
                     className={`px-6 py-3 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${variant === 'hero'
                         ? 'bg-white text-primary-700 hover:bg-gray-100'
-                        : 'bg-primary-600 text-white hover:bg-primary-700'
+                        : 'bg-primary-800 text-white hover:bg-primary-900'
                         } disabled:opacity-50`}
                 >
                     {isLoading ? (

@@ -64,7 +64,7 @@ export default function MiProfesionalPage() {
         />
 
         {!professional ? (
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-xs">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-10 text-center shadow-sm">
             <div className="w-14 h-14 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-3">
               <UserCheck className="w-7 h-7" />
             </div>
@@ -76,14 +76,14 @@ export default function MiProfesionalPage() {
             </p>
             <Link
               href="/buscar"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
             >
               Encontrar apoyo
             </Link>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-slate-100">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pb-6 border-b border-slate-100">
               <div className="w-20 h-20 rounded-2xl bg-teal-50 flex items-center justify-center overflow-hidden shrink-0 border border-teal-100">
                 {professional.image ? (
                   <Image
@@ -106,7 +106,7 @@ export default function MiProfesionalPage() {
                     {professional.name}
                   </h3>
                   {professional.isFounder && (
-                    <span className="text-[10px] bg-teal-100 text-teal-800 font-semibold px-2 py-0.5 rounded-full">
+                    <span className="text-xs bg-teal-100 text-teal-800 font-semibold px-2 py-0.5 rounded-full">
                       Profesional Fundador
                     </span>
                   )}
@@ -121,7 +121,7 @@ export default function MiProfesionalPage() {
                     href="https://rnpi.superdesalud.gob.cl/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-teal-800 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 transition"
+                    className="inline-flex items-center gap-2 text-xs text-slate-600 hover:text-teal-800 bg-slate-50 px-3 py-1 rounded-lg border border-slate-200 transition"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-teal-700" />
                     <span>Registro Superintendencia Nº {professional.registroSuperintendencia}</span>
@@ -131,7 +131,7 @@ export default function MiProfesionalPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-b border-slate-100 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 border-b border-slate-100 text-xs">
               <div>
                 <p className="text-slate-500 mb-0.5">Modalidad de atención:</p>
                 <p className="font-semibold text-slate-800">
@@ -146,24 +146,24 @@ export default function MiProfesionalPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-5">
+            <div className="flex flex-wrap gap-3 pt-6">
               <Link
                 href="/dashboard/mensajes"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-xs transition"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold bg-teal-800 hover:bg-teal-900 text-white shadow-sm transition"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Enviar mensaje</span>
               </Link>
               <Link
                 href={`/reservar/${professional.slug || professional.id}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Reservar nueva sesión</span>
               </Link>
               <Link
                 href="/buscar"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-800 transition ml-auto"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-800 transition ml-auto"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Cambiar de profesional</span>

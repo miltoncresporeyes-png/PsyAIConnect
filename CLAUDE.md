@@ -12,7 +12,7 @@ Marketplace chileno de salud mental (pacientes ↔ psicólogos/psiquiatras). Pro
 
 ## Stack y comandos
 Next.js 14 (App Router) · Prisma 5 + Postgres · NextAuth v4 (JWT; credenciales + Google + código por correo) · Tailwind · jest · zod.
-- `npm run dev` · `npx tsc --noEmit` · `npx next lint` · `npx jest` (2 pruebas fallan desde antes: correo en modo dev y snapshot de la landing) · `npm run build`.
+- `npm run dev` · `npx tsc --noEmit` · `npx next lint` · `npx jest` (las 260 pruebas pasan; si cambias textos de la landing, actualiza el snapshot con `npx jest src/components/waitlist -u`) · `npm run build`.
 - Esquema: `npx prisma db push` + `npx prisma generate` (Railway ejecuta `db push --accept-data-loss` al iniciar: **cuidado con cambios destructivos**). El cliente se genera en `src/generated/client`.
 - **No corras `next build` con el servidor de desarrollo activo** (corrompe `.next`). Usa un solo servidor en el puerto 3000; si cambias el esquema, detén el servidor antes de `prisma generate`.
 - Windows: los heredocs de bash pierden barras invertidas; para scripts con regex usa archivos.
@@ -40,6 +40,16 @@ Next.js 14 (App Router) · Prisma 5 + Postgres · NextAuth v4 (JWT; credenciales
 - Checkout Pro: `src/lib/mercadopago.ts`; órdenes `SubscriptionOrder`; inicio en `POST /api/profesional/suscripcion`. Guía de configuración y flujo: `docs/deploy/mercadopago.md`.
 - Un solo procesador idempotente, `applySubscriptionPayment` (`src/lib/subscriptionPayments.ts`), usado por la webhook (`/api/pagos/mercadopago/webhook`, firma `x-signature` con `MERCADOPAGO_WEBHOOK_SECRET`, `src/lib/mercadopagoWebhook.ts`) y por `POST /api/profesional/suscripcion/verificar` (al volver del checkout). Exige que monto y moneda (CLP) coincidan con la orden; reembolso/contracargo **no** quita el plan, avisa a `ADMIN_ALERT_EMAIL`.
 - Variables: `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`. El pago de citas por Mercado Pago (patrones antiguos de la webhook) sigue deshabilitado: el paciente no paga.
+
+## Diseño (ver `docs/design/design_system.md`)
+- Escala de 8 px (espaciado 1·2·3·4·6·8·10·12·16; **no** 1.5/2.5/3.5/5/7), texto mínimo 12 px, marca teal (`primary` = teal, acción `primary-800`), neutros `slate`, radios 8/12/16, sombras sm/md/lg, objetivos táctiles ≥ 44 px en móvil.
+- Usa `Button`/`Badge`/`Field`/`EmptyState` de `src/components/ui/` o las clases `.btn-*`, `.card`, `.input`, `.page-title`; no inventes botones con colores sueltos.
+
+## Legal y privacidad
+- Textos públicos: `/terminos` (v1.2), `/privacidad` (v1.2), `/fundadores` (v1.1, vigente desde 26-ene-2027). Informes en `docs/legal/` (`cumplimiento_ley_21719.md`, `revision_legal_pendiente.md`).
+- **Ley 21.719: vigencia el 15-oct-2027** (texto consolidado BCN); hasta entonces rige la Ley 19.628. No afirmar otra fecha sin verificar en BCN/Diario Oficial.
+- Cookies: Google Analytics **solo** tras consentimiento (`src/components/privacy/CookieConsent.tsx`, botón «Preferencias de cookies» en el pie). No agregar scripts de terceros fuera de ese componente.
+- Si cambias qué datos se tratan o qué proveedores se usan, actualiza la política de privacidad (tabla de §6.1) y la versión/fecha.
 
 ## Sesión y seguridad
 - `src/lib/auth.ts`: el JWT revalida **rol y `isActive` contra la BD cada 60 s** (`SESSION_RECHECK_MS`); una cuenta desactivada o eliminada deja de tener sesión (`deactivated`) sin esperar la expiración. Segundo factor por correo (`mfa`); `middleware.ts` bloquea `/api/admin*` sin rol ADMIN y con MFA pendiente.

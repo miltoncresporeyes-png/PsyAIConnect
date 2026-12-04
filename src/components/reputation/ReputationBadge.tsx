@@ -27,7 +27,7 @@ export function ReputationBadge({ score, count, tier, isFounder, compact = false
     const showScore = shouldShowScore(n) && typeof score === 'number'
 
     return (
-        <div className={`flex flex-wrap items-center ${compact ? 'gap-1.5' : 'gap-2'}`}>
+        <div className={'flex flex-wrap items-center gap-2'}>
             {showScore ? (
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900" aria-label={`Puntuación ${score!.toFixed(1)} de 5, ${n} opiniones`}>
                     <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
