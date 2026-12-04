@@ -61,3 +61,13 @@ postgres_data/
 .coverage
 tests_python/
 .pytest_cache/
+
+# Reportes generados por scripts de operación (no son código; se regeneran)
+docs/reports/*_ops_report.md
+docs/reports/*_kpis.csv
+docs/reports/*snapshot*.md
+docs/reports/local_validation_latest.md
+docs/reports/phase5_baseline_thresholds.md
+
+# Herramientas locales de agentes
+.claude/
