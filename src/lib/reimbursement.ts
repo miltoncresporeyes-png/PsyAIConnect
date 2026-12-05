@@ -24,7 +24,6 @@ interface ReimbursementKitData {
         duration: number
     }>
     totalAmount: number
-    estimatedReimbursement: number
     period: {
         month: number
         year: number
@@ -93,32 +92,6 @@ export async function validateAppointmentsForReimbursement(
             errors: ['Error al validar las sesiones']
         }
     }
-}
-
-/**
- * Calcula el reembolso estimado según la Isapre
- */
-export function calculateEstimatedReimbursement(
-    totalAmount: number,
-    healthSystem: string,
-    isapreSlug?: string
-): number {
-    // Porcentajes promedio de reembolso por Isapre
-    const reimbursementRates: Record<string, number> = {
-        'colmena': 0.60,        // 60%
-        'banmedica': 0.50,      // 50%
-        'consalud': 0.575,      // 57.5%
-        'cruz-blanca': 0.525,   // 52.5%
-        'vida-tres': 0.60,      // 60%
-        'fonasa': 0.00          // FONASA no hace reembolso retroactivo
-    }
-
-    if (healthSystem === 'FONASA') {
-        return 0
-    }
-
-    const rate = isapreSlug ? reimbursementRates[isapreSlug] || 0.55 : 0.55
-    return Math.round(totalAmount * rate)
 }
 
 /**
@@ -227,13 +200,9 @@ export async function generateReimbursementKit(
         doc.text(`Total Sesiones: ${request.appointments.length}`, 14, finalY)
         doc.text(`Monto Total: ${formatCurrency(request.totalAmount)}`, 14, finalY + 7)
 
-        doc.setFontSize(12)
-        doc.setTextColor(34, 197, 94) // Green
-        doc.text(`Reembolso Estimado: ${formatCurrency(request.estimatedReimbursement)}`, 14, finalY + 16)
-
         doc.setFontSize(8)
         doc.setTextColor(100, 100, 100)
-        doc.text('* El monto real puede variar según tu plan y cobertura', 14, finalY + 23)
+        doc.text('El monto a reembolsar y su aprobación los define tu Isapre o seguro según tu plan.', 14, finalY + 16)
 
         // ============================================
         // PÁGINA 2: BOLETAS DE HONORARIOS
@@ -429,7 +398,6 @@ export async function formatReimbursementData(requestId: string) {
             } : null
         })),
         totalAmount: request.totalAmount,
-        estimatedReimbursement: request.estimatedReimbursement,
         hasMedicalReferral: request.hasMedicalReferral,
         status: request.status,
         kitPdfUrl: request.kitPdfUrl,

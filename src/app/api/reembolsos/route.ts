@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { validateAppointmentsForReimbursement, calculateEstimatedReimbursement } from '@/lib/reimbursement'
+import { validateAppointmentsForReimbursement } from '@/lib/reimbursement'
 import { z } from 'zod'
 
 export const dynamic = 'force-dynamic'
@@ -139,22 +139,6 @@ export async function POST(req: NextRequest) {
         const healthSystem = user.patientProfile?.healthSystem || 'PRIVATE'
         const isapreId = user.patientProfile?.coverage?.isapreId
 
-        // Obtener slug de Isapre si existe
-        let isapreSlug: string | undefined
-        if (isapreId) {
-            const isapre = await prisma.isapre.findUnique({
-                where: { id: isapreId }
-            })
-            isapreSlug = isapre?.code.toLowerCase()
-        }
-
-        // Calcular reembolso estimado
-        const estimatedReimbursement = calculateEstimatedReimbursement(
-            totalAmount,
-            healthSystem,
-            isapreSlug
-        )
-
         // Obtener período (del primer appointment)
         const firstAppointment = appointments[0]
         const date = new Date(firstAppointment.scheduledAt)
@@ -168,7 +152,8 @@ export async function POST(req: NextRequest) {
                 month,
                 year,
                 totalAmount,
-                estimatedReimbursement,
+                // No se estima el reembolso: lo define la Isapre según el plan (columna heredada, se guarda 0)
+                estimatedReimbursement: 0,
                 healthSystem,
                 isapreId,
                 hasMedicalReferral,
@@ -214,7 +199,6 @@ export async function POST(req: NextRequest) {
             healthSystem: created!.healthSystem,
             isapreName: created!.isapre?.name,
             totalAmount: created!.totalAmount,
-            estimatedReimbursement: created!.estimatedReimbursement,
             sessionsCount: created!.appointments.length,
             status: created!.status,
             hasMedicalReferral: created!.hasMedicalReferral,
