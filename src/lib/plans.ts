@@ -120,6 +120,47 @@ export function getEffectiveTier(sub: { subscriptionTier: string; subscriptionEn
 const DAY_MS = 24 * 60 * 60 * 1000
 const MONTH_DAYS = 30
 
+/** Orden de suscripción pagada, con lo necesario para saber cuánto tiempo pagado queda sin usar. */
+export interface PaidOrder {
+    toTier: PlanTier
+    months: number
+    amount: number
+    /** Crédito (ya pagado antes) que se descontó en esa orden */
+    credit: number
+    newEnds: Date
+    paidAt: Date | null
+}
+
+/**
+ * Valor pagado y aún no usado del plan vigente. Solo cuenta el tiempo cubierto por órdenes pagadas:
+ * el período de fundador o uno asignado sin pago no genera crédito. Se prorratea lo que realmente
+ * costó cada período (monto + crédito aplicado).
+ */
+export function unusedPaidCredit(args: {
+    orders: PaidOrder[]
+    currentTier: PlanTier
+    currentEnds: Date | null
+    now?: Date
+}): number {
+    const { orders, currentTier, currentEnds } = args
+    const now = (args.now ?? new Date()).getTime()
+    if (currentTier === 'STARTER' || !currentEnds || currentEnds.getTime() <= now) return 0
+
+    // Un cambio de plan consume lo anterior: solo cuentan las órdenes posteriores a la última de otro plan
+    const paidTime = (o: PaidOrder) => o.paidAt?.getTime() ?? 0
+    const lastOtherTier = Math.max(-1, ...orders.filter((o) => o.toTier !== currentTier).map(paidTime))
+
+    const total = orders
+        .filter((o) => o.toTier === currentTier && paidTime(o) > lastOtherTier)
+        .reduce((sum, o) => {
+            const length = periodMs(o.months)
+            const end = o.newEnds.getTime()
+            const unused = Math.min(end, currentEnds.getTime()) - Math.max(end - length, now)
+            return unused > 0 ? sum + (o.amount + o.credit) * (unused / length) : sum
+        }, 0)
+    return Math.round(total)
+}
+
 /** Ciclos de cobro permitidos: mensual o anual (12 meses pagando solo 10). */
 export const BILLING_MONTHS = [1, 12] as const
 export type BillingMonths = (typeof BILLING_MONTHS)[number]
@@ -148,14 +189,15 @@ export function annualSavings(tier: PlanTier): number {
 /**
  * Calcula el monto a cobrar y la nueva fecha de termino.
  * - Renovar (mismo plan): se suman `months` a partir del termino vigente.
- * - Escalar (plan mayor): se descuenta como credito el tiempo no usado del plan
- *   actual (prorrateo por dia) y el nuevo plan parte desde hoy.
+ * - Escalar (plan mayor): se descuenta como credito lo pagado y no usado del plan
+ *   actual (`paidCredit`, ver unusedPaidCredit) y el nuevo plan parte desde hoy.
  */
 export function quoteSubscription(args: {
     currentTier: PlanTier
     currentEnds: Date | null
     targetTier: PlanTier
     months: number
+    paidCredit?: number
     now?: Date
 }): { kind: 'RENEW' | 'UPGRADE'; amount: number; credit: number; newEnds: Date } | null {
     const { currentTier, currentEnds, targetTier, months } = args
@@ -183,11 +225,7 @@ export function quoteSubscription(args: {
         return null
     }
 
-    let credit = 0
-    if (currentIsActivePaid) {
-        const remainingDays = Math.max(0, ((currentEnds as Date).getTime() - now.getTime()) / DAY_MS)
-        credit = Math.round((PLANS[currentTier].monthlyPrice / MONTH_DAYS) * remainingDays)
-    }
+    const credit = currentIsActivePaid ? Math.max(0, Math.round(args.paidCredit ?? 0)) : 0
 
     return {
         kind: currentIsActivePaid ? 'UPGRADE' : 'RENEW',

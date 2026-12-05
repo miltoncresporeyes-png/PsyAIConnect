@@ -17,9 +17,12 @@ import {
     type BillingMonths,
     type PlanTier,
 } from '@/lib/plans'
+import { periodPriceText, type PeriodSource } from '@/lib/subscriptionPeriod'
 
 interface SubscriptionData {
     tier: PlanTier
+    periodSource: PeriodSource
+    paidCredit: number
     ends: string | null
     expired: boolean
     cancelledAt: string | null
@@ -187,7 +190,7 @@ function SuscripcionContent() {
                                 <h2 className="text-2xl font-extrabold text-slate-900">{current.shortName}</h2>
                                 <p className="text-sm text-slate-600 mt-1">
                                     {isPaid
-                                        ? `${current.priceLabel} ${current.periodLabel}`
+                                        ? periodPriceText(data.tier, data.periodSource)
                                         : 'Sin costo mientras dure tu período del Programa Fundadores.'}
                                 </p>
                             </div>
@@ -195,11 +198,15 @@ function SuscripcionContent() {
                                 <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm">
                                     <div className="flex items-center gap-2 font-semibold text-slate-800">
                                         <CalendarClock className="h-4 w-4 text-teal-700" />
-                                        {cancelled ? 'Termina' : 'Se renueva hasta'} el {fmtDate(data.ends)}
+                                        {cancelled ? 'Termina' : 'Vigente hasta'} el {fmtDate(data.ends)}
                                     </div>
                                     <p className="text-xs text-slate-500 mt-1">
                                         {daysLeft} {daysLeft === 1 ? 'día restante' : 'días restantes'}
-                                        {cancelled && ' · renovación cancelada'}
+                                    </p>
+                                    <p className="text-xs text-slate-600 mt-2 max-w-xs">
+                                        {cancelled
+                                            ? 'Indicaste que no vas a renovar. Al terminar, tu cuenta vuelve al plan gratuito.'
+                                            : 'No hay cobros automáticos. Para mantener el plan, renuévalo antes de esa fecha.'}
                                     </p>
                                 </div>
                             )}
@@ -223,10 +230,13 @@ function SuscripcionContent() {
                     </section>
 
                     {/* Renovar / escalar */}
-                    <h2 className="text-lg font-bold text-slate-900 mb-3">Renovar o escalar</h2>
+                    <h2 className="text-lg font-bold text-slate-900 mb-1">Renovar o escalar</h2>
+                    <p className="text-sm text-slate-600 mb-3">
+                        Cada compra es un pago único. Si renuevas tu plan actual, el tiempo se suma a tu fecha de vigencia.
+                    </p>
                     <div
                         role="radiogroup"
-                        aria-label="Ciclo de cobro"
+                        aria-label="Duración a comprar"
                         className="mb-4 inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"
                     >
                         {([1, ANNUAL_MONTHS] as BillingMonths[]).map((m) => (
@@ -262,9 +272,13 @@ function SuscripcionContent() {
                                 currentEnds: ends,
                                 targetTier: tier,
                                 months: cycle,
+                                paidCredit: data.paidCredit,
                             })
+                            const coveredByCredit = quote !== null && quote.amount <= 0
                             const isCurrent = data.tier === tier
-                            const label = quote
+                            const label = coveredByCredit
+                                ? 'Tu crédito supera este precio'
+                                : quote
                                 ? isCurrent
                                     ? `Renovar ${cycle === 1 ? '1 mes' : '12 meses'} · ${clp(quote.amount)}`
                                     : `Escalar a ${plan.shortName} · ${clp(quote.amount)}`
@@ -287,12 +301,22 @@ function SuscripcionContent() {
                                     <p className="text-sm text-slate-600 mt-1 mb-3">{plan.description}</p>
                                     {quote && quote.credit > 0 && (
                                         <p className="text-xs text-teal-800 mb-3">
-                                            Incluye un crédito de {clp(quote.credit)} por el tiempo no usado de tu plan actual.
+                                            Incluye un crédito de {clp(quote.credit)} por el tiempo pagado y no usado de tu plan actual.
                                         </p>
+                                    )}
+                                    {quote?.kind === 'UPGRADE' && (
+                                        <p className="text-xs text-amber-800 mb-3">
+                                            El nuevo plan parte hoy y reemplaza tu período actual ({daysLeft}{' '}
+                                            {daysLeft === 1 ? 'día restante' : 'días restantes'}).
+                                            {quote.credit === 0 && ' El tiempo sin pago no genera crédito.'}
+                                        </p>
+                                    )}
+                                    {coveredByCredit && (
+                                        <p className="text-xs text-slate-600 mb-3">Elige el plan anual o escríbenos desde Soporte.</p>
                                     )}
                                     <button
                                         type="button"
-                                        disabled={!quote || !data.paymentsEnabled || busy !== null}
+                                        disabled={!quote || coveredByCredit || !data.paymentsEnabled || busy !== null}
                                         onClick={() => post({ action: 'checkout', tier, months: cycle }, tier)}
                                         className="w-full rounded-xl bg-teal-800 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-900 disabled:bg-slate-200 disabled:text-slate-500 transition inline-flex items-center justify-center gap-2"
                                     >
@@ -308,9 +332,10 @@ function SuscripcionContent() {
                     <h2 className="text-lg font-bold text-slate-900 mb-3">Pausar o dar de baja</h2>
                     <div className="grid gap-4 md:grid-cols-3 mb-8">
                         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                            <h3 className="font-bold text-slate-900 mb-1">Cancelar renovación</h3>
+                            <h3 className="font-bold text-slate-900 mb-1">No renovar el plan</h3>
                             <p className="text-sm text-slate-600 mb-4">
-                                Tu plan no se renovará. Conservas sus beneficios hasta la fecha de término.
+                                No se te cobrará nada de forma automática. Si no vas a continuar, indícalo aquí: conservas los
+                                beneficios hasta la fecha de término.
                             </p>
                             {cancelled ? (
                                 <button
@@ -319,20 +344,20 @@ function SuscripcionContent() {
                                     onClick={() => post({ action: 'reactivate' }, 'reactivate')}
                                     className="w-full rounded-xl border border-teal-300 px-4 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50"
                                 >
-                                    Reactivar renovación
+                                    Sí quiero renovar
                                 </button>
                             ) : (
                                 <button
                                     type="button"
                                     disabled={!isPaid || busy !== null}
                                     onClick={() => {
-                                        if (window.confirm('¿Cancelar la renovación de tu plan? Mantienes los beneficios hasta su término.')) {
+                                        if (window.confirm('¿Confirmas que no vas a renovar tu plan? Mantienes los beneficios hasta su término.')) {
                                             void post({ action: 'cancel' }, 'cancel')
                                         }
                                     }}
                                     className="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:text-slate-400"
                                 >
-                                    {isPaid ? 'Cancelar renovación' : 'No aplica a tu plan'}
+                                    {isPaid ? 'No voy a renovar' : 'No aplica a tu plan'}
                                 </button>
                             )}
                         </div>
