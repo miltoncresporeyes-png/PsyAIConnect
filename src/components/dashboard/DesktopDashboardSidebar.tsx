@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import {
+  CreditCard,
   LayoutDashboard,
   Calendar,
   Users,
@@ -46,6 +47,7 @@ export function DesktopDashboardSidebar({
     { label: 'Pacientes', href: '/dashboard/pacientes', icon: Users, badge: hasPendingAppointments },
     { label: 'Ingresos', href: '/dashboard/reportes', icon: DollarSign },
     { label: 'Mi perfil', href: '/dashboard/perfil', icon: UserCheck },
+    { label: 'Mi plan', href: '/dashboard/suscripcion', icon: CreditCard },
     { label: 'Verificación', href: '/dashboard/perfil#verificacion', icon: ShieldCheck },
     { label: 'Ajustes', href: '/dashboard/cuenta', icon: Settings },
   ]

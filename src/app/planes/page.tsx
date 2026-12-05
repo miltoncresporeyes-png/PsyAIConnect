@@ -6,6 +6,7 @@ import { BackButton } from '@/components/ui/BackButton'
 import { PageContainer, PageHeader, CardGrid } from '@/components/layout/shell'
 import { ANNUAL_MONTHS, PLANS, PLAN_ORDER, annualSavings, cyclePrice } from '@/lib/plans'
 import { formatCLP } from '@/lib/format'
+import { PlanCta } from '@/components/plans/PlanCta'
 
 export const metadata: Metadata = {
     title: { absolute: 'Software y Agenda para Psicólogos en Chile | Planes | PsyDoctor' },
@@ -153,16 +154,15 @@ export default function PlanesPage() {
                             </div>
 
                             {/* CTA Button */}
-                            <Link
-                                href={index === 0 ? "/registro?tipo=profesional&programa=fundador" : "/registro?tipo=profesional"}
+                            <PlanCta
+                                guestHref={index === 0 ? "/registro?tipo=profesional&programa=fundador" : "/registro?tipo=profesional"}
+                                guestLabel={plan.cta}
                                 className={`w-full py-4 px-6 rounded-2xl font-semibold transition-all duration-200 text-center block text-sm active:scale-[0.98] ${
                                     plan.featured
                                         ? 'bg-teal-400 text-teal-950 hover:bg-teal-300 shadow-md shadow-teal-400/10'
                                         : 'bg-teal-700 hover:bg-teal-800 text-white shadow-sm'
                                 }`}
-                            >
-                                {plan.cta}
-                            </Link>
+                            />
                         </div>
                     ))}
                 </CardGrid>
@@ -213,12 +213,11 @@ export default function PlanesPage() {
                             Resuelve tus dudas en tiempo real y recibe asistencia personalizada con un ejecutivo especializado de PsyDoctor.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/registro?tipo=profesional"
+                            <PlanCta
+                                guestHref="/registro?tipo=profesional"
+                                guestLabel="Comenzar periodo gratis"
                                 className="px-6 py-3 bg-teal-800 hover:bg-teal-900 text-white font-semibold rounded-2xl text-sm transition-all active:scale-[0.98] shadow-sm"
-                            >
-                                Comenzar periodo gratis
-                            </Link>
+                            />
                             <a
                                 href="https://wa.me/56983414730?text=Hola%2C+tengo+dudas+sobre+los+planes+de+PsyDoctor+y+me+gustaría+recibir+asesoría+comercial."
                                 target="_blank"
