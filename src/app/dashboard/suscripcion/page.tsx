@@ -230,7 +230,7 @@ function SuscripcionContent() {
                     </section>
 
                     {/* Renovar / escalar */}
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">Renovar o escalar</h2>
+                    <h2 className="text-lg font-bold text-slate-900 mb-1">{isPaid ? 'Renovar o escalar' : 'Contratar un plan'}</h2>
                     <p className="text-sm text-slate-600 mb-3">
                         Cada compra es un pago único. Si renuevas tu plan actual, el tiempo se suma a tu fecha de vigencia.
                     </p>
@@ -281,8 +281,10 @@ function SuscripcionContent() {
                                 : quote
                                 ? isCurrent
                                     ? `Renovar ${cycle === 1 ? '1 mes' : '12 meses'} · ${clp(quote.amount)}`
-                                    : `Escalar a ${plan.shortName} · ${clp(quote.amount)}`
+                                    : `${isPaid ? 'Escalar a' : 'Contratar'} ${plan.shortName} · ${clp(quote.amount)}`
                                 : 'Disponible al terminar tu período'
+                            // Mientras se procesa un clic se bloquean todos, pero solo el pulsado cambia de aspecto
+                            const unavailable = !quote || coveredByCredit || !data.paymentsEnabled
                             return (
                                 <div key={tier} className={`rounded-2xl border p-6 bg-white ${isCurrent ? 'border-teal-400 ring-1 ring-teal-200' : 'border-slate-200'}`}>
                                     <div className="flex items-baseline justify-between">
@@ -316,9 +318,12 @@ function SuscripcionContent() {
                                     )}
                                     <button
                                         type="button"
-                                        disabled={!quote || coveredByCredit || !data.paymentsEnabled || busy !== null}
+                                        disabled={unavailable || busy !== null}
+                                        aria-busy={busy === tier}
                                         onClick={() => post({ action: 'checkout', tier, months: cycle }, tier)}
-                                        className="w-full rounded-xl bg-teal-800 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-900 disabled:bg-slate-200 disabled:text-slate-500 transition inline-flex items-center justify-center gap-2"
+                                        className={`w-full rounded-xl px-4 py-3 text-sm font-semibold transition inline-flex items-center justify-center gap-2 ${
+                                            unavailable ? 'bg-slate-200 text-slate-500' : 'bg-teal-800 text-white enabled:hover:bg-teal-900'
+                                        }`}
                                     >
                                         {busy === tier && <Loader2 className="h-4 w-4 animate-spin" />}
                                         {label}
