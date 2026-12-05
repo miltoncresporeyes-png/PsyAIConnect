@@ -56,7 +56,7 @@ export function Header() {
                             ))}
                         </div>
 
-                        {/* Desktop CTA: Iniciar sesión + Ayuda Inmediata + único botón principal 'Avísame cuando abran' */}
+                        {/* Desktop CTA: Iniciar sesión + Ayuda Inmediata + botón principal hacia /profesionales */}
                         <div className="hidden lg:flex items-center gap-2 shrink-0">
                             <ImmediateHelpModal />
                             {isLoggedIn ? (

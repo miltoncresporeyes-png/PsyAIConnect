@@ -27,7 +27,7 @@ export function CTASection() {
                         Da el primer paso hacia tu bienestar, con certeza y transparencia
                     </h2>
                     <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/78 md:text-xl">
-                        Acceso a psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud, precios claros y boleta para reembolso según tu plan de Isapre o seguro.
+                        Acceso a psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud, precios claros y boleta de honorarios que puedes presentar a tu Isapre o seguro.
                     </p>
 
                     <div className="mt-8 flex flex-wrap justify-center gap-3" role="list">
@@ -35,7 +35,7 @@ export function CTASection() {
                             Inscritos en el Registro de la Superintendencia de Salud
                         </div>
                         <div className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/90" role="listitem">
-                            Boleta para reembolso Isapre
+                            Boleta de honorarios
                         </div>
                         <div className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/90" role="listitem">
                             Tus datos protegidos por ley

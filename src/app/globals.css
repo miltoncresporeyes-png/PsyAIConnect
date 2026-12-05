@@ -770,3 +770,10 @@
   .debug-layout .card { @apply outline-teal-500; }
   .debug-layout .grid { @apply outline-pink-500; }
 }
+
+/* Botones flotantes sobre la barra inferior del panel en móvil (MobileDashboardNav marca el body) */
+@media (max-width: 767px) {
+  body.has-bottom-nav .float-above-nav {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}

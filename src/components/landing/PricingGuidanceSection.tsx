@@ -72,13 +72,13 @@ export function PricingGuidanceSection() {
       <div className="container-wide">
         <header className="max-w-2xl mx-auto text-center mb-12">
           <span className="inline-block px-4 py-2 bg-teal-100 text-teal-700 font-semibold text-sm rounded-full mb-4 uppercase tracking-wide">
-            Precios claros y reembolsos fáciles
+            Precios claros y boleta de honorarios
           </span>
           <h2 id="pricing-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             ¿Cuánto cuesta y cuánto te devuelven?
           </h2>
           <p className="text-lg text-gray-600">
-            Los precios los ves antes de agendar. Sin sorpresas. Y todos nuestros profesionales emiten boleta electrónica para que reclames el reembolso que te corresponde.
+            Los precios los ves antes de agendar. Sin sorpresas. Cada profesional emite su boleta de honorarios electrónica, que puedes presentar a tu Isapre o seguro; el reembolso depende de tu plan.
           </p>
         </header>
 

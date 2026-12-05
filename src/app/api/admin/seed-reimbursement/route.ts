@@ -142,7 +142,7 @@ export async function POST(req: NextRequest) {
         }
 
         const totalAmount = sessions.reduce((sum, s) => sum + s.amount, 0)
-        const estimatedReimbursement = Math.round(totalAmount * 0.55)
+        const estimatedReimbursement = 0 // ya no se estima: lo define la Isapre según el plan
 
         return NextResponse.json({
             success: true,

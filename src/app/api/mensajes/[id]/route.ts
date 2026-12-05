@@ -5,6 +5,8 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { sendNewMessageNotificationEmail } from '@/lib/email'
+import { sendPushToUser } from '@/lib/push'
+import { pushMessages } from '@/lib/pushMessages'
 import {
     MAX_MESSAGE_LENGTH,
     NOTIFY_THROTTLE_MS,
@@ -131,6 +133,11 @@ export async function POST(request: Request, { params }: RouteContext) {
                 role === 'PATIENT' ? 'un paciente' : conversation.professional.user.name || 'tu profesional'
             await prisma.conversation.update({ where: { id: conversation.id }, data: { [notifyField]: now } })
             void sendNewMessageNotificationEmail(recipient.email, recipient.name || '', fromLabel)
+            // Push sin contenido ni nombre del remitente (pantalla bloqueada)
+            void sendPushToUser(
+                role === 'PATIENT' ? conversation.professional.userId : conversation.patientId,
+                pushMessages.newMessage()
+            )
         }
     } catch (error) {
         console.error('[chat] No se pudo avisar por correo:', error)

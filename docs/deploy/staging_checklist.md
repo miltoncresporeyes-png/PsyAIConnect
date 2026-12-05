@@ -21,6 +21,9 @@ producción. Staging usa **su propia base de datos** y un dominio temporal de Ra
 | `GOOGLE_MEET_CLIENT_ID` / `GOOGLE_MEET_CLIENT_SECRET` | los del cliente OAuth de Google Cloud |
 | `CRON_SECRET` | valor largo y aleatorio (`openssl rand -hex 32`) |
 | `RESEND_API_KEY` | solo si quieres correos reales en staging; si no, quedan simulados en logs |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | par propio de staging: `npx web-push generate-vapid-keys` (no reutilizar el de producción) |
+| `VAPID_SUBJECT` | `mailto:` + correo de soporte de PsyDoctor |
+| `PUSH_ENABLED` | `all` en staging para probar con todos los roles (`off` · `admin` · `professional` · `all`) |
 
 ## 3. Google Cloud
 1. Cliente OAuth → **URI de redirección autorizadas** → agrega `<dominio de staging>/api/google/callback`.
@@ -99,13 +102,26 @@ Debe mostrar «Conectada como …».
 - [ ] Cron: una cita sin reconfirmar a <3 h se libera; una `PENDING` a <2 h caduca.
 - [ ] No-show: tras 15 min sin que el paciente pulse «Unirme», la profesional puede marcar «No se conectó».
 
+## 8b. PWA y notificaciones (probar en dispositivos reales, no en el navegador integrado)
+- [ ] Android (Chrome): aparece «Instalar app» con capturas; la app abre en `/dashboard?source=pwa`.
+- [ ] iPhone (Safari, iOS ≥ 16.4): «Instalar app» muestra la guía; tras agregar a inicio, la app abre a pantalla completa.
+- [ ] Barra inferior visible en todas las páginas del panel en móvil; «Más» abre el resto; los botones flotantes no la tapan.
+- [ ] Mi cuenta → «Notificaciones en este dispositivo» → Activar: el permiso se pide solo al tocar el botón.
+- [ ] Llega push al aceptar una cita, en los recordatorios de 24 h y 2 h y con un mensaje nuevo; el texto no muestra nombres.
+- [ ] Tocar la notificación abre la página correcta del panel.
+- [ ] Desactivar quita la suscripción (no llegan más avisos a ese dispositivo).
+- [ ] Desplegar dos veces seguidas: la app instalada muestra «Hay una nueva versión · Actualizar».
+
 ## 9. Promover a producción
 1. Respaldo de la base de producción (Railway → Postgres → Backups, o `pg_dump`).
-2. Agregar en `production`: `GOOGLE_MEET_*`, `CRON_SECRET`, `NEXTAUTH_URL=https://psydoctor.cl`. **No cambiar `ENCRYPTION_KEY`.**
+2. Agregar en `production`: `GOOGLE_MEET_*`, `CRON_SECRET`, `NEXTAUTH_URL=https://psydoctor.cl`, `VAPID_*` (par propio) y
+   `PUSH_ENABLED=off`. **No cambiar `ENCRYPTION_KEY`.**
 3. Google Cloud: agregar `https://psydoctor.cl/api/google/callback`; revisar estado de publicación de la app.
 4. Fusionar la rama a `master` (dispara el despliegue). Crear el servicio cron en `production`.
 5. Conectar la cuenta de Google en `https://psydoctor.cl/admin/salas`.
-6. Mantener `WAITLIST_MODE=true` en producción hasta que quieras abrir el sitio al público.
+6. `WAITLIST_MODE` debe quedar **sin definir** en producción (la app ya está abierta al público).
+7. Push gradual: `PUSH_ENABLED=admin` → probar → `professional` → `all`. Para apagarlo basta volver a `off` (sin redeploy de código;
+   Railway reinicia el servicio al cambiar la variable).
 
 ## Vuelta atrás
 Railway → Deployments → redeploy de la versión anterior. Los cambios de esquema son aditivos, por lo que no requieren revertirse.

@@ -10,6 +10,8 @@
  */
 import { prisma } from '@/lib/prisma'
 import { sendEmail } from '@/lib/email'
+import { sendPushToUser } from '@/lib/push'
+import { pushMessages } from '@/lib/pushMessages'
 import { appointmentToEvent, buildGoogleCalendarUrl } from '@/lib/calendarLinks'
 
 /** Un paciente nuevo (sin sesiones completadas) solo puede tener esta cantidad de citas futuras activas. */
@@ -87,6 +89,7 @@ export async function notifyProfessionalNewRequest(appointmentId: string) {
             `${baseUrl()}/dashboard/citas`
         ),
     })
+    await sendPushToUser(a.professional.userId, pushMessages.appointmentRequest())
 }
 
 export async function notifyPatientDecision(appointmentId: string, accepted: boolean, reason?: string) {
@@ -118,6 +121,7 @@ export async function notifyPatientDecision(appointmentId: string, accepted: boo
                 `${baseUrl()}/dashboard/citas`
             ),
         })
+        await sendPushToUser(a.patientId, pushMessages.appointmentConfirmed(fmtTime(a.scheduledAt)))
     } else {
         await sendEmail({
             to: a.patient.email,
@@ -130,6 +134,7 @@ export async function notifyPatientDecision(appointmentId: string, accepted: boo
                 `${baseUrl()}/buscar`
             ),
         })
+        await sendPushToUser(a.patientId, pushMessages.appointmentNotAccepted())
     }
 }
 
@@ -248,6 +253,7 @@ ${
                 url
             ),
         }).catch(() => {})
+        await sendPushToUser(a.patientId, pushMessages.reminder24h(fmtTime(a.scheduledAt), Boolean(patientReconfirmedAt)))
         await prisma.appointment.update({ where: { id }, data: { reminder24hSentAt: now } })
         result.reminded24h++
     }
@@ -277,6 +283,7 @@ ${
                 link
             ),
         }).catch(() => {})
+        await sendPushToUser(a.patientId, pushMessages.reminder2h(fmtTime(a.scheduledAt), id))
         await prisma.appointment.update({ where: { id }, data: { reminder2hSentAt: now } })
         result.reminded2h++
     }

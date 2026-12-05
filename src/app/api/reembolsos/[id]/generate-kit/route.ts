@@ -88,8 +88,10 @@ export async function POST(
             doc.text(`Isapre: ${request.isapre.name}`, 20, 90)
         }
         doc.text(`Total: ${formatCLP(request.totalAmount)}`, 20, 100)
-        doc.text(`Reembolso Estimado: ${formatCLP(request.estimatedReimbursement)}`, 20, 110)
-        doc.text(`Sesiones: ${request.appointments.length}`, 20, 120)
+        doc.text(`Sesiones: ${request.appointments.length}`, 20, 110)
+        doc.setFontSize(9)
+        doc.text('El monto a reembolsar y su aprobación los define tu Isapre o seguro según tu plan.', 20, 122)
+        doc.setFontSize(12)
 
         // Página 2: Detalle de Sesiones
         doc.addPage()

@@ -12,6 +12,8 @@ export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5,
+    // Necesario para env(safe-area-inset-*) en iPhone (barra inferior sobre el indicador de inicio)
+    viewportFit: 'cover',
     themeColor: '#0d9488',
 }
 
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
         default: 'PsyDoctor | Psicólogos y psiquiatras online en Chile',
         template: '%s | PsyDoctor',
     },
-    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
     keywords: [
         // Búsquedas principales
         'psicólogo Chile',
@@ -88,7 +90,7 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://psydoctor.cl'),
     openGraph: {
         title: 'PsyDoctor | Psicólogos y psiquiatras online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
         url: 'https://psydoctor.cl',
         siteName: 'PsyDoctor',
         locale: 'es_CL',
@@ -105,7 +107,7 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'PsyDoctor | Psicólogo online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Únete a la lista de espera.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
         images: ['/images/og-homepage.png'],
         site: '@psydoctor_cl',
         creator: '@psydoctor_cl',
@@ -168,7 +170,7 @@ export default async function RootLayout({
                                     name: 'PsyDoctor',
                                     legalName: 'PsyDoctor SpA',
                                     description:
-                                        'Plataforma de intermediación tecnológica para salud mental en Chile. Conecta pacientes con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud, con boleta para reembolso.',
+                                        'Plataforma de intermediación tecnológica para salud mental en Chile. Conecta pacientes con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud, con boleta de honorarios del profesional.',
                                     url: 'https://psydoctor.cl',
                                     logo: 'https://psydoctor.cl/icon.svg',
                                     image: 'https://psydoctor.cl/images/hero-illustration.png',

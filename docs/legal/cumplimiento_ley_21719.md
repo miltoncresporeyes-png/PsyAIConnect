@@ -87,6 +87,7 @@ El principio de proporcionalidad (art. 3 c) exige suprimir o anonimizar cuando y
 - **Banner de cookies**: Google Analytics ya no se carga sin consentimiento; "Solo esenciales" y "Aceptar analítica" tienen el mismo peso; se puede cambiar desde "Preferencias de cookies" en el pie de página; al retirar el consentimiento se borran las cookies `_ga`.
 - **Términos v1.2**: fecha fija; nuevas secciones de opiniones y reputación (2.3), videoconsultas (2.4) y suscripciones de profesionales (5.2).
 - **Política de privacidad v1.2**: vigencia correcta de la Ley 21.719; tabla de proveedores real (Railway, Resend, Google, Mercado Pago, Analytics; se quitaron Vercel, Transbank/Flow y Daily.co, que no se usan); bases de licitud; nuevos tratamientos; decisiones automatizadas; transferencias internacionales; plazos de respuesta y reclamo; cookies.
+- **Política de privacidad v1.3** (4-dic-2026): notificaciones push opcionales (proveedor: servicio de notificaciones del navegador o teléfono; sin nombres ni datos clínicos en el aviso) y plazo de conservación de la suscripción; se corrigen tres celdas «undefined» en la tabla de conservación.
 - **Programa Fundadores v1.1**: plan Pro explícito; la insignia ya no promete «perfil destacado»; se retiró la mención a comisiones de pago. **Vigente desde el 26 de enero de 2027** para respetar los 60 días de aviso que el propio programa promete (cláusula 7): hay que avisar por correo a los fundadores ya aprobados.
 
 ## 8. Decisiones del dueño y puntos para el abogado

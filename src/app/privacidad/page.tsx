@@ -114,15 +114,15 @@ export default function PrivacidadPage() {
                             </h1>
                             <div className="legal-metadata">
                                 <span className="legal-metadata-item">
-                                    <strong>Versión:</strong> 1.2
+                                    <strong>Versión:</strong> 1.3
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Fecha de vigencia:</strong> 27 de noviembre de 2026
+                                    <strong>Fecha de vigencia:</strong> 4 de diciembre de 2026
                                 </span>
                                 <span className="legal-metadata-separator">•</span>
                                 <span className="legal-metadata-item">
-                                    <strong>Última actualización:</strong> 27 de noviembre de 2026
+                                    <strong>Última actualización:</strong> 4 de diciembre de 2026
                                 </span>
                             </div>
                         </div>
@@ -314,6 +314,11 @@ export default function PrivacidadPage() {
                                             <td>Analítica agregada del sitio, solo si usted la acepta</td>
                                             <td>EE.UU. / Global</td>
                                         </tr>
+                                        <tr>
+                                            <td>Servicio de notificaciones de su navegador o teléfono (Google, Apple, Mozilla o Microsoft, según el dispositivo)</td>
+                                            <td>Entregar avisos de citas y mensajes en su dispositivo, solo si usted los activa. El aviso no incluye nombres, contenido de mensajes ni información clínica</td>
+                                            <td>EE.UU. / Global</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -367,17 +372,18 @@ export default function PrivacidadPage() {
                                         <tr>
                                             <td>Opiniones</td>
                                             <td>Mientras la cuenta de su autor esté vigente. El autor puede eliminarla en cualquier momento; al eliminarse la cuenta, también se eliminan sus opiniones</td>
-                                            <td>undefined</td>
                                         </tr>
                                         <tr>
                                             <td>Mensajes de soporte</td>
                                             <td>El tiempo necesario para atender el caso; se eliminan o anonimizan a solicitud del titular cuando no exista deber de conservarlos</td>
-                                            <td>undefined</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Suscripción a notificaciones del dispositivo</td>
+                                            <td>Hasta que usted las desactive, cierre su cuenta o el servicio de notificaciones informe que el dispositivo ya no está disponible</td>
                                         </tr>
                                         <tr>
                                             <td>Preferencia de cookies</td>
                                             <td>Se guarda en su navegador hasta que usted la borre o cambie su elección</td>
-                                            <td>undefined</td>
                                         </tr>
                                         <tr>
                                             <td>Logs de seguridad</td>

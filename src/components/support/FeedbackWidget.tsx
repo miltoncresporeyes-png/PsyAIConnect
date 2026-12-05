@@ -37,7 +37,7 @@ export function FeedbackWidget() {
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-haspopup="dialog"
-                className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-lg shadow-slate-900/10 transition hover:border-teal-300 hover:text-teal-800 print:hidden"
+                className="float-above-nav fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-lg shadow-slate-900/10 transition hover:border-teal-300 hover:text-teal-800 print:hidden"
             >
                 <MessageSquarePlus className="h-4 w-4 text-teal-700" aria-hidden />
                 <span className="hidden sm:inline">Enviar feedback</span>

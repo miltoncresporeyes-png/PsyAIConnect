@@ -8,7 +8,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Globe, Smartphone, MapPin, Phone, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react'
+import { Globe, Smartphone, MapPin, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react'
 import type { IsapreGuide as IsapreGuideType } from '@/lib/isapreGuides'
 
 interface IsapreGuideProps {
@@ -36,10 +36,6 @@ export default function IsapreGuide({ guide, onMarkAsSubmitted }: IsapreGuidePro
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">{guide.name}</h2>
                 <div className="flex flex-wrap gap-4 text-sm text-gray-600">
                     <div className="flex items-center gap-2">
-                        <Phone className="w-4 h-4" />
-                        <span>{guide.phone}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
                         <Globe className="w-4 h-4" />
                         <a
                             href={guide.portalUrl}
@@ -53,16 +49,10 @@ export default function IsapreGuide({ guide, onMarkAsSubmitted }: IsapreGuidePro
                     </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
-                    <div>
-                        <p className="text-sm text-gray-600">Cobertura típica</p>
-                        <p className="font-semibold text-gray-900">{guide.coverageRange}</p>
-                    </div>
-                    <div>
-                        <p className="text-sm text-gray-600">Tiempo de respuesta</p>
-                        <p className="font-semibold text-gray-900">{guide.responseTime}</p>
-                    </div>
-                </div>
+                <p className="mt-4 rounded-lg bg-gray-50 p-4 text-sm text-gray-600">
+                    La cobertura, los plazos y los requisitos dependen de tu plan. Confírmalos con tu Isapre o seguro:
+                    PsyDoctor no gestiona ni garantiza reembolsos.
+                </p>
             </div>
 
             {/* Requirements */}
@@ -202,21 +192,6 @@ export default function IsapreGuide({ guide, onMarkAsSubmitted }: IsapreGuidePro
                             </li>
                         ))}
                     </ul>
-                </div>
-            )}
-
-            {/* Codes */}
-            {guide.codes && (
-                <div className="bg-gray-50 rounded-xl p-6">
-                    <h3 className="font-semibold text-gray-900 mb-3">Código de prestación:</h3>
-                    <div className="flex items-center gap-4">
-                        <div className="px-4 py-2 bg-white border-2 border-gray-300 rounded-lg font-mono text-lg font-bold text-gray-900">
-                            {guide.codes.prestacion}
-                        </div>
-                        <div className="text-sm text-gray-600">
-                            {guide.codes.description}
-                        </div>
-                    </div>
                 </div>
             )}
 

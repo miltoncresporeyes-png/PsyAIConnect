@@ -46,7 +46,7 @@ Next.js 14 (App Router) · Prisma 5 + Postgres · NextAuth v4 (JWT; credenciales
 - Usa `Button`/`Badge`/`Field`/`EmptyState` de `src/components/ui/` o las clases `.btn-*`, `.card`, `.input`, `.page-title`; no inventes botones con colores sueltos.
 
 ## Legal y privacidad
-- Textos públicos: `/terminos` (v1.2), `/privacidad` (v1.2), `/fundadores` (v1.1, vigente desde 26-ene-2027). Informes en `docs/legal/` (`cumplimiento_ley_21719.md`, `revision_legal_pendiente.md`).
+- Textos públicos: `/terminos` (v1.2), `/privacidad` (v1.3, agrega notificaciones push), `/fundadores` (v1.1, vigente desde 26-ene-2027). Informes en `docs/legal/` (`cumplimiento_ley_21719.md`, `revision_legal_pendiente.md`).
 - **Ley 21.719: vigencia el 15-oct-2027** (texto consolidado BCN); hasta entonces rige la Ley 19.628. No afirmar otra fecha sin verificar en BCN/Diario Oficial.
 - Cookies: Google Analytics **solo** tras consentimiento (`src/components/privacy/CookieConsent.tsx`, botón «Preferencias de cookies» en el pie). No agregar scripts de terceros fuera de ese componente.
 - Si cambias qué datos se tratan o qué proveedores se usan, actualiza la política de privacidad (tabla de §6.1) y la versión/fecha.
@@ -62,7 +62,8 @@ Next.js 14 (App Router) · Prisma 5 + Postgres · NextAuth v4 (JWT; credenciales
 - Usa siempre el dominio `https://psydoctor.cl` (sin `www`) en `NEXTAUTH_URL` y en los redirect URI de Google.
 
 ## PWA
-`src/app/manifest.ts`, `public/sw.js` (solo estáticos públicos + `public/offline.html`), registro solo en producción (`PwaRegister`), botón "Instalar app" (`InstallPwaButton`, en el menú de usuario). Íconos en `public/icons/`. El service worker no se puede probar en el navegador integrado de Claude (Electron); probar en Chrome.
+`src/app/manifest.ts` (capturas en `public/screenshots/`), `public/sw.js` (solo estáticos públicos + `public/offline.html`; versión = `?v=NEXT_PUBLIC_BUILD_ID`, espera a que la persona toque «Actualizar»), registro solo en producción (`PwaRegister`), botón "Instalar app" (`InstallPwaButton`, con guía para iPhone). Barra inferior del panel en móvil: `MobileDashboardNav`, montada en `src/app/dashboard/layout.tsx`. Íconos en `public/icons/`. El service worker no se puede probar en el navegador integrado de Claude (Electron); probar en Chrome.
+- **Push:** `src/lib/push.ts` (`sendPushToUser`, nunca lanza) y textos en `src/lib/pushMessages.ts` (**sin nombres ni datos clínicos**: se ven en la pantalla bloqueada). Suscripciones en `PushSubscription`; API `/api/push`; tarjeta en Mi cuenta (`PushNotificationsCard`). Despliegue gradual con `PUSH_ENABLED` (`off`·`admin`·`professional`·`all`) + `VAPID_PUBLIC_KEY/PRIVATE_KEY/SUBJECT`. El correo sigue siendo el canal principal.
 
 ## Material solo local (no se sube a git)
 `scripts/local/` (admin de prueba y datos simulados) está en `.git/info/exclude`; `.env.local`, `.claude/` tampoco se commitean. Admin local: `admin-local@psydoctor.test` (contraseña en `LOCAL_ADMIN_PASSWORD` de `.env.local`); en desarrollo el código 2FA se imprime en la consola del servidor.

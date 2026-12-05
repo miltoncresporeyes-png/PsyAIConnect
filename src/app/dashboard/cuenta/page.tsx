@@ -5,6 +5,7 @@ import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Header, Footer } from '@/components/layout'
+import { PushNotificationsCard } from '@/components/pwa/PushNotificationsCard'
 import {
     Loader2, User, Mail, Shield, Download, Trash2,
     PauseCircle, PlayCircle, AlertTriangle, Calendar, Info, CheckCircle2, X
@@ -318,6 +319,9 @@ export default function CuentaPage() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Notificaciones push (solo visible cuando el despliegue gradual incluye esta cuenta) */}
+                        <PushNotificationsCard />
 
                         {/* Gestión del Estado: Pausa temporal / Vacaciones */}
                         <div className="card p-6 rounded-2xl shadow-sm border border-slate-200 bg-white">

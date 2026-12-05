@@ -44,7 +44,7 @@ export const SPECIALTY_LANDINGS: SpecialtyLanding[] = [
         name: 'Ansiedad',
         short: 'ansiedad',
         metaDescription:
-            'Encuentra psicólogos online en Chile para tratar la ansiedad. Profesionales inscritos en el Registro de la Superintendencia de Salud, con boleta para reembolso.',
+            'Encuentra psicólogos online en Chile para tratar la ansiedad. Profesionales inscritos en el Registro de la Superintendencia de Salud, con boleta de honorarios.',
         intro:
             'La ansiedad es una de las razones más frecuentes por las que las personas consultan a un psicólogo. En PsyDoctor puedes encontrar profesionales inscritos en el Registro de Prestadores de la Superintendencia de Salud y atenderte por videollamada desde tu casa.',
         signs: [
@@ -78,7 +78,7 @@ export const SPECIALTY_LANDINGS: SpecialtyLanding[] = [
         name: 'Depresión',
         short: 'depresión',
         metaDescription:
-            'Psicólogos online en Chile para acompañar la depresión. Profesionales verificados, atención por videollamada y boleta para reembolso Isapre.',
+            'Psicólogos online en Chile para acompañar la depresión. Profesionales verificados, atención por videollamada y boleta de honorarios.',
         intro:
             'Sentirte sin energía o sin interés por casi todo durante semanas es una razón válida para pedir ayuda profesional. Aquí puedes buscar psicólogos y psiquiatras inscritos en el registro oficial y reservar una primera sesión.',
         signs: [
@@ -112,7 +112,7 @@ export const SPECIALTY_LANDINGS: SpecialtyLanding[] = [
         name: 'Terapia de pareja',
         short: 'terapia de pareja',
         metaDescription:
-            'Terapia de pareja online en Chile con profesionales inscritos en la Superintendencia de Salud. Reserva en línea y recibe boleta para reembolso.',
+            'Terapia de pareja online en Chile con profesionales inscritos en la Superintendencia de Salud. Reserva en línea y recibe boleta de honorarios.',
         intro:
             'Atravesar conflictos, cambios o distancia en la pareja es común. La terapia de pareja ofrece un espacio ordenado para conversar con acompañamiento profesional, presencial u online.',
         signs: [
@@ -180,7 +180,7 @@ export const SPECIALTY_LANDINGS: SpecialtyLanding[] = [
         name: 'Estrés laboral',
         short: 'estrés laboral',
         metaDescription:
-            'Psicólogos online en Chile para estrés laboral y agotamiento. Reserva en línea con profesionales verificados y boleta para reembolso.',
+            'Psicólogos online en Chile para estrés laboral y agotamiento. Reserva en línea con profesionales verificados y boleta de honorarios.',
         intro:
             'El estrés sostenido en el trabajo puede afectar el sueño, el ánimo y las relaciones. Hablar con un psicólogo ayuda a ordenar lo que ocurre y a definir qué cambios son posibles.',
         signs: [

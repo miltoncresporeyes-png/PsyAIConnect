@@ -18,7 +18,6 @@ interface ReimbursementRequest {
     healthSystem: string
     isapreName?: string
     totalAmount: number
-    estimatedReimbursement: number
     reimbursedAmount?: number
     sessionsCount: number
     status: string
@@ -176,10 +175,6 @@ export default function ReimbursementTracker() {
                                 <div>
                                     <p className="text-xs text-gray-500 mb-1">Monto Total</p>
                                     <p className="font-semibold text-gray-900">{formatCurrency(request.totalAmount)}</p>
-                                </div>
-                                <div>
-                                    <p className="text-xs text-gray-500 mb-1">Estimado</p>
-                                    <p className="font-semibold text-green-600">{formatCurrency(request.estimatedReimbursement)}</p>
                                 </div>
                                 {request.reimbursedAmount && (
                                     <div>

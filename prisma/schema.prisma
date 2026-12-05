@@ -99,6 +99,7 @@ model User {
   waitlistEntry         WaitlistEntry?
   reimbursementRequests ReimbursementRequest[]
   preReservations       PreReservation[]
+  pushSubscriptions     PushSubscription[]
 }
 
 model PatientProfile {
@@ -1362,4 +1363,20 @@ model ReviewReport {
 
   @@unique([reviewId, reporterId])
   @@index([status, createdAt])
+}
+
+/// Suscripción a notificaciones push de un dispositivo (una por navegador/app instalada).
+/// Solo guarda el endpoint del servicio de push y sus claves públicas; nunca contenido clínico.
+model PushSubscription {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
 }
