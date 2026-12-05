@@ -4,7 +4,9 @@ import { z } from 'zod'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { createMercadoPagoPreference, isMercadoPagoConfigured } from '@/lib/mercadopago'
-import { PLANS, getEffectiveTier, isPlanTier, quoteSubscription } from '@/lib/plans'
+import { PLANS, getEffectiveTier, isPlanTier, quoteSubscription, unusedPaidCredit, type PlanTier } from '@/lib/plans'
+import { FOUNDER_TIER } from '@/lib/founders'
+import type { PeriodSource } from '@/lib/subscriptionPeriod'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,6 +21,34 @@ async function getProfessional(userId: string) {
             user: { select: { email: true, name: true } },
         },
     })
+}
+
+/** De dónde viene el período vigente: se reconoce porque su fecha de término coincide. */
+async function getPeriodSource(professionalId: string, email: string, tier: PlanTier, ends: Date | null): Promise<PeriodSource> {
+    if (tier === 'STARTER' || !ends) return { kind: 'unpaid' }
+    const order = await prisma.subscriptionOrder.findFirst({
+        where: { professionalId, status: 'PAID', toTier: tier, newEnds: ends },
+        select: { months: true, amount: true },
+    })
+    if (order) return { kind: 'paid', months: order.months, amount: order.amount }
+    if (tier === FOUNDER_TIER) {
+        const founder = await prisma.founderApplication.findFirst({
+            where: { estado: 'aprobado', email: { equals: email, mode: 'insensitive' }, fechaFinBeneficio: ends },
+            select: { id: true },
+        })
+        if (founder) return { kind: 'founder' }
+    }
+    return { kind: 'unpaid' }
+}
+
+/** Valor pagado y no usado del plan vigente (se descuenta al escalar). */
+async function getPaidCredit(professionalId: string, currentTier: PlanTier, currentEnds: Date | null): Promise<number> {
+    if (currentTier === 'STARTER') return 0
+    const orders = await prisma.subscriptionOrder.findMany({
+        where: { professionalId, status: 'PAID' },
+        select: { toTier: true, months: true, amount: true, credit: true, newEnds: true, paidAt: true },
+    })
+    return unusedPaidCredit({ orders, currentTier, currentEnds })
 }
 
 /** Estado de la suscripcion + historial de cobros. */
@@ -50,8 +80,12 @@ export async function GET() {
         },
     })
 
+    const periodSource = await getPeriodSource(professional.id, professional.user.email, tier, professional.subscriptionEnds)
+
     return NextResponse.json({
         tier,
+        periodSource,
+        paidCredit: await getPaidCredit(professional.id, tier, professional.subscriptionEnds),
         storedTier: professional.subscriptionTier,
         ends: professional.subscriptionEnds,
         expired:
@@ -127,6 +161,7 @@ export async function POST(request: Request) {
         currentEnds: professional.subscriptionEnds,
         targetTier,
         months,
+        paidCredit: await getPaidCredit(professional.id, currentTier, professional.subscriptionEnds),
     })
     if (!quote) {
         return NextResponse.json(
@@ -134,6 +169,14 @@ export async function POST(request: Request) {
                 error:
                     'Para cambiar a un plan menor, cancela la renovación y contrata el nuevo plan cuando termine tu período vigente.',
             },
+            { status: 400 }
+        )
+    }
+
+    // Mercado Pago no admite cobros en $0
+    if (quote.amount <= 0) {
+        return NextResponse.json(
+            { error: 'Tu crédito supera el precio de este período. Elige el plan anual o escríbenos desde Soporte.' },
             { status: 400 }
         )
     }
