@@ -24,7 +24,6 @@ import { SafetyMicroCopy } from '@/components/dashboard/patient/SafetyMicroCopy'
 import { DiagnosisSection, PatientDiagnosis } from '@/components/dashboard/patient/DiagnosisSection'
 import FeeCalculator from '@/components/dashboard/FeeCalculator'
 import ReimbursementCard from '@/components/dashboard/ReimbursementCard'
-import { MobileDashboardNav } from '@/components/dashboard/MobileDashboardNav'
 
 interface PatientSummary {
     totalSessions: number
@@ -737,12 +736,6 @@ export default function DashboardPage() {
                     )}
                 </div>
             </div>
-
-            {/* Barra de navegación inferior en dispositivos móviles */}
-            <MobileDashboardNav
-                isProfessional={isProfessional}
-                hasPendingAppointments={professionalStats.pendingCount > 0}
-            />
 
             <Footer />
         </>

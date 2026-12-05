@@ -213,7 +213,7 @@ export function FloatingWhatsAppButton() {
   return (
     <aside
       aria-label="Asistente WhatsApp de PsyDoctor"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end"
+      className="float-above-nav fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end"
     >
       {/* Ventana de Asistente Conversacional */}
       {isOpen && (
