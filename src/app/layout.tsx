@@ -12,6 +12,8 @@ export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5,
+    // Necesario para env(safe-area-inset-*) en iPhone (barra inferior sobre el indicador de inicio)
+    viewportFit: 'cover',
     themeColor: '#0d9488',
 }
 

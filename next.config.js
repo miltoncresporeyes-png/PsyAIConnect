@@ -4,6 +4,11 @@ const path = require('path');
 const nextConfig = {
   output: 'standalone',
 
+  // Identificador de la versión desplegada: versiona el service worker y permite avisar de actualizaciones
+  env: {
+    NEXT_PUBLIC_BUILD_ID: (process.env.RAILWAY_GIT_COMMIT_SHA || `local-${Date.now()}`).slice(0, 12),
+  },
+
   webpack: (config) => {
     config.resolve.alias = {
       ...(config.resolve.alias || {}),

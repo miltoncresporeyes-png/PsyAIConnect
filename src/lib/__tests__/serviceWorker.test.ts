@@ -10,14 +10,20 @@ function loadSw(fetchImpl: () => Promise<any>) {
     const listeners: Record<string, (e: any) => void> = {}
     const cache = { match: jest.fn(async (r: any) => (typeof r === 'string' ? { offline: true } : undefined)), put: jest.fn(), addAll: jest.fn() }
     const ctx: any = {
-        self: { location: { origin: 'https://psydoctor.cl' }, addEventListener: (t: string, f: any) => (listeners[t] = f), skipWaiting: jest.fn(), clients: { claim: jest.fn() } },
+        self: {
+            location: { origin: 'https://psydoctor.cl', href: 'https://psydoctor.cl/sw.js?v=abc123' },
+            addEventListener: (t: string, f: any) => (listeners[t] = f),
+            skipWaiting: jest.fn(),
+            clients: { claim: jest.fn(), matchAll: jest.fn(async () => []), openWindow: jest.fn() },
+            registration: { showNotification: jest.fn() },
+        },
         caches: { open: async () => cache, match: cache.match, keys: async () => [], delete: jest.fn() },
         fetch: fetchImpl,
         URL,
         Promise,
     }
     vm.runInNewContext(swSource, ctx)
-    return { listeners, cache }
+    return { listeners, cache, ctx }
 }
 
 function fire(listeners: any, url: string, opts: { method?: string; mode?: string } = {}) {
@@ -48,6 +54,39 @@ describe('service worker', () => {
     })
 })
 
+describe('service worker: versiones y push', () => {
+    it('la instalación no fuerza la activación; espera SKIP_WAITING', async () => {
+        const { listeners, ctx } = loadSw(async () => ({}))
+        let installing: Promise<unknown> = Promise.resolve()
+        listeners.install({ waitUntil: (p: Promise<unknown>) => (installing = p) })
+        await installing
+        expect(ctx.self.skipWaiting).not.toHaveBeenCalled()
+        listeners.message({ data: { type: 'SKIP_WAITING' } })
+        expect(ctx.self.skipWaiting).toHaveBeenCalled()
+    })
+
+    it('muestra la notificación con una ruta interna', async () => {
+        const { listeners, ctx } = loadSw(async () => ({}))
+        let shown: Promise<unknown> = Promise.resolve()
+        listeners.push({
+            data: { json: () => ({ title: 'Mensaje nuevo', body: 'Tienes un mensaje nuevo.', url: '/dashboard/mensajes', tag: 'new-message' }) },
+            waitUntil: (p: Promise<unknown>) => (shown = p),
+        })
+        await shown
+        const [title, options] = ctx.self.registration.showNotification.mock.calls[0]
+        expect(title).toBe('Mensaje nuevo')
+        expect(options.data.url).toBe('/dashboard/mensajes')
+    })
+
+    it.each(['//evil.com', '/\\evil.com', 'https://evil.com', 'javascript:alert(1)'])('descarta rutas externas: %s', async (url) => {
+        const { listeners, ctx } = loadSw(async () => ({}))
+        let shown: Promise<unknown> = Promise.resolve()
+        listeners.push({ data: { json: () => ({ title: 'x', url }) }, waitUntil: (p: Promise<unknown>) => (shown = p) })
+        await shown
+        expect(ctx.self.registration.showNotification.mock.calls[0][1].data.url).toBe('/dashboard')
+    })
+})
+
 describe('PWA assets', () => {
     it('los íconos y la página offline existen', () => {
         for (const f of ['icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'offline.html']) {
@@ -62,5 +101,8 @@ describe('PWA assets', () => {
             expect(fs.existsSync(path.join(root, 'public', icon.src))).toBe(true)
         }
         expect(manifest.icons?.some((i) => i.purpose === 'maskable')).toBe(true)
+        for (const shot of manifest.screenshots ?? []) {
+            expect(fs.existsSync(path.join(root, 'public', shot.src))).toBe(true)
+        }
     })
 })
