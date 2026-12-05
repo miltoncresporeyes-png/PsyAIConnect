@@ -126,7 +126,7 @@ const questions: Question[] = [
         id: 'insurance',
         type: 'single-choice',
         title: '¿Tienes previsión de salud?',
-        subtitle: 'Te mostraremos profesionales que pueden ayudarte con reembolsos',
+        subtitle: 'Así te mostramos profesionales que atienden según tu previsión',
         required: true,
         options: [
             {

@@ -172,7 +172,7 @@ export function FloatingWhatsAppButton() {
       id: 'dudas_precios',
       icon: <FileText className="w-4 h-4 text-teal-700" />,
       label: 'Precios y boleta para Isapre',
-      text: 'Hola, quisiera información sobre los precios de las sesiones y la boleta para reembolso en Isapre o seguro.',
+      text: 'Hola, quisiera información sobre los precios de las sesiones y la boleta de honorarios.',
     },
     {
       id: 'agendamiento',

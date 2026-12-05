@@ -17,17 +17,17 @@ interface Props {
 const localeMeta: Record<string, { title: string; description: string; canonical: string }> = {
     en: {
         title: 'PsyDoctor | Find a Psychologist in Chile | Online Therapy',
-        description: 'Connect with psychologists and psychiatrists registered with the Superintendencia de Salud in Chile. Clear pricing and receipts for insurance reimbursement.',
+        description: 'Connect with psychologists and psychiatrists registered with the Superintendencia de Salud in Chile. Clear pricing and fee receipts issued by each professional.',
         canonical: 'https://psydoctor.cl/en',
     },
     fr: {
         title: 'PsyDoctor | Trouver un Psychologue au Chili | Thérapie en Ligne',
-        description: 'Trouvez des psychologues et psychiatres inscrits au Registre de la Superintendencia de Salud au Chili. Tarifs clairs et reçus pour remboursement.',
+        description: 'Trouvez des psychologues et psychiatres inscrits au Registre de la Superintendencia de Salud au Chili. Tarifs clairs et reçus d’honoraires émis par chaque professionnel.',
         canonical: 'https://psydoctor.cl/fr',
     },
     pt: {
         title: 'PsyDoctor | Encontre um Psicólogo no Chile | Terapia Online',
-        description: 'Conecte-se com psicólogos e psiquiatras inscritos no Registro da Superintendencia de Salud no Chile. Preços claros e recibo para reembolso.',
+        description: 'Conecte-se com psicólogos e psiquiatras inscritos no Registro da Superintendencia de Salud no Chile. Preços claros e recibo de honorários emitido por cada profissional.',
         canonical: 'https://psydoctor.cl/pt',
     },
 }

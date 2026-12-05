@@ -85,7 +85,7 @@ function SearchContent() {
               Psicólogos y psiquiatras inscritos en el registro oficial
             </h1>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Atención online en todo Chile con precios claros y boleta para reembolso en Isapre según tu plan.
+              Atención online en todo Chile con precios claros y boleta de honorarios del profesional.
             </p>
           </div>
         </div>

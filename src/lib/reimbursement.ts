@@ -323,7 +323,7 @@ Asistió a las siguientes sesiones de psicoterapia durante el período de ${mont
         doc.setFontSize(8)
         doc.setTextColor(100, 100, 100)
         doc.text('Este certificado es generado automáticamente por PsyDoctor', 14, yPos)
-        doc.text('y tiene validez para trámites de reembolso ante Isapres y FONASA.', 14, yPos + 5)
+        doc.text('y puede acompañar tu solicitud ante tu Isapre o seguro; el reembolso depende de tu plan.', 14, yPos + 5)
 
         // Footer en todas las páginas
         const pageCount = doc.getNumberOfPages()

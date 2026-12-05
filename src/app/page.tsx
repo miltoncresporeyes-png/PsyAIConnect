@@ -15,14 +15,14 @@ import WaitlistLandingPage from '@/components/waitlist/WaitlistLandingPage'
 
 export const metadata: Metadata = {
     title: { absolute: 'PsyDoctor | Psicólogos y psiquiatras online en Chile' },
-    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
+    description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
     openGraph: {
         title: 'PsyDoctor | Psicólogos y psiquiatras online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
     },
     twitter: {
         title: 'PsyDoctor | Psicólogo online en Chile',
-        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta para reembolso. Reserva sin costo de plataforma.',
+        description: 'Plataforma chilena para conectar con psicólogos y psiquiatras inscritos en el Registro de la Superintendencia de Salud. Atención online, precios claros y boleta de honorarios del profesional. Reserva sin costo de plataforma.',
     },
     alternates: {
         canonical: 'https://psydoctor.cl',
