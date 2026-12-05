@@ -106,3 +106,8 @@ Referencias: Doctoralia (directorio y agenda con app nativa), Encuadrado (agenda
 | Barra inferior | 1 día |
 | Push completo (incluye privacidad y pruebas) | 3–4 días |
 | Staging + producción gradual | 1–2 días |
+
+## 6. Estado (4-dic-2026)
+- **Fase 0:** completa (PR #6 en producción). Textos de lista de espera y de reembolso corregidos en la rama `fix/textos-lista-espera`.
+- **Fase 1:** implementada sin commitear: manifest (capturas, sin orientación fija, accesos), guía de instalación en iPhone, aviso de nueva versión, barra inferior en todo el panel y notificaciones push (tabla `PushSubscription`, `/api/push`, envíos desde recordatorios, decisiones de cita y mensajes, interruptor `PUSH_ENABLED`). Privacidad v1.3.
+- **Pendiente de verificar:** barra inferior y tarjeta de notificaciones con sesión iniciada; push e instalación en dispositivos reales (staging, checklist §8b).

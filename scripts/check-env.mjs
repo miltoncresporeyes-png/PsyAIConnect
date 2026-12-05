@@ -114,6 +114,18 @@ if (waitlistMode && nextPublicWaitlistMode && waitlistMode !== nextPublicWaitlis
     )
 }
 
+// Notificaciones push: con PUSH_ENABLED activo deben existir las tres variables VAPID
+const pushEnabled = (process.env.PUSH_ENABLED || 'off').trim().toLowerCase()
+if (pushEnabled !== 'off') {
+    const missingVapid = ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'].filter((k) => !process.env[k])
+    if (missingVapid.length > 0) {
+        warnings.push(`PUSH_ENABLED=${pushEnabled} pero faltan ${missingVapid.join(', ')}: las notificaciones push quedan desactivadas.`)
+    }
+    if (process.env.VAPID_SUBJECT && !/^(mailto:|https:\/\/)/.test(process.env.VAPID_SUBJECT)) {
+        warnings.push('VAPID_SUBJECT debe empezar con mailto: o https://')
+    }
+}
+
 // Emitir warnings
 warnings.forEach((w) => console.warn(`⚠️ [check-env ADVERTENCIA] ${w}`))
 
