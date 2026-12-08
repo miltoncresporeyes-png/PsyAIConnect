@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { PLANS } from '@/lib/plans'
 import './globals.css'
 import { CrisisBanner, WhatsAppAssistant } from '@/components/layout'
 import { Providers } from '@/components/providers/Providers'
@@ -219,6 +220,54 @@ export default async function RootLayout({
                                         'https://www.instagram.com/psydoctor_cl',
                                         'https://www.linkedin.com/company/psydoctor',
                                     ],
+                                },
+                                {
+                                    '@type': 'Organization',
+                                    '@id': 'https://psydoctor.cl/#company',
+                                    name: 'PsyDoctor SpA',
+                                    alternateName: 'PsyDoctor',
+                                    url: 'https://psydoctor.cl',
+                                    logo: 'https://psydoctor.cl/icon.svg',
+                                    email: 'contacto@psydoctor.cl',
+                                    telephone: '+56983414730',
+                                    address: { '@type': 'PostalAddress', addressCountry: 'CL', addressLocality: 'Santiago' },
+                                    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'contacto@psydoctor.cl', availableLanguage: 'es' },
+                                    sameAs: ['https://www.instagram.com/psydoctor_cl', 'https://www.linkedin.com/company/psydoctor'],
+                                },
+                                {
+                                    '@type': 'Service',
+                                    '@id': 'https://psydoctor.cl/#service-pacientes',
+                                    name: 'Reserva de horas con psicólogos y psiquiatras',
+                                    serviceType: 'Marketplace de salud mental',
+                                    provider: { '@id': 'https://psydoctor.cl/#company' },
+                                    areaServed: { '@type': 'Country', name: 'Chile' },
+                                    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP', description: 'Sin costo para el paciente; el profesional cobra directo.' },
+                                },
+                                {
+                                    '@type': 'Service',
+                                    '@id': 'https://psydoctor.cl/#service-profesionales',
+                                    name: 'Suscripción para profesionales de salud mental',
+                                    serviceType: 'Software de agenda y ficha clínica',
+                                    provider: { '@id': 'https://psydoctor.cl/#company' },
+                                    areaServed: { '@type': 'Country', name: 'Chile' },
+                                    url: 'https://psydoctor.cl/planes',
+                                    hasOfferCatalog: {
+                                        '@type': 'OfferCatalog',
+                                        name: 'Planes',
+                                        itemListElement: [
+                                            { '@type': 'Offer', name: 'Plan Pro', price: String(PLANS.PRO.monthlyPrice), priceCurrency: 'CLP' },
+                                            { '@type': 'Offer', name: 'Plan Premium', price: String(PLANS.PREMIUM.monthlyPrice), priceCurrency: 'CLP' },
+                                        ],
+                                    },
+                                },
+                                {
+                                    '@type': 'WebPage',
+                                    '@id': 'https://psydoctor.cl/#webpage',
+                                    url: 'https://psydoctor.cl',
+                                    name: 'PsyDoctor — Psicólogos y psiquiatras en Chile',
+                                    isPartOf: { '@id': 'https://psydoctor.cl/#website' },
+                                    about: { '@id': 'https://psydoctor.cl/#company' },
+                                    inLanguage: 'es-CL',
                                 },
                                 {
                                     '@type': 'WebSite',

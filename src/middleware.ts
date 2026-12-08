@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
+import { MARKDOWN_PATHS } from '@/lib/agentContent'
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -70,6 +71,18 @@ export async function middleware(request: NextRequest) {
             return NextResponse.json({ error: 'Acceso denegado' }, { status: 403 })
         }
         return NextResponse.next()
+    }
+
+    // ── Markdown para agentes: `Accept: text/markdown` en páginas públicas conocidas ──
+    if (
+        request.method === 'GET' &&
+        (request.headers.get('accept') || '').includes('text/markdown') &&
+        MARKDOWN_PATHS.includes(pathname)
+    ) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/api/markdown'
+        url.search = `?path=${encodeURIComponent(pathname)}`
+        return NextResponse.rewrite(url)
     }
 
     // ── 0. Rewrite locale-prefixed paths to base routes when needed ─────────
